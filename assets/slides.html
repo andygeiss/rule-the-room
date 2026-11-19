@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="rule-the-room skill">
+<title>{{TITLE}}</title>
+<style>
+/*{{CSS}}*/
+
+/* ---------- deck ---------- */
+html, body { height: 100%; overflow: hidden; }
+.deck { position: fixed; inset: 0; display: grid; place-items: center; padding: 2vmin; }
+.stage {
+  position: relative;
+  width: min(96vw, calc(90vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  container-type: size;
+}
+.slide { position: absolute; inset: 0; display: none; }
+.slide.is-active { display: block; animation: rtr-in .35s ease both; }
+/* transform-only: an opacity fade can be captured half-done by screenshots/PDF export */
+@keyframes rtr-in { from { transform: translateY(1.2cqh) scale(.99); } to { transform: none; } }
+.slide-inner {
+  position: absolute; inset: 0; border-radius: 4cqh;
+  padding: 7cqh 7cqw; display: flex; flex-direction: column; justify-content: center; gap: 3cqh;
+  overflow: hidden;
+}
+.slide h1 { font-size: 9cqh; margin: 0; }
+.slide h2 { font-size: 6.4cqh; margin: 0; }
+.slide h3 { font-size: 4cqh; margin: 0; color: var(--text-muted); font-weight: 600; }
+.slide p, .slide li { font-size: 3.9cqh; line-height: 1.35; margin: 0; }
+.slide ul, .slide ol { padding-left: 1.2em; margin: 0; display: grid; gap: 1.6cqh; }
+.slide .eyebrow { font-size: 2.6cqh; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.slide img { max-width: 100%; max-height: 60cqh; border-radius: 2.5cqh; object-fit: cover; }
+.slide .placeholder { border: .3cqh dashed var(--text-muted); border-radius: 2.5cqh; padding: 4cqh; color: var(--text-muted); font-size: 3cqh; text-align: center; }
+
+.slide--title .slide-inner { justify-content: flex-end; }
+.slide--title h1 { font-size: 11cqh; max-width: 85%; }
+.slide--hook h2, .slide--statement h2 { font-size: 7.6cqh; line-height: 1.12; max-width: 90%; }
+.slide--hook .slide-inner, .slide--statement .slide-inner, .slide--end .slide-inner { align-items: flex-start; }
+.slide--section h2 { font-size: 9cqh; }
+.slide--section .slide-inner { background: linear-gradient(135deg, var(--accent-soft), transparent 70%), var(--surface); }
+.slide--list li::marker { color: var(--accent); font-weight: 700; }
+.steps { list-style: none; padding: 0 !important; counter-reset: s; }
+.steps li { counter-increment: s; display: flex; gap: 2.4cqw; align-items: baseline; }
+.steps li::before {
+  content: counter(s); flex: 0 0 auto; display: inline-grid; place-items: center;
+  width: 6cqh; height: 6cqh; border-radius: 50%; background: var(--accent); color: var(--accent-contrast);
+  font-weight: 700; font-size: 3.2cqh;
+}
+.slide .timer { display: inline-flex; gap: 2cqw; font-size: 3.4cqh; font-weight: 600; color: var(--text-muted); }
+.slide--end h2 { font-size: 10cqh; }
+
+/* chrome */
+.progress { position: fixed; left: 0; bottom: 0; height: 3px; background: var(--accent); transition: width .3s ease; z-index: 20; }
+.counter { position: fixed; right: 16px; bottom: 12px; font: 600 12px/1 var(--font-sans); color: var(--text-muted); z-index: 20; }
+.help { position: fixed; left: 16px; bottom: 12px; font: 12px/1 var(--font-sans); color: var(--text-muted); opacity: .7; z-index: 20; }
+.notes { display: none; }
+.notes-panel {
+  position: fixed; right: 16px; top: 16px; bottom: 36px; width: min(420px, 40vw);
+  border-radius: var(--radius-lg); padding: var(--space-5); overflow: auto; z-index: 30;
+  font-size: 16px; display: none;
+}
+.notes-panel h4 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); margin-bottom: var(--space-3); }
+body.show-notes .notes-panel { display: block; }
+body.show-notes .stage { width: min(calc(96vw - min(440px, 42vw)), calc(90vh * 16 / 9)); margin-right: min(440px, 42vw); }
+
+/* print: one slide per landscape page, notes below if requested */
+@media print {
+  @page { size: landscape; margin: 0; }
+  html, body { height: auto; overflow: visible; }
+  .deck { position: static; display: block; padding: 0; }
+  .stage { width: 100%; aspect-ratio: auto; container-type: normal; }
+  .slide { position: relative; display: block !important; width: 100vw; height: 56.25vw; page-break-after: always; break-after: page; animation: none; container-type: size; }
+  .slide-inner { border-radius: 0; border: 0; }
+  .progress, .counter, .help, .notes-panel { display: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="deck">
+  <div class="stage" id="stage">
+{{SLIDES}}
+  </div>
+</div>
+<aside class="notes-panel" id="notesPanel" aria-live="polite"><h4 id="notesTitle">Notes</h4><div id="notesBody"></div></aside>
+<div class="progress" id="progress"></div>
+<div class="counter" id="counter"></div>
+<div class="help no-print">← → navigate · N notes · T theme · F fullscreen</div>
+
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var i = 0, root = document.documentElement;
+  var notesBody = document.getElementById("notesBody"), notesTitle = document.getElementById("notesTitle");
+  function fromHash() { var n = parseInt(location.hash.slice(1), 10); return isNaN(n) ? 0 : Math.min(Math.max(n - 1, 0), slides.length - 1); }
+  function show(n) {
+    i = Math.min(Math.max(n, 0), slides.length - 1);
+    slides.forEach(function (s, k) { s.classList.toggle("is-active", k === i); s.setAttribute("aria-hidden", k === i ? "false" : "true"); });
+    var notes = slides[i].querySelector(".notes");
+    notesTitle.textContent = (slides[i].dataset.id || ("S" + (i + 1))) + " · Notes";
+    notesBody.innerHTML = notes ? notes.innerHTML : "";
+    document.getElementById("progress").style.width = ((i + 1) / slides.length * 100) + "%";
+    document.getElementById("counter").textContent = (i + 1) + " / " + slides.length;
+    if (location.hash !== "#" + (i + 1)) history.replaceState(null, "", "#" + (i + 1));
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    switch (e.key) {
+      case "ArrowRight": case "PageDown": case " ": case "Enter": e.preventDefault(); show(i + 1); break;
+      case "ArrowLeft": case "PageUp": case "Backspace": e.preventDefault(); show(i - 1); break;
+      case "Home": show(0); break;
+      case "End": show(slides.length - 1); break;
+      case "n": case "N": document.body.classList.toggle("show-notes"); break;
+      case "t": case "T":
+        var dark = root.getAttribute("data-theme") === "dark" ||
+          (!root.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
+        root.setAttribute("data-theme", dark ? "light" : "dark"); break;
+      case "f": case "F":
+        if (!document.fullscreenElement) { document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); }
+        else { document.exitFullscreen && document.exitFullscreen(); } break;
+    }
+  });
+  var x0 = null;
+  document.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener("touchend", function (e) {
+    if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1)); x0 = null;
+  });
+  document.getElementById("stage").addEventListener("click", function (e) {
+    if (e.target.closest("a")) return;
+    var r = this.getBoundingClientRect(); show(i + (e.clientX - r.left > r.width / 3 ? 1 : -1));
+  });
+  window.addEventListener("hashchange", function () { show(fromHash()); });
+  show(fromHash());
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="rule-the-room skill">
+<title>{{TITLE}} · {{DOC_KIND}}</title>
+<style>
+/*{{CSS}}*/
+</style>
+</head>
+<!-- add class="handout" for the handout -->
+<body>
+<div class="page">
+  <nav class="topbar no-print" aria-label="Document">
+    <span class="kind">{{DOC_KIND}}</span>
+    <span>
+      <button class="pill" type="button" id="theme" aria-label="Toggle light/dark">◐</button>
+      <button class="pill pill--accent" type="button" onclick="window.print()">Print</button>
+    </span>
+  </nav>
+
+  <header class="hero">
+    <h1>{{TITLE}}</h1>
+    <p class="subtitle">{{SUBTITLE}}</p>
+  </header>
+
+  <main>
+{{CONTENT}}
+  </main>
+
+  <footer class="doc-footer">Based on the Rule the Room method by Jason Teteak</footer>
+</div>
+<script>
+(function () {
+  var root = document.documentElement, KEY = "rtr-theme";
+  try { var t = localStorage.getItem(KEY); if (t) root.setAttribute("data-theme", t); } catch (e) {}
+  document.getElementById("theme").addEventListener("click", function () {
+    var dark = root.getAttribute("data-theme") === "dark" ||
+      (!root.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
+    var next = dark ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>
