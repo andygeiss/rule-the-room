@@ -14,8 +14,8 @@ build:
 	CGO_ENABLED=0 go build -trimpath -o bin/ $(MAIN)
 
 # Default. Every gate, in this order (operations/ci.md), against the working
-# tree. Run before every commit. The last line checks the reference example
-# against its own prompt.md.
+# tree. Run before every commit. The last two lines check the reference
+# examples against their own prompt.md.
 check:
 	test -z "$$(gofmt -l .)" || (gofmt -l . && exit 1)
 	go vet ./...
@@ -26,6 +26,7 @@ check:
 	go test -race -shuffle=on ./...
 	CGO_ENABLED=0 go build -trimpath ./...
 	go run . examples/ship-on-friday
+	go run . examples/ship-on-friday-de
 
 # The same gates against the commit: a file never added, or a .env, cannot
 # make it green. Run before every push. go version runs first, inside the
