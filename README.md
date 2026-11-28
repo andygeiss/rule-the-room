@@ -42,6 +42,17 @@ mkdir -p .claude/skills && ln -s /path/to/rule-the-room .claude/skills/rule-the-
 
 Then ask something like *"Help me prepare a 30-minute talk about our new deployment pipeline for the engineering all-hands."*
 
+### The checker (optional)
+
+`rule-the-room` checks a finished build against the acceptance checks in its own `prompt.md`. It needs Go 1.27.4 or newer:
+
+```sh
+go install github.com/andygeiss/rule-the-room@latest
+rule-the-room presentation-<slug>/     # one line per failed check, exit 1 if any failed
+```
+
+Pipeline mode doesn't write `prompt.md` into a rebuild, so copy it in before checking one. In a clone, `go run . <folder>` does the same, and `make check` runs it on the example.
+
 ## Example
 
 [`examples/ship-on-friday/`](examples/ship-on-friday/) is a complete reference build: a 30-minute training with every deliverable, every transition and beat mode, and the `prompt.md` that rebuilds it. Open `slides.html` and press → to step through, or **P** for the presenter view. [`examples/README.md`](examples/README.md) explains how to use it to compare two versions of the skill.
