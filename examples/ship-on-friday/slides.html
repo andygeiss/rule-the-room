@@ -1,0 +1,867 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="rule-the-room skill">
+<title>Ship on Friday Without Fear</title>
+<style>
+/* Rule the Room — default "Liquid Glass" design system.
+   Token contract: templates use ONLY the variables below. Override them from DESIGN.md. */
+
+:root {
+  color-scheme: light dark;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 40px;
+  --blur: 28px;
+
+  /* deck type: three roles, sized relative to the slide's height */
+  --type-focus: 8cqh;        /* what the audience looks at now: always the largest text on a slide */
+  --type-title: 4.8cqh;      /* the slide headline */
+  --type-body: 3.4cqh;       /* everything else */
+  /* deck space: the card's safe area and the rhythm between blocks */
+  --slide-pad-y: 9cqh;
+  --slide-pad-x: 12cqh;
+  --slide-gap: 4cqh;
+  --slide-gap-tight: 2.2cqh;
+  --slide-gap-wide: 6cqh;
+
+  /* motion (deck). Duration grows with the size of what moves; entries ease out. */
+  --motion-beat: 260ms;      /* one element appears or takes focus */
+  --motion-fade: 360ms;      /* next point within a takeaway */
+  --motion-morph: 560ms;     /* shared elements glide to their new place */
+  --motion-section: 720ms;   /* a new takeaway begins */
+  --motion-still: 180ms;     /* hook, circle of knowledge, agree-and-see */
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --beat-past: .5;           /* covered points stay readable, just quieter */
+  --beat-dim: .28;           /* focus mode: everything except the current element */
+
+  /* light */
+  --bg: #eef2f8;
+  --mesh-1: rgba(0, 122, 255, .28);
+  --mesh-2: rgba(175, 82, 222, .22);
+  --mesh-3: rgba(48, 176, 199, .24);
+  --surface: rgba(255, 255, 255, .58);
+  --surface-strong: rgba(255, 255, 255, .78);
+  --border: rgba(255, 255, 255, .75);
+  --hairline: rgba(15, 23, 42, .10);
+  --highlight: rgba(255, 255, 255, .9);
+  --shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 12px 40px rgba(15, 23, 42, .12);
+  --text: #0b1220;
+  --text-muted: #4b5568;
+  --accent: #007AFF;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(0, 122, 255, .12);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #05070d;
+    --mesh-1: rgba(10, 132, 255, .35);
+    --mesh-2: rgba(191, 90, 242, .28);
+    --mesh-3: rgba(64, 200, 224, .22);
+    --surface: rgba(28, 32, 44, .52);
+    --surface-strong: rgba(36, 40, 54, .74);
+    --border: rgba(255, 255, 255, .14);
+    --hairline: rgba(255, 255, 255, .10);
+    --highlight: rgba(255, 255, 255, .22);
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 16px 48px rgba(0, 0, 0, .45);
+    --text: #f2f4f8;
+    --text-muted: #a3acbd;
+    --accent: #0A84FF;
+    --accent-contrast: #ffffff;
+    --accent-soft: rgba(10, 132, 255, .2);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #05070d;
+  --mesh-1: rgba(10, 132, 255, .35);
+  --mesh-2: rgba(191, 90, 242, .28);
+  --mesh-3: rgba(64, 200, 224, .22);
+  --surface: rgba(28, 32, 44, .52);
+  --surface-strong: rgba(36, 40, 54, .74);
+  --border: rgba(255, 255, 255, .14);
+  --hairline: rgba(255, 255, 255, .10);
+  --highlight: rgba(255, 255, 255, .22);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 16px 48px rgba(0, 0, 0, .45);
+  --text: #f2f4f8;
+  --text-muted: #a3acbd;
+  --accent: #0A84FF;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(10, 132, 255, .2);
+}
+
+/* ---------- base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font: 17px/1.5 var(--font-sans);
+  color: var(--text);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(60vmax 50vmax at 8% 0%, var(--mesh-1), transparent 60%),
+    radial-gradient(55vmax 45vmax at 100% 20%, var(--mesh-2), transparent 60%),
+    radial-gradient(60vmax 50vmax at 40% 110%, var(--mesh-3), transparent 60%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+:lang(de) { hyphens: auto; -webkit-hyphens: auto; }
+h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 var(--space-3); }
+h1 { font-size: clamp(2rem, 4vw + 1rem, 3.25rem); font-weight: 700; }
+h2 { font-size: clamp(1.4rem, 1.2vw + 1rem, 1.9rem); font-weight: 700; }
+h3 { font-size: 1.2rem; font-weight: 650; }
+p, ul, ol { margin: 0 0 var(--space-4); }
+li + li { margin-top: var(--space-1); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code { font-family: var(--font-mono); font-size: .9em; background: var(--accent-soft); padding: .1em .35em; border-radius: 6px; }
+blockquote { margin: 0 0 var(--space-4); padding: var(--space-3) var(--space-4); border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+hr { border: 0; border-top: 1px solid var(--hairline); margin: var(--space-5) 0; }
+
+/* ---------- glass material ---------- */
+.glass, .card, .topbar, .slide-inner, .notes-panel, .pill {
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(180%);
+  backdrop-filter: blur(var(--blur)) saturate(180%);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 1px 0 var(--highlight), var(--shadow);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass, .card, .topbar, .slide-inner, .notes-panel, .pill { background: var(--surface-strong); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass, .card, .topbar, .slide-inner, .notes-panel, .pill {
+    background: var(--surface-strong); -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+}
+/* Reduced motion: no movement, but keep short fades so state changes stay visible (WCAG 2.3.3, C39). */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-property: opacity, color, background-color, border-color, box-shadow !important;
+    transition-duration: 150ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- page layout (notes, coaching, handout) ---------- */
+.page { max-width: 920px; margin: 0 auto; padding: var(--space-5) var(--space-4) var(--space-6); }
+.topbar {
+  position: sticky; top: var(--space-3); z-index: 5;
+  display: flex; align-items: center; gap: var(--space-3); justify-content: space-between;
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border-radius: 999px; margin-bottom: var(--space-5);
+}
+.topbar .kind { font-weight: 600; font-size: .9rem; color: var(--text-muted); }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; font-size: .85rem; font-weight: 600; color: var(--text); cursor: pointer; font-family: inherit; }
+.pill--accent { background: var(--accent); color: var(--accent-contrast); border-color: transparent; }
+header.hero { padding: var(--space-5) var(--space-2) var(--space-5); }
+header.hero .subtitle { font-size: 1.15rem; color: var(--text-muted); margin: 0; }
+.card { border-radius: var(--radius-lg); padding: var(--space-5); margin-bottom: var(--space-5); }
+.card > :last-child { margin-bottom: 0; }
+.muted { color: var(--text-muted); }
+.say {
+  font-size: 1.08rem; font-weight: 600; padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md); background: var(--accent-soft); border: 1px solid var(--hairline);
+}
+.say::before { content: "“"; color: var(--accent); margin-right: 2px; }
+.say::after { content: "”"; color: var(--accent); margin-left: 2px; }
+:lang(de) .say::before { content: "„"; }
+:lang(de) .say::after { content: "“"; }
+/* a scripted line that mixes quotes with cues ("Relayers?" → answer): no automatic quote marks */
+.say--cue::before, .say--cue::after { content: none !important; }
+.time { display: inline-block; font-family: var(--font-mono); font-size: .85rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 2px 10px; border-radius: 999px; margin-right: var(--space-2); }
+.tag { display: inline-block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--hairline); color: var(--text-muted); vertical-align: middle; }
+.table-wrap { overflow-x: auto; margin-bottom: var(--space-4); border-radius: var(--radius-md); border: 1px solid var(--hairline); }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+th { font-weight: 650; color: var(--text-muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; }
+tr:last-child td { border-bottom: 0; }
+details { border-radius: var(--radius-md); border: 1px solid var(--hairline); padding: var(--space-3) var(--space-4); margin-bottom: var(--space-3); }
+details > summary { cursor: pointer; font-weight: 600; }
+.checklist { list-style: none; padding-left: 0; }
+.checklist li { padding-left: 1.8em; position: relative; }
+.checklist li::before { content: ""; position: absolute; left: 0; top: .2em; width: 1.05em; height: 1.05em; border: 1.5px solid var(--text-muted); border-radius: 5px; }
+
+/* handout helpers */
+.box { border: 1.5px solid var(--accent); border-radius: var(--radius-md); padding: var(--space-4); margin-bottom: var(--space-4); }
+.write-lines { --lines: 3; height: calc(var(--lines) * 2.1em); background-image: repeating-linear-gradient(to bottom, transparent 0 calc(2.1em - 1px), var(--hairline) calc(2.1em - 1px) 2.1em); margin-bottom: var(--space-4); }
+.yesno { display: flex; justify-content: space-between; gap: var(--space-4); padding: var(--space-2) 0; border-bottom: 1px solid var(--hairline); }
+.yesno::after { content: "Yes  /  No"; white-space: pre; font-weight: 600; color: var(--text-muted); }
+:lang(de) .yesno::after { content: "Ja  /  Nein"; }
+footer.doc-footer { font-size: .85rem; color: var(--text-muted); text-align: center; padding-top: var(--space-5); }
+
+/* ---------- print ---------- */
+@media print {
+  @page { margin: 16mm 14mm; }
+  :root { --text: #000; --text-muted: #444; --accent: #000; --accent-soft: transparent; --hairline: #bbb; }
+  body { background: #fff !important; font-size: 11pt; }
+  .glass, .card, .topbar, .slide-inner, .notes-panel, .pill {
+    background: #fff !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important;
+  }
+  .topbar, .no-print { display: none !important; }
+  .page { max-width: none; padding: 0; }
+  .card { border: 1px solid #ccc; border-radius: 8px; padding: 10pt 12pt; break-inside: avoid; margin-bottom: 10pt; }
+  .say { border: 1px solid #999; }
+  .box { border-color: #000; }
+  h1 { font-size: 22pt; } h2 { font-size: 15pt; }
+  a { color: #000; }
+}
+
+
+/* ---------- deck ---------- */
+html, body { height: 100%; overflow: hidden; }
+.deck { position: fixed; inset: 0; display: grid; place-items: center; padding: 2vmin; }
+.stage {
+  position: relative;
+  width: min(96vw, calc(90vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  container-type: size;
+  view-transition-name: stage;
+}
+.slide { position: absolute; inset: 0; display: none; }
+.slide.is-active { display: block; }
+/* Browsers without View Transitions: a short transform-only entry (an opacity fade can be captured half-done by screenshots) */
+.no-vt .slide.is-active { animation: rtr-rise var(--motion-fade) var(--ease-out) both; }
+@keyframes rtr-rise { from { transform: translateY(1.2cqh) scale(.99); } to { transform: none; } }
+/* ---------- type: three roles, three sizes (tokens in glass.css) ----------
+   focus — what the audience should look at now: the hook, a statement or question, a section takeaway,
+           a stat number, the takeaways, and the current beat. Always the largest text on the slide.
+   title — the slide headline. Always smaller than the focus.
+   body  — everything else: points not in focus, labels, subtitles, eyebrows, timers.
+   Hierarchy inside a role comes from weight and colour, never from a fourth size. */
+.slide h1, .slide h2, .slide h3, .slide p, .slide li, .slide b, .slide span, .slide mark, .slide strong { font-size: inherit; }
+.slide-inner {
+  position: absolute; inset: 0; border-radius: 4cqh;
+  /* the safe area: nothing may cross it (checked in prompt.md) */
+  padding: var(--slide-pad-y) var(--slide-pad-x);
+  display: flex; flex-direction: column; justify-content: center; gap: var(--slide-gap);
+  overflow: hidden; font-size: var(--type-body); line-height: 1.3;
+}
+.slide h1, .slide h2 { font-size: var(--type-title); line-height: 1.15; margin: 0; max-width: 100%; text-wrap: balance; }
+.slide :is(h3, p, li) { margin: 0; }
+.slide h3 { color: var(--text-muted); font-weight: 600; letter-spacing: 0; }
+.slide ul, .slide ol { padding-left: 1.3em; margin: 0; display: grid; gap: var(--slide-gap-tight); }
+.slide .eyebrow { font-weight: 700; color: var(--accent); }
+.slide img { max-width: 100%; max-height: 100%; border-radius: 2.5cqh; object-fit: cover; }
+.slide .placeholder { border: .3cqh dashed var(--text-muted); border-radius: 2.5cqh; padding: 4cqh; color: var(--text-muted); text-align: center; }
+
+/* slides whose main element is the focus */
+.slide--title h1, .slide--hook h2, .slide--statement h2, .slide--section h2, .slide--end h2 {
+  font-size: var(--type-focus); line-height: 1.08; letter-spacing: -0.025em; max-width: 92%;
+}
+.slide--title .slide-inner { justify-content: flex-end; }
+.slide--hook .slide-inner, .slide--statement .slide-inner, .slide--end .slide-inner { align-items: flex-start; }
+.slide--section .slide-inner { background: linear-gradient(135deg, var(--accent-soft), transparent 70%), var(--surface); }
+/* a list without beats is the slide's focus (the takeaways): title size, since nothing on it is larger */
+.slide--list :is(ol, ul):not(:has([data-beat])) > li { font-size: var(--type-title); font-weight: 600; line-height: 1.2; }
+.slide--list li::marker { color: var(--accent); font-weight: 700; }
+.steps { list-style: none; padding: 0 !important; counter-reset: s; }
+.steps li { counter-increment: s; display: flex; gap: .6em; align-items: center; }
+.steps li::before {
+  content: counter(s); flex: 0 0 auto; display: inline-grid; place-items: center;
+  width: 1.55em; height: 1.55em; border-radius: 50%; background: var(--accent); color: var(--accent-contrast);
+  font-weight: 700; font-size: var(--type-body);
+  transition: box-shadow var(--motion-beat) var(--ease-out);
+}
+.slide-inner .steps li.is-current::before { box-shadow: 0 0 0 1cqh var(--accent-soft); }
+.slide .timer { display: inline-flex; gap: 2cqw; font-weight: 600; color: var(--text-muted); }
+
+/* assertion-evidence: a sentence headline (title), then one piece of visual evidence (focus) */
+.slide--evidence .slide-inner { justify-content: flex-start; }
+.evidence { flex: 1; min-height: 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: var(--slide-gap-wide); }
+/* SVG is for shapes only; text goes in HTML so it keeps the three sizes */
+.evidence svg { flex: 1 1 0; min-width: 0; width: 100%; height: auto; max-height: 100%; overflow: visible; }
+.stat { display: grid; gap: 1cqh; justify-items: start; flex: 0 1 auto; min-width: 0; }
+.stat b { font: 700 var(--type-focus)/1 var(--font-display); letter-spacing: -0.03em; color: var(--accent); }
+.stat span { color: var(--text-muted); }
+/* stats not in focus wait at title size: in focus mode before their beat, and in build mode once covered */
+.slide-inner .stat.is-past b { font-size: var(--type-title); }
+/* in focus mode the stats wait at title size and the current one grows */
+.slide[data-beat-mode="focus"] .stat b { font-size: var(--type-title); }
+.slide[data-beat-mode="focus"] .stat.is-current b { font-size: var(--type-focus); }
+
+/* diagrams as HTML, so their labels keep the three sizes: a flow of boxes and a timeline */
+.flow { list-style: none; padding: 0 !important; display: flex !important; align-items: stretch; gap: var(--slide-gap-wide); width: 100%; min-width: 0; }
+.flow > li { flex: 1 1 0; min-width: 0; position: relative; display: grid; gap: .8cqh; align-content: center; text-align: center;
+  padding: 3cqh 2cqh; border-radius: 2.5cqh; background: var(--accent-soft); border: .3cqh solid var(--accent); }
+.flow > li.is-current { flex-grow: 2.2; }
+.flow > li b { font-weight: 700; overflow-wrap: anywhere; }
+.flow > li span { color: var(--text-muted); }
+.flow > li + li::before { content: ""; position: absolute; right: calc(100% + 1.6cqh); top: 50%; width: calc(var(--slide-gap-wide) - 3.2cqh); height: .45cqh; background: var(--accent); }
+.flow > li + li::after { content: ""; position: absolute; right: calc(100% + .6cqh); top: 50%; transform: translateY(-45%); border: 1.1cqh solid transparent; border-left: 1.3cqh solid var(--accent); border-right: 0; }
+.timeline { list-style: none; padding: 0 !important; display: flex !important; width: 100%; position: relative; }
+.timeline::before { content: ""; position: absolute; left: 0; right: 0; bottom: calc(1.3em + 2cqh + 1.25cqh); height: .5cqh; background: var(--hairline); }
+.timeline > li { display: grid; justify-items: center; align-content: end; gap: 2cqh; text-align: center; flex: 1 1 0; min-width: 0; position: relative; }
+.timeline > li.is-current { flex-grow: 1.6; }
+.timeline > li b { font-weight: 700; line-height: 1; }
+.timeline > li i { width: 3cqh; height: 3cqh; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 .8cqh var(--surface-strong); font-style: normal; }
+.timeline > li span { color: var(--text-muted); }
+.timeline > li.ok i { background: #30d158; }
+.timeline > li.warn i { background: #ff9f0a; }
+
+/* ---------- beats: the element the speaker is talking about right now ---------- */
+/* data-beat="n" on slide content appears or takes focus at step n; n = 0 is there from the start. */
+.slide-inner [data-beat] {
+  transition: opacity var(--motion-beat) var(--ease-out), transform var(--motion-beat) var(--ease-out),
+              background-color var(--motion-beat) var(--ease-out), box-shadow var(--motion-beat) var(--ease-out);
+}
+/* build (default): later beats hidden, covered beats quieter */
+.slide-inner .is-future { opacity: 0; transform: translateY(1.2cqh); pointer-events: none; }
+.slide-inner svg .is-future, .slide-inner svg .is-current, .slide-inner svg .is-past { transform: none; }
+.slide-inner .is-past { opacity: var(--beat-past); }
+/* stack: covered beats stay at full strength (a diagram that assembles) */
+.slide[data-beat-mode="stack"] .slide-inner .is-past { opacity: 1; }
+/* focus: everything visible from the start; the current element is lit, the rest recedes */
+.slide[data-beat-mode="focus"] .slide-inner .is-future { opacity: var(--beat-dim); transform: none; pointer-events: auto; }
+.slide[data-beat-mode="focus"] .slide-inner .is-past { opacity: var(--beat-dim); }
+/* the highlight itself: a soft accent halo that doesn't shift layout */
+/* the current beat is the focus: it grows to focus size (lists, steps, answers, diagram labels) */
+.slide-inner [data-beat] { transition-property: opacity, transform, background-color, box-shadow, font-size, flex-grow; }
+.slide-inner :is(li, p).is-current:not(.flow > li, .timeline > li) { font-size: var(--type-focus); line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; }
+.slide-inner .flow > li.is-current b, .slide-inner .timeline > li.is-current b { font-size: var(--type-focus); letter-spacing: -0.02em; }
+.slide-inner .flow > li.is-current { box-shadow: 0 0 0 1cqh var(--accent-soft); }
+.slide-inner .timeline > li.is-current i { box-shadow: 0 0 0 .8cqh var(--surface-strong), 0 0 0 1.8cqh var(--accent-soft); }
+.slide-inner .steps li.is-current::before { box-shadow: 0 0 0 1cqh var(--accent-soft); }
+.slide-inner mark { background: none; color: inherit; padding: 0 .1em; border-radius: .3em;
+  background-image: linear-gradient(var(--accent-soft), var(--accent-soft)); background-repeat: no-repeat; background-size: 0% 100%;
+  transition: background-size var(--motion-beat) var(--ease-out), color var(--motion-beat) var(--ease-out); }
+.slide-inner mark.is-current, .slide-inner mark.is-past { opacity: 1; transform: none; }
+.slide-inner mark.is-current { background-size: 100% 100%; color: var(--accent); }
+.slide-inner mark.is-future { opacity: 1; transform: none; pointer-events: auto; }
+
+/* ---------- slide transitions (View Transitions API) ---------- */
+/* Morph only pairs elements while a morph runs; otherwise data-morph names are inert. */
+:root:not([data-vt="morph"]) .slide [data-morph] { view-transition-name: none !important; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+::view-transition-group(stage) { animation-duration: var(--motion-fade); }
+:root[data-vt="fade"]::view-transition-old(stage) { animation: rtr-fade-out var(--motion-fade) var(--ease-in-out) both; }
+:root[data-vt="fade"]::view-transition-new(stage) { animation: rtr-fade-in var(--motion-fade) var(--ease-in-out) both; }
+:root[data-vt="still"]::view-transition-old(stage) { animation: rtr-fade-out var(--motion-still) linear both; }
+:root[data-vt="still"]::view-transition-new(stage) { animation: rtr-fade-in var(--motion-still) linear both; }
+:root[data-vt="morph"]::view-transition-group(*) { animation-duration: var(--motion-morph); animation-timing-function: var(--ease-in-out); }
+:root[data-vt="morph"]::view-transition-old(*), :root[data-vt="morph"]::view-transition-new(*) { animation-duration: var(--motion-morph); }
+/* equal, complementary fades so the glass card never dips in brightness mid-morph */
+:root[data-vt="morph"]::view-transition-old(stage) { animation: rtr-fade-out calc(var(--motion-morph) * .6) var(--ease-in-out) both; }
+:root[data-vt="morph"]::view-transition-new(stage) { animation: rtr-fade-in calc(var(--motion-morph) * .6) var(--ease-in-out) both; }
+/* named elements without a partner: leave early, arrive late, so only the pairs are seen travelling */
+:root[data-vt="morph"]::view-transition-old(*):only-child { animation: rtr-fade-out calc(var(--motion-morph) * .35) var(--ease-out) both; }
+:root[data-vt="morph"]::view-transition-new(*):only-child { animation: rtr-fade-in calc(var(--motion-morph) * .4) var(--ease-out) calc(var(--motion-morph) * .6) both; }
+:root[data-vt="section"][data-dir="fwd"]::view-transition-old(stage)  { animation: rtr-out-left  var(--motion-section) var(--ease-in-out) both; }
+:root[data-vt="section"][data-dir="fwd"]::view-transition-new(stage)  { animation: rtr-in-right  var(--motion-section) var(--ease-in-out) both; }
+:root[data-vt="section"][data-dir="back"]::view-transition-old(stage) { animation: rtr-out-right var(--motion-section) var(--ease-in-out) both; }
+:root[data-vt="section"][data-dir="back"]::view-transition-new(stage) { animation: rtr-in-left   var(--motion-section) var(--ease-in-out) both; }
+@keyframes rtr-fade-out { to { opacity: 0; } }
+@keyframes rtr-fade-in { from { opacity: 0; } }
+@keyframes rtr-out-left  { to   { opacity: 0; transform: translateX(-8%) scale(.96); } }
+@keyframes rtr-in-right  { from { opacity: 0; transform: translateX(8%) scale(.96); } }
+@keyframes rtr-out-right { to   { opacity: 0; transform: translateX(8%) scale(.96); } }
+@keyframes rtr-in-left   { from { opacity: 0; transform: translateX(-8%) scale(.96); } }
+
+/* ---------- chrome ---------- */
+.progress { position: fixed; left: 0; bottom: 0; height: 3px; background: var(--accent); transition: width .3s ease; z-index: 20; }
+.counter { position: fixed; right: 16px; bottom: 12px; font: 600 12px/1 var(--font-sans); color: var(--text-muted); z-index: 20; }
+.help { position: fixed; left: 16px; bottom: 12px; font: 12px/1 var(--font-sans); color: var(--text-muted); opacity: .7; z-index: 20; }
+.notes { display: none; }
+.notes-panel {
+  position: fixed; right: 16px; top: 16px; bottom: 36px; width: min(420px, 40vw);
+  border-radius: var(--radius-lg); padding: var(--space-5); overflow: auto; z-index: 30;
+  font-size: 16px; display: none;
+}
+.notes-panel h4 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); margin-bottom: var(--space-3); }
+.notes-panel .cues { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-2); }
+.notes-panel .cues li { margin: 0; padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); border-left: 3px solid transparent; transition: opacity .2s, background-color .2s; }
+.notes-panel .cues li.is-past { opacity: .45; }
+.notes-panel .cues li.is-current { background: var(--accent-soft); border-left-color: var(--accent); }
+.notes-panel .cues li.is-future { opacity: .75; }
+.notes-panel .say { font-size: 1rem; }
+body.show-notes .notes-panel { display: block; }
+body.show-notes .stage { width: min(calc(96vw - min(440px, 42vw)), calc(90vh * 16 / 9)); margin-right: min(440px, 42vw); }
+
+/* ---------- presenter view (opened with P; stays in sync with the audience window) ---------- */
+.presenter-only { display: none; }
+body.presenter .help, body.presenter .progress { display: none; }
+body.presenter .presenter-only { display: block; }
+body.presenter .deck { place-items: stretch; align-content: start; overflow: auto; padding: 20px; grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr); gap: 20px; }
+body.presenter .stage { width: 100%; margin-right: 0; grid-column: 1; grid-row: 1; }
+body.presenter .notes-panel { display: block; position: static; width: auto; grid-column: 1; grid-row: 2; font-size: 18px; }
+body.presenter .side { display: grid; gap: 16px; grid-column: 2; grid-row: 1 / span 2; align-content: start; }
+.stage--next { view-transition-name: none; }
+body.presenter .stage--next { width: 100%; grid-column: auto; grid-row: auto; opacity: .9; }
+.stage--next .slide { display: block; }
+.clock { border-radius: var(--radius-lg); padding: var(--space-4) var(--space-5); display: grid; gap: 4px; font-family: var(--font-mono); }
+.clock .big { font-size: 40px; font-weight: 700; color: var(--text); }
+.clock .delta { font-size: 15px; font-weight: 600; }
+.clock .delta.behind { color: #ff453a; }
+.clock .delta.ahead { color: #30d158; }
+.side-label { font: 700 11px/1 var(--font-sans); text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); margin-bottom: 6px; }
+
+/* print: one slide per landscape page, every beat visible */
+@media print {
+  @page { size: landscape; margin: 0; }
+  html, body { height: auto; overflow: visible; }
+  .deck { position: static; display: block; padding: 0; }
+  .stage { width: 100%; aspect-ratio: auto; container-type: normal; }
+  .slide { position: relative; display: block !important; width: 100vw; height: 56.25vw; page-break-after: always; break-after: page; animation: none; container-type: size; }
+  .slide-inner { border-radius: 0; border: 0; }
+  .slide-inner [data-beat] { opacity: 1 !important; transform: none !important; background: none !important; box-shadow: none !important; transition: none !important; }
+  .progress, .counter, .help, .notes-panel, .presenter-only { display: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="deck">
+  <div class="stage" id="stage">
+<section class="slide slide--title" data-id="S1" data-at="00:00" data-transition="fade">
+  <div class="slide-inner">
+    <p class="eyebrow" data-morph="kicker">Platform training</p>
+    <h1 data-morph="title">Ship on Friday Without Fear</h1>
+    <h3>Anna Berger</h3>
+  </div>
+  <aside class="notes"><ol class="cues">
+    <li data-beat="0">🧍 sweet spot, left of screen · feet still<p class="say">Good morning, I'm Anna Berger.</p><p class="say">I help engineering teams ship changes without losing sleep.</p></li>
+  </ol></aside>
+</section>
+
+<section class="slide slide--hook" data-id="S2" data-at="00:45" data-transition="still">
+  <div class="slide-inner">
+    <h2>I'm going to show you how to deploy any day of the week without fear, so you get your evenings and weekends back.</h2>
+  </div>
+  <aside class="notes"><ol class="cues">
+    <li data-beat="0">🗣 slow · still · hands at sides · ↘ on "back" · ⏸</li>
+  </ol></aside>
+</section>
+
+<section class="slide slide--statement" data-id="S3" data-at="01:30" data-transition="still">
+  <div class="slide-inner">
+    <p class="eyebrow">Before we get started</p>
+    <h2>What are the top three things that make a deploy feel safe?</h2>
+    <p class="timer">30 s write · 30 s agree · relayers</p>
+  </div>
+  <aside class="notes"><ol class="cues">
+    <li data-beat="0"><p class="say">Take 30 seconds and write down the top three things that make a deploy feel safe.</p>pairs agree · relayers shout out · flipchart · listen for T1–T3</li>
+  </ol></aside>
+</section>
+
+<section class="slide slide--list" data-id="S4" data-at="04:00" data-transition="fade">
+  <div class="slide-inner">
+    <p class="eyebrow">Here's what I'm going to show you today</p>
+    <ol>
+      <li data-morph="t1">Ship small changes every day</li>
+      <li data-morph="t2">Roll back in one click</li>
+      <li data-morph="t3">Watch three numbers after deploying</li>
+    </ol>
+  </div>
+  <aside class="notes"><ol class="cues">
+    <li data-beat="0">let them read · don't read it aloud · ⏸ 5 s<p class="say">I'm going to show you three habits that will let you deploy any day of the week.</p></li>
+  </ol></aside>
+</section>
+
+<section class="slide slide--section" data-id="S5" data-at="05:00" data-transition="morph">
+  <div class="slide-inner">
+    <p class="eyebrow">Takeaway 1</p>
+    <h2 data-morph="t1">Ship small changes every day</h2>
+    <h3>Why the smallest deploy is the safest one</h3>
+  </div>
+  <aside class="notes"><ol class="cues">
+    <li data-beat="0"><p class="say">I'm going to show you why the smallest deploy is the safest one, so the day of the week stops mattering.</p>cross off "small changes"</li>
+  </ol></aside>
+</section>
+
+<section class="slide slide--evidence" data-id="S6" data-at="05:45" data-transition="fade">
+  <div class="slide-inner">
+    <h2 data-morph="claim">Small deploys fail less, and recover faster when they do</h2>
+    <div class="evidence">
+      <div class="stat" data-beat="1" data-morph="stat"><b>4×</b><span>fewer failed deploys under 200 lines</span></div>
+      <div class="stat" data-beat="2"><b>11 min</b><span>median recovery, down from 3 h</span></div>
+    </div>
+  </div>
+  <aside class="notes"><ol class="cues">
+    <li data-beat="0">claim · let it sit · 👀 sweep</li>
+    <li data-beat="1">😊 4× · our own Q3 data, not a vendor number [your data]</li>
+    <li data-beat="2">11 min · "that's a coffee, not a weekend"</li>
+  </ol></aside>
+</section>
+
+<section class="slide slide--evidence" data-id="S7" data-at="07:15" data-transition="morph" data-beat-mode="stack">
+  <div class="slide-inner">
+    <h2 data-morph="claim">Small deploys fail less, and recover faster when they do</h2>
+    <div class="evidence">
+      <ol class="flow" aria-label="Every change goes through build, a canary, then everyone">
+        <li data-beat="1"><b>Build</b><span>every merge</span></li>
+        <li data-beat="2"><b>Canary 5 %</b><span>10 minutes</span></li>
+        <li data-beat="3"><b>Everyone</b><span>if all three stay green</span></li>
+      </ol>
+    </div>
+  </div>
+  <aside class="notes"><ol class="cues">
+    <li data-beat="0">same claim, now the how</li>
+    <li data-beat="1">Build · every merge, same pipeline</li>
+    <li data-beat="2">Canary · 5 % of traffic for 10 minutes</li>
+    <li data-beat="3">Everyone · automatic if green<p class="say">On-call folks in the room, tell everyone else: what's the first thing you check when a deploy goes wrong?</p>❓ Q1 [Expertise]</li>
+  </ol></aside>
+</section>
+
+<section class="slide slide--statement" data-id="S8" data-at="09:00" data-transition="still">
+  <div class="slide-inner">
+    <p class="eyebrow">Agree &amp; see if you're right</p>
+    <h2>Which deploy is riskier: <mark data-beat="1">40 lines on Friday</mark> or <mark data-beat="2">4,000 lines on Tuesday</mark>?</h2>
+    <p class="timer">30 s write · 30 s agree · relayers</p>
+    <p data-beat="3"><strong>4,000 lines on Tuesday.</strong> Size beats the calendar.</p>
+  </div>
+  <aside class="notes"><ol class="cues">
+    <li data-beat="0">⟲<p class="say">Take 30 seconds and write down your answer.</p></li>
+    <li data-beat="1">option A</li>
+    <li data-beat="2">option B · ❓ Q2 [Leading]<p class="say">Turn to the person next to you and AGREE on your answer. Pick a relayer.</p></li>
+    <li data-beat="3"><p class="say">Relayers, what did you come up with?</p>reveal · "Hey, you're getting this."</li>
+  </ol></aside>
+</section>
+
+<section class="slide slide--statement" data-id="S9" data-at="10:30" data-transition="still">
+  <div class="slide-inner">
+    <p class="eyebrow">Let's see if you understand this</p>
+    <h2>Explain why a smaller deploy is safer than a bigger one.</h2>
+    <p class="timer">60 s write</p>
+    <p data-beat="1">Circle <strong>Yes</strong> or <strong>No</strong> on your handout, page 2</p>
+  </div>
+  <aside class="notes"><ol class="cues">
+    <li data-beat="0"><p class="say">Take 60 seconds and write down: explain why a smaller deploy is safer than a bigger one.</p>🧍 walk the room · find a right answer</li>
+    <li data-beat="1"><p class="say">I see you got it right. Would you be willing to share your answer with the class?</p>Yes/No · "If you circled No, don't worry, it'll come."</li>
+  </ol></aside>
+</section>
+
+<section class="slide slide--list" data-id="S10" data-at="11:30" data-transition="fade" data-beat-mode="focus">
+  <div class="slide-inner">
+    <p class="eyebrow">Let's see if you're getting this</p>
+    <ol>
+      <li data-beat="1">What's the line count we aim to stay under?</li>
+      <li data-beat="2">What share of traffic gets the canary, and for how long?</li>
+      <li data-beat="3">What happens to rollback time as the change gets bigger?</li>
+    </ol>
+  </div>
+  <aside class="notes"><ol class="cues">
+    <li data-beat="0"><p class="say">Let's see if you're getting this.</p>easiest first</li>
+    <li data-beat="1">❓ Q3 [Recall] gimme → 200</li>
+    <li data-beat="2">❓ Q4 [Recall] → 5 % for 10 min</li>
+    <li data-beat="3">❓ Q5 [Leading] → it grows<p class="say">Hey, you're getting this. What questions do you have about small changes?</p></li>
+  </ol></aside>
+</section>
+
+<section class="slide slide--section" data-id="S11" data-at="12:30" data-transition="section">
+  <div class="slide-inner">
+    <p class="eyebrow">Takeaway 2</p>
+    <h2>Roll back in one click</h2>
+    <h3>Undo a bad deploy in under two minutes</h3>
+  </div>
+  <aside class="notes"><ol class="cues">
+    <li data-beat="0"><p class="say">I'm going to show you how to undo a bad deploy in under two minutes, without asking anyone for permission.</p>cross off "easy rollback", "feature flags"</li>
+  </ol></aside>
+</section>
+
+<section class="slide slide--steps" data-id="S12" data-at="13:15" data-transition="fade">
+  <div class="slide-inner">
+    <h2>Rollback is a button, not a project</h2>
+    <ol class="steps">
+      <li data-beat="1">Spot it: the alert names your deploy</li>
+      <li data-beat="2">Press rollback, no approval needed</li>
+      <li data-beat="3">Confirm the three numbers recover</li>
+      <li data-beat="4">Write one line in the team channel</li>
+    </ol>
+  </div>
+  <aside class="notes"><ol class="cues">
+    <li data-beat="0">🧍 step to the screen<p class="say">Write these four steps down.</p></li>
+    <li data-beat="1">spot · the alert links the deploy</li>
+    <li data-beat="2">press · whoever is on call · no ticket</li>
+    <li data-beat="3">confirm · back to green within minutes</li>
+    <li data-beat="4">one line · ❓ Q6 [Relevance]<p class="say">How long would a rollback take on your service today?</p>back to sweet spot</li>
+  </ol></aside>
+</section>
+
+<section class="slide slide--evidence" data-id="S13" data-at="15:30" data-transition="fade" data-beat-mode="stack">
+  <div class="slide-inner">
+    <h2>The 3 a.m. rollback took eleven minutes, not a weekend</h2>
+    <div class="evidence">
+      <ol class="timeline" aria-label="Timeline of the 3 a.m. rollback">
+        <li data-beat="1"><b>03:02</b><i></i><span>deploy</span></li>
+        <li data-beat="1" class="warn"><b>03:04</b><i></i><span>alert</span></li>
+        <li data-beat="2"><b>03:06</b><i></i><span>one click</span></li>
+        <li data-beat="3" class="ok"><b>03:13</b><i></i><span>all green</span></li>
+      </ol>
+    </div>
+  </div>
+  <aside class="notes"><ol class="cues">
+    <li data-beat="0">😊 story with a happy ending [your story] · 🔉 softer</li>
+    <li data-beat="1">03:02 deploy, 03:04 alert</li>
+    <li data-beat="2">03:06 rollback · one click</li>
+    <li data-beat="3">03:13 green · back to sleep · ↗ then ↘</li>
+  </ol></aside>
+</section>
+
+<section class="slide slide--list" data-id="S14" data-at="17:30" data-transition="fade" data-beat-mode="focus">
+  <div class="slide-inner">
+    <p class="eyebrow">Let's see if you're getting this</p>
+    <ol>
+      <li data-beat="1">What's the first step when the alert fires?</li>
+      <li data-beat="2">Who is allowed to press rollback?</li>
+      <li data-beat="3">Why write one line in the channel afterwards?</li>
+    </ol>
+  </div>
+  <aside class="notes"><ol class="cues">
+    <li data-beat="0"><p class="say">Let's see if you're getting this.</p></li>
+    <li data-beat="1">❓ Q7 [Recall] gimme → spot it</li>
+    <li data-beat="2">❓ Q8 [Recall] → whoever is on call</li>
+    <li data-beat="3">❓ Q9 [Leading] → the next person learns<p class="say">What questions do you have about rollbacks?</p></li>
+  </ol></aside>
+</section>
+
+<section class="slide slide--section" data-id="S15" data-at="19:00" data-transition="section">
+  <div class="slide-inner">
+    <p class="eyebrow">Takeaway 3</p>
+    <h2>Watch three numbers after deploying</h2>
+    <h3>Know within ten minutes whether a deploy is healthy</h3>
+  </div>
+  <aside class="notes"><ol class="cues">
+    <li data-beat="0"><p class="say">I'm going to show you the three numbers that tell you within ten minutes whether a deploy is healthy.</p>cross off "monitoring"</li>
+  </ol></aside>
+</section>
+
+<section class="slide slide--evidence" data-id="S16" data-at="19:45" data-transition="fade" data-beat-mode="focus">
+  <div class="slide-inner">
+    <h2>Three numbers tell you if a deploy is healthy</h2>
+    <div class="evidence">
+      <div class="stat" data-beat="1"><b>Errors</b><span>share of failed requests</span></div>
+      <div class="stat" data-beat="2"><b>Latency</b><span>slowest 5 % of requests</span></div>
+      <div class="stat" data-beat="3"><b>Saturation</b><span>how full the service is</span></div>
+    </div>
+  </div>
+  <aside class="notes"><ol class="cues">
+    <li data-beat="0"><p class="say">Write these three down.</p>all three visible first</li>
+    <li data-beat="1">errors · the first to move</li>
+    <li data-beat="2">latency · the slow tail, not the average</li>
+    <li data-beat="3">saturation · CPU, memory, queues · "pretty neat, huh?"</li>
+  </ol></aside>
+</section>
+
+<section class="slide slide--statement" data-id="S17" data-at="23:00" data-transition="still">
+  <div class="slide-inner">
+    <h2>Which of the three numbers would have caught your last incident?</h2>
+  </div>
+  <aside class="notes"><ol class="cues">
+    <li data-beat="0">❓ Q10 [Relevance] · take three answers · tie back to the hook</li>
+  </ol></aside>
+</section>
+
+<section class="slide slide--list" data-id="S18" data-at="24:30" data-transition="section">
+  <div class="slide-inner">
+    <ol>
+      <li data-morph="t1">Ship small changes every day</li>
+      <li data-morph="t2">Roll back in one click</li>
+      <li data-morph="t3">Watch three numbers after deploying</li>
+    </ol>
+    <p data-beat="1">You have just learned three habits that will let you deploy any day of the week and get your evenings and weekends back.</p>
+  </div>
+  <aside class="notes"><ol class="cues">
+    <li data-beat="0">stay on this slide · let them read</li>
+    <li data-beat="1">↘ on "back"<p class="say">Ship one change under 200 lines, behind a flag, before next Friday.</p><p class="say">What questions do you have about shipping without fear?</p>⏸ 7 s</li>
+  </ol></aside>
+</section>
+
+<section class="slide slide--end" data-id="S19" data-at="27:30" data-transition="fade">
+  <div class="slide-inner">
+    <h2>Thank you</h2>
+    <p>anna.berger@example.com</p>
+  </div>
+  <aside class="notes"><ol class="cues">
+    <li data-beat="0"><p class="say">I promised you we'd end at half past, and it's half past. If you have more questions, I'll stick around.</p><p class="say">Thank you for your great questions.</p><p class="say">Have a calm Friday.</p>step away from the sweet spot</li>
+  </ol></aside>
+</section>
+
+  </div>
+  <aside class="notes-panel" id="notesPanel" aria-live="polite"><h4 id="notesTitle">Notes</h4><div id="notesBody"></div></aside>
+  <div class="side presenter-only">
+    <div class="clock glass"><span class="side-label">Elapsed · R reset</span><span class="big" id="elapsed">00:00</span><span class="delta" id="delta"></span></div>
+    <div><div class="side-label" id="nextLabel">Next</div><div class="stage stage--next" id="nextStage"></div></div>
+  </div>
+</div>
+<div class="progress" id="progress"></div>
+<div class="counter" id="counter"></div>
+<div class="help no-print">← → step · N notes · P presenter · T theme · F fullscreen</div>
+
+<script>
+(function () {
+  /* UI strings: translate with the rest of the template chrome */
+  var L = { notes: "Notes", next: "Next", beat: "beat", end: "End", plan: "Plan", onTime: "on time", behind: "behind", ahead: "ahead" };
+
+  var root = document.documentElement, body = document.body;
+  var slides = Array.prototype.slice.call(document.querySelectorAll("#stage > .slide"));
+  var presenter = /[?&]presenter\b/.test(location.search);
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var notesBody = document.getElementById("notesBody"), notesTitle = document.getElementById("notesTitle");
+  var i = -1, b = 0;            /* target position, updated synchronously so fast key presses don't skip */
+  var running = null, peer = window.opener || null, channel = null;
+  if (!document.startViewTransition) root.classList.add("no-vt");
+  if (presenter) body.classList.add("presenter", "show-notes");
+
+  /* data-morph="hook" → view-transition-name: m-hook (inert unless a morph runs); count beats per slide */
+  slides.forEach(function (s) {
+    s.querySelectorAll(".slide-inner [data-morph]").forEach(function (el) {
+      el.style.viewTransitionName = "m-" + el.getAttribute("data-morph").replace(/[^A-Za-z0-9_-]/g, "-");
+    });
+    var max = 0;
+    s.querySelectorAll(".slide-inner [data-beat]").forEach(function (el) { max = Math.max(max, parseInt(el.getAttribute("data-beat"), 10) || 0); });
+    s._beats = max;
+  });
+
+  /* slide content: beat 0 is the base state (never highlighted). notes: the cue for beat 0 is current on arrival. */
+  function mark(scope, beat, isNotes) {
+    var focus = !!scope.closest("[data-beat-mode='focus']");
+    scope.querySelectorAll("[data-beat]").forEach(function (el) {
+      var n = parseInt(el.getAttribute("data-beat"), 10) || 0, base = isNotes ? -1 : 0;
+      el.classList.toggle("is-future", n > beat);
+      el.classList.toggle("is-current", n === beat && n > base);
+      el.classList.toggle("is-past", n < beat && n > base);
+      if (!isNotes && n > beat && !focus) el.setAttribute("aria-hidden", "true"); else el.removeAttribute("aria-hidden");
+    });
+  }
+
+  function render(n, beat) {
+    var s = slides[n];
+    slides.forEach(function (x, k) { x.classList.toggle("is-active", k === n); x.setAttribute("aria-hidden", k === n ? "false" : "true"); });
+    mark(s.querySelector(".slide-inner") || s, beat, false);
+    var notes = s.querySelector(".notes");
+    notesTitle.textContent = (s.dataset.id || ("S" + (n + 1))) + " · " + L.notes + (s._beats ? " · " + beat + "/" + s._beats : "");
+    notesBody.innerHTML = notes ? notes.innerHTML : "";
+    mark(notesBody, beat, true);
+    var cur = notesBody.querySelector(".is-current");
+    if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: "nearest" });
+    document.getElementById("progress").style.width = ((n + 1) / slides.length * 100) + "%";
+    document.getElementById("counter").textContent = (n + 1) + " / " + slides.length;
+    var h = "#" + (n + 1) + (beat ? "." + beat : "");
+    if (location.hash !== h) history.replaceState(null, "", h);
+    if (presenter) renderPresenter(n, beat);
+  }
+
+  /* the transition is declared on the later of the two slides, so going back replays it in reverse */
+  function kindFor(from, to) {
+    if (from < 0 || presenter || document.hidden) return "cut";
+    var k = Math.abs(to - from) > 1 ? "fade" : (slides[Math.max(from, to)].dataset.transition || "fade");
+    if (["fade", "morph", "section", "still", "cut"].indexOf(k) < 0) k = "fade";
+    if (reduceMotion.matches && k !== "cut") k = "fade";
+    return k;
+  }
+
+  function go(n, beat, quiet) {
+    n = Math.min(Math.max(n, 0), slides.length - 1);
+    beat = Math.min(Math.max(beat, 0), slides[n]._beats);
+    if (n === i && beat === b) return;
+    var from = i, kind = n === from ? "cut" : kindFor(from, n);
+    i = n; b = beat;
+    if (!quiet) send(n, beat);
+    if (running) running.skipTransition();
+    if (kind === "cut" || !document.startViewTransition) { render(n, beat); return; }
+    root.dataset.vt = kind; root.dataset.dir = n > from ? "fwd" : "back";
+    /* render the latest target, not this call's: a skipped transition's callback may run after a newer one */
+    var t = document.startViewTransition(function () { render(i, b); });
+    running = t;
+    t.ready.catch(function () {});
+    t.finished.finally(function () { if (running === t) { running = null; delete root.dataset.vt; delete root.dataset.dir; } });
+  }
+
+  function next() { if (b < slides[i]._beats) go(i, b + 1); else if (i < slides.length - 1) go(i + 1, 0); }
+  function prev() { if (b > 0) go(i, b - 1); else if (i > 0) go(i - 1, slides[i - 1]._beats); }
+
+  /* audience ↔ presenter sync: postMessage between opener and child (works from file://), BroadcastChannel over http */
+  function send(n, beat) {
+    var msg = { rtr: 1, i: n, b: beat };
+    try { if (peer && !peer.closed) peer.postMessage(msg, "*"); } catch (e) {}
+    try { if (channel) channel.postMessage(msg); } catch (e) {}
+  }
+  function receive(d, src) {
+    if (!d || d.rtr !== 1 || typeof d.i !== "number") return;
+    if (src && src !== window) peer = src;
+    go(d.i, d.b | 0, true);
+  }
+  window.addEventListener("message", function (e) { receive(e.data, e.source); });
+  try { channel = new BroadcastChannel("rtr:" + location.pathname); channel.onmessage = function (e) { receive(e.data); }; } catch (e) {}
+
+  function openPresenter() {
+    var url = location.href.split("#")[0].split("?")[0] + "?presenter#" + (i + 1) + (b ? "." + b : "");
+    peer = window.open(url, "rtr-presenter", "width=1280,height=800") || peer;
+  }
+
+  /* presenter: preview of the next step and a clock against the timing plan (data-at="mm:ss") */
+  var t0 = Date.now(), nextStage = document.getElementById("nextStage");
+  function mmss(sec) { var neg = sec < 0; sec = Math.abs(Math.round(sec)); return (neg ? "−" : "") + String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0"); }
+  function planned(s) { var a = (s.dataset.at || "").split(":"); return a.length === 2 ? (+a[0]) * 60 + (+a[1]) : null; }
+  function renderPresenter(n, beat) {
+    var same = beat < slides[n]._beats, nx = same ? slides[n] : slides[n + 1];
+    nextStage.innerHTML = "";
+    document.getElementById("nextLabel").textContent = !nx ? L.end : (same ? L.next + ": " + L.beat + " " + (beat + 1) : L.next + ": " + (nx.dataset.id || "S" + (n + 2)));
+    if (!nx) return tick();
+    var c = nx.cloneNode(true);
+    c.classList.add("is-active");
+    c.querySelectorAll("[data-morph]").forEach(function (el) { el.style.viewTransitionName = "none"; });
+    nextStage.appendChild(c);
+    mark(c.querySelector(".slide-inner") || c, same ? beat + 1 : 0, false);
+    tick();
+  }
+  function tick() {
+    if (!presenter || i < 0) return;
+    var el = (Date.now() - t0) / 1000, p = planned(slides[i]), d = document.getElementById("delta");
+    document.getElementById("elapsed").textContent = mmss(el);
+    if (p === null) { d.textContent = ""; d.className = "delta"; return; }
+    var diff = el - p, ok = Math.abs(diff) < 30;
+    d.textContent = L.plan + " " + mmss(p) + " · " + (ok ? L.onTime : (diff > 0 ? mmss(diff) + " " + L.behind : mmss(-diff) + " " + L.ahead));
+    d.className = "delta" + (ok ? "" : (diff > 0 ? " behind" : " ahead"));
+  }
+  if (presenter) setInterval(tick, 1000);
+
+  document.addEventListener("keydown", function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    switch (e.key) {
+      case "ArrowRight": case "ArrowDown": case "PageDown": case " ": case "Enter": e.preventDefault(); next(); break;
+      case "ArrowLeft": case "ArrowUp": case "PageUp": case "Backspace": e.preventDefault(); prev(); break;
+      case "Home": go(0, 0); break;
+      case "End": go(slides.length - 1, slides[slides.length - 1]._beats); break;
+      case "n": case "N": if (!presenter) body.classList.toggle("show-notes"); break;
+      case "p": case "P": if (!presenter) openPresenter(); break;
+      case "r": case "R": t0 = Date.now(); tick(); break;
+      case "t": case "T":
+        var dark = root.getAttribute("data-theme") === "dark" ||
+          (!root.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
+        root.setAttribute("data-theme", dark ? "light" : "dark"); break;
+      case "f": case "F":
+        if (!document.fullscreenElement) { root.requestFullscreen && root.requestFullscreen(); }
+        else { document.exitFullscreen && document.exitFullscreen(); } break;
+    }
+  });
+  var x0 = null;
+  document.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener("touchend", function (e) {
+    if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) { if (dx < 0) next(); else prev(); } x0 = null;
+  });
+  document.getElementById("stage").addEventListener("click", function (e) {
+    if (e.target.closest("a")) return;
+    var r = this.getBoundingClientRect(); if (e.clientX - r.left > r.width / 3) next(); else prev();
+  });
+  function fromHash() {
+    var m = /^#(\d+)(?:\.(\d+))?$/.exec(location.hash);
+    return m ? [parseInt(m[1], 10) - 1, parseInt(m[2] || "0", 10)] : [0, 0];
+  }
+  window.addEventListener("hashchange", function () { var h = fromHash(); go(h[0], h[1], false); });
+  var h0 = fromHash(); go(h0[0], h0[1], true);
+})();
+</script>
+</body>
+</html>

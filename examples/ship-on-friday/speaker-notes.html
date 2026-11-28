@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="rule-the-room skill">
+<title>Ship on Friday Without Fear · Speaker notes</title>
+<style>
+/* Rule the Room — default "Liquid Glass" design system.
+   Token contract: templates use ONLY the variables below. Override them from DESIGN.md. */
+
+:root {
+  color-scheme: light dark;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 40px;
+  --blur: 28px;
+
+  /* deck type: three roles, sized relative to the slide's height */
+  --type-focus: 8cqh;        /* what the audience looks at now: always the largest text on a slide */
+  --type-title: 4.8cqh;      /* the slide headline */
+  --type-body: 3.4cqh;       /* everything else */
+  /* deck space: the card's safe area and the rhythm between blocks */
+  --slide-pad-y: 9cqh;
+  --slide-pad-x: 12cqh;
+  --slide-gap: 4cqh;
+  --slide-gap-tight: 2.2cqh;
+  --slide-gap-wide: 6cqh;
+
+  /* motion (deck). Duration grows with the size of what moves; entries ease out. */
+  --motion-beat: 260ms;      /* one element appears or takes focus */
+  --motion-fade: 360ms;      /* next point within a takeaway */
+  --motion-morph: 560ms;     /* shared elements glide to their new place */
+  --motion-section: 720ms;   /* a new takeaway begins */
+  --motion-still: 180ms;     /* hook, circle of knowledge, agree-and-see */
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --beat-past: .5;           /* covered points stay readable, just quieter */
+  --beat-dim: .28;           /* focus mode: everything except the current element */
+
+  /* light */
+  --bg: #eef2f8;
+  --mesh-1: rgba(0, 122, 255, .28);
+  --mesh-2: rgba(175, 82, 222, .22);
+  --mesh-3: rgba(48, 176, 199, .24);
+  --surface: rgba(255, 255, 255, .58);
+  --surface-strong: rgba(255, 255, 255, .78);
+  --border: rgba(255, 255, 255, .75);
+  --hairline: rgba(15, 23, 42, .10);
+  --highlight: rgba(255, 255, 255, .9);
+  --shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 12px 40px rgba(15, 23, 42, .12);
+  --text: #0b1220;
+  --text-muted: #4b5568;
+  --accent: #007AFF;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(0, 122, 255, .12);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #05070d;
+    --mesh-1: rgba(10, 132, 255, .35);
+    --mesh-2: rgba(191, 90, 242, .28);
+    --mesh-3: rgba(64, 200, 224, .22);
+    --surface: rgba(28, 32, 44, .52);
+    --surface-strong: rgba(36, 40, 54, .74);
+    --border: rgba(255, 255, 255, .14);
+    --hairline: rgba(255, 255, 255, .10);
+    --highlight: rgba(255, 255, 255, .22);
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 16px 48px rgba(0, 0, 0, .45);
+    --text: #f2f4f8;
+    --text-muted: #a3acbd;
+    --accent: #0A84FF;
+    --accent-contrast: #ffffff;
+    --accent-soft: rgba(10, 132, 255, .2);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #05070d;
+  --mesh-1: rgba(10, 132, 255, .35);
+  --mesh-2: rgba(191, 90, 242, .28);
+  --mesh-3: rgba(64, 200, 224, .22);
+  --surface: rgba(28, 32, 44, .52);
+  --surface-strong: rgba(36, 40, 54, .74);
+  --border: rgba(255, 255, 255, .14);
+  --hairline: rgba(255, 255, 255, .10);
+  --highlight: rgba(255, 255, 255, .22);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 16px 48px rgba(0, 0, 0, .45);
+  --text: #f2f4f8;
+  --text-muted: #a3acbd;
+  --accent: #0A84FF;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(10, 132, 255, .2);
+}
+
+/* ---------- base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font: 17px/1.5 var(--font-sans);
+  color: var(--text);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(60vmax 50vmax at 8% 0%, var(--mesh-1), transparent 60%),
+    radial-gradient(55vmax 45vmax at 100% 20%, var(--mesh-2), transparent 60%),
+    radial-gradient(60vmax 50vmax at 40% 110%, var(--mesh-3), transparent 60%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+:lang(de) { hyphens: auto; -webkit-hyphens: auto; }
+h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 var(--space-3); }
+h1 { font-size: clamp(2rem, 4vw + 1rem, 3.25rem); font-weight: 700; }
+h2 { font-size: clamp(1.4rem, 1.2vw + 1rem, 1.9rem); font-weight: 700; }
+h3 { font-size: 1.2rem; font-weight: 650; }
+p, ul, ol { margin: 0 0 var(--space-4); }
+li + li { margin-top: var(--space-1); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code { font-family: var(--font-mono); font-size: .9em; background: var(--accent-soft); padding: .1em .35em; border-radius: 6px; }
+blockquote { margin: 0 0 var(--space-4); padding: var(--space-3) var(--space-4); border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+hr { border: 0; border-top: 1px solid var(--hairline); margin: var(--space-5) 0; }
+
+/* ---------- glass material ---------- */
+.glass, .card, .topbar, .slide-inner, .notes-panel, .pill {
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(180%);
+  backdrop-filter: blur(var(--blur)) saturate(180%);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 1px 0 var(--highlight), var(--shadow);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass, .card, .topbar, .slide-inner, .notes-panel, .pill { background: var(--surface-strong); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass, .card, .topbar, .slide-inner, .notes-panel, .pill {
+    background: var(--surface-strong); -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+}
+/* Reduced motion: no movement, but keep short fades so state changes stay visible (WCAG 2.3.3, C39). */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-property: opacity, color, background-color, border-color, box-shadow !important;
+    transition-duration: 150ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- page layout (notes, coaching, handout) ---------- */
+.page { max-width: 920px; margin: 0 auto; padding: var(--space-5) var(--space-4) var(--space-6); }
+.topbar {
+  position: sticky; top: var(--space-3); z-index: 5;
+  display: flex; align-items: center; gap: var(--space-3); justify-content: space-between;
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border-radius: 999px; margin-bottom: var(--space-5);
+}
+.topbar .kind { font-weight: 600; font-size: .9rem; color: var(--text-muted); }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; font-size: .85rem; font-weight: 600; color: var(--text); cursor: pointer; font-family: inherit; }
+.pill--accent { background: var(--accent); color: var(--accent-contrast); border-color: transparent; }
+header.hero { padding: var(--space-5) var(--space-2) var(--space-5); }
+header.hero .subtitle { font-size: 1.15rem; color: var(--text-muted); margin: 0; }
+.card { border-radius: var(--radius-lg); padding: var(--space-5); margin-bottom: var(--space-5); }
+.card > :last-child { margin-bottom: 0; }
+.muted { color: var(--text-muted); }
+.say {
+  font-size: 1.08rem; font-weight: 600; padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md); background: var(--accent-soft); border: 1px solid var(--hairline);
+}
+.say::before { content: "“"; color: var(--accent); margin-right: 2px; }
+.say::after { content: "”"; color: var(--accent); margin-left: 2px; }
+:lang(de) .say::before { content: "„"; }
+:lang(de) .say::after { content: "“"; }
+/* a scripted line that mixes quotes with cues ("Relayers?" → answer): no automatic quote marks */
+.say--cue::before, .say--cue::after { content: none !important; }
+.time { display: inline-block; font-family: var(--font-mono); font-size: .85rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 2px 10px; border-radius: 999px; margin-right: var(--space-2); }
+.tag { display: inline-block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--hairline); color: var(--text-muted); vertical-align: middle; }
+.table-wrap { overflow-x: auto; margin-bottom: var(--space-4); border-radius: var(--radius-md); border: 1px solid var(--hairline); }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+th { font-weight: 650; color: var(--text-muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; }
+tr:last-child td { border-bottom: 0; }
+details { border-radius: var(--radius-md); border: 1px solid var(--hairline); padding: var(--space-3) var(--space-4); margin-bottom: var(--space-3); }
+details > summary { cursor: pointer; font-weight: 600; }
+.checklist { list-style: none; padding-left: 0; }
+.checklist li { padding-left: 1.8em; position: relative; }
+.checklist li::before { content: ""; position: absolute; left: 0; top: .2em; width: 1.05em; height: 1.05em; border: 1.5px solid var(--text-muted); border-radius: 5px; }
+
+/* handout helpers */
+.box { border: 1.5px solid var(--accent); border-radius: var(--radius-md); padding: var(--space-4); margin-bottom: var(--space-4); }
+.write-lines { --lines: 3; height: calc(var(--lines) * 2.1em); background-image: repeating-linear-gradient(to bottom, transparent 0 calc(2.1em - 1px), var(--hairline) calc(2.1em - 1px) 2.1em); margin-bottom: var(--space-4); }
+.yesno { display: flex; justify-content: space-between; gap: var(--space-4); padding: var(--space-2) 0; border-bottom: 1px solid var(--hairline); }
+.yesno::after { content: "Yes  /  No"; white-space: pre; font-weight: 600; color: var(--text-muted); }
+:lang(de) .yesno::after { content: "Ja  /  Nein"; }
+footer.doc-footer { font-size: .85rem; color: var(--text-muted); text-align: center; padding-top: var(--space-5); }
+
+/* ---------- print ---------- */
+@media print {
+  @page { margin: 16mm 14mm; }
+  :root { --text: #000; --text-muted: #444; --accent: #000; --accent-soft: transparent; --hairline: #bbb; }
+  body { background: #fff !important; font-size: 11pt; }
+  .glass, .card, .topbar, .slide-inner, .notes-panel, .pill {
+    background: #fff !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important;
+  }
+  .topbar, .no-print { display: none !important; }
+  .page { max-width: none; padding: 0; }
+  .card { border: 1px solid #ccc; border-radius: 8px; padding: 10pt 12pt; break-inside: avoid; margin-bottom: 10pt; }
+  .say { border: 1px solid #999; }
+  .box { border-color: #000; }
+  h1 { font-size: 22pt; } h2 { font-size: 15pt; }
+  a { color: #000; }
+}
+
+</style>
+</head>
+<!-- add class="handout" for the handout -->
+<body>
+<div class="page">
+  <nav class="topbar no-print" aria-label="Document">
+    <span class="kind">Speaker notes</span>
+    <span>
+      <button class="pill" type="button" id="theme" aria-label="Toggle light/dark">◐</button>
+      <button class="pill pill--accent" type="button" onclick="window.print()">Print</button>
+    </span>
+  </nav>
+
+  <header class="hero">
+    <h1>Ship on Friday Without Fear</h1>
+    <p class="subtitle">Blueprint for Anna Berger · Training · 30 min · ~25 backend engineers and team leads</p>
+  </header>
+
+  <main>
+<section class="card"><h2>One-screen overview</h2>
+<div class="table-wrap"><table><thead><tr><th>Clock</th><th>Block</th><th>Slides</th></tr></thead><tbody><tr><td>00:00</td><td>Open</td><td>S1</td></tr><tr><td>00:45</td><td>Hook</td><td>S2</td></tr><tr><td>01:30</td><td>Circle of knowledge</td><td>S3</td></tr><tr><td>04:00</td><td>Takeaways</td><td>S4</td></tr><tr><td>05:00</td><td>T1 Ship small changes every day</td><td>S5–S10</td></tr><tr><td>12:30</td><td>T2 Roll back in one click</td><td>S11–S14</td></tr><tr><td>19:00</td><td>T3 Watch three numbers after deploying</td><td>S15–S17</td></tr><tr><td>24:30</td><td>Summary and Q&amp;A</td><td>S18</td></tr><tr><td>27:30</td><td>Close</td><td>S19</td></tr><tr><td>28:00</td><td>Buffer</td><td>–</td></tr></tbody></table></div>
+<p><strong>Takeaways:</strong> T1 Ship small changes every day · T2 Roll back in one click · T3 Watch three numbers after deploying</p>
+<p><strong>Circle of knowledge: listen for and cross off</strong></p>
+<ul><li>small changes, code review, tests, CI → T1</li><li>canary releases → T1 (S7) and T2</li><li>easy rollback, feature flags → T2</li><li>monitoring, alerts, dashboards → T3</li><li>anything else you know → weave it in · otherwise 🅿</li></ul>
+</section>
+<section class="card"><h2><span class="time">00:00–00:45</span>Open · S1</h2>
+<p><strong>Stance:</strong> 🧍 walk to the sweet spot, left of the screen · feet still for 10–30 s · hands at sides · fingers touch thumbs</p>
+<p class="say">Good morning, I'm Anna Berger. ↘</p>
+<p class="say">I help engineering teams ship changes without losing sleep.</p>
+<p><strong>Voice:</strong> even, confident · <strong>Eyes:</strong> 👀 everyone for half a second</p>
+</section>
+<section class="card"><h2><span class="time">00:45–01:30</span>Hook · S2</h2>
+<p class="say"><span class="tag">slow, still</span> I'm going to show you how to deploy any day of the week without fear, so you get your evenings and weekends back. ↘ ⏸</p>
+</section>
+<section class="card"><h2><span class="time">01:30–04:00</span>Circle of knowledge · S3</h2>
+<p class="say">Before we get started, I want to know what you think. Take 30 seconds and write down the top three things that make a deploy feel safe.</p>
+<ul><li>⏱ 30 s · 👀 sweep, don't watch the clock</li></ul>
+<p class="say">Now take 30 seconds and agree with your neighbor on your number-one answer. Pick a relayer.</p>
+<p class="say">Relayers, what did you come up with? Shout it out!</p>
+<ul><li>🧍 to the flipchart · write every answer · their words, not yours</li><li>back to the sweet spot</li></ul>
+</section>
+<section class="card"><h2><span class="time">04:00–05:00</span>Takeaways · S4</h2>
+<p class="say">Here's what I'm going to show you today.</p>
+<ul><li>⏸ 5 s · let them read · don't read it aloud</li></ul>
+<p class="say">I'm going to show you three habits that will let you deploy any day of the week.</p>
+</section>
+<section class="card"><h2><span class="time">05:00–12:30</span>T1 Ship small changes every day · S5–S10</h2>
+<p class="say"><span class="tag">S5·b0</span> I'm going to show you why the smallest deploy is the safest one, so the day of the week stops mattering.</p>
+<ul><li>cross off "small changes" on the flipchart</li><li>S6·b0 claim · let it sit · 👀 sweep</li><li>S6·b1 😊 4× · our own Q3 data, not a vendor number [your data]</li><li>S6·b2 11 min · "that's a coffee, not a weekend"</li><li>S7·b0 same claim, now the how</li><li>S7·b1 Build · every merge · S7·b2 Canary · 5 % for 10 min · S7·b3 Everyone · automatic if green</li></ul>
+<p class="say say--cue"><span class="tag">S7·b3</span> ❓ Q1 [Expertise] "On-call folks in the room, tell everyone else: what's the first thing you check when a deploy goes wrong?"</p>
+<ul><li>⟲ S8 agree-and-see · activity change</li></ul>
+<p class="say"><span class="tag">S8·b0</span> Take 30 seconds and write down your answer.</p>
+<p class="say say--cue"><span class="tag">S8·b2</span> ❓ Q2 [Leading] "Which deploy is riskier: 40 lines on Friday or 4,000 lines on Tuesday? Turn to the person next to you and AGREE on your answer. Pick a relayer."</p>
+<p class="say say--cue"><span class="tag">S8·b3</span> "Relayers, what did you come up with?" → answer: 4,000 lines on Tuesday · "Hey, you're getting this."</p>
+<ul><li>😊 brainteaser moment · enjoy the split room</li></ul>
+<p class="say"><span class="tag">S9·b0</span> Let's see if you understand this. Take 60 seconds and write down: explain why a smaller deploy is safer than a bigger one.</p>
+<ul><li>🧍 walk the room · find a right answer: fewer things can break, the cause is easy to find, the rollback is small</li></ul>
+<p class="say say--cue"><span class="tag">S9·b1</span> "I see you got it right. Would you be willing to share your answer with the class?" · "Circle Yes or No on your handout, page 2. If you circled No, don't worry, it'll come. Let's talk at the break."</p>
+<p class="say"><span class="tag">S10·b0</span> Let's see if you're getting this.</p>
+<p class="say say--cue"><span class="tag">S10·b1</span> ❓ Q3 [Recall] "What's the line count we aim to stay under?" → 200</p>
+<p class="say say--cue"><span class="tag">S10·b2</span> ❓ Q4 [Recall] "What share of traffic gets the canary, and for how long?" → 5 % for 10 minutes</p>
+<p class="say say--cue"><span class="tag">S10·b3</span> ❓ Q5 [Leading] "What happens to rollback time as the change gets bigger?" → it grows</p>
+<p class="say">Hey, you're getting this. What questions do you have about small changes?</p>
+<ul><li>🔀 Glance-cover if lost: "Write that down." / "Look at your handout, page 1."</li><li>⏱ 12:30 → S11</li></ul>
+</section>
+<section class="card"><h2><span class="time">12:30–19:00</span>T2 Roll back in one click · S11–S14</h2>
+<p class="say"><span class="tag">S11·b0</span> I'm going to show you how to undo a bad deploy in under two minutes, without asking anyone for permission.</p>
+<ul><li>cross off "easy rollback" and "feature flags"</li></ul>
+<p class="say"><span class="tag">S12·b0</span> Write these four steps down.</p>
+<ul><li>🧍 step to the screen · point once · back</li><li>S12·b1 Spot it · the alert links the deploy</li><li>S12·b2 Press rollback · whoever is on call · no ticket</li><li>S12·b3 Confirm · the three numbers recover</li><li>S12·b4 One line in the team channel</li></ul>
+<p class="say say--cue"><span class="tag">S12·b4</span> ❓ Q6 [Relevance] "How long would a rollback take on your service today?"</p>
+<ul><li>😊 S13 story with a happy ending [your story] · 🔉 softer · slower</li><li>S13·b1 03:02 deploy, 03:04 alert · S13·b2 03:06 one click · S13·b3 03:13 green · back to sleep ↗ ↘</li></ul>
+<p class="say"><span class="tag">S14·b0</span> Let's see if you're getting this.</p>
+<p class="say say--cue"><span class="tag">S14·b1</span> ❓ Q7 [Recall] "What's the first step when the alert fires?" → spot it</p>
+<p class="say say--cue"><span class="tag">S14·b2</span> ❓ Q8 [Recall] "Who is allowed to press rollback?" → whoever is on call</p>
+<p class="say say--cue"><span class="tag">S14·b3</span> ❓ Q9 [Leading] "Why write one line in the channel afterwards?" → so the next person learns and the fix gets owned</p>
+<p class="say">Hey, you're getting this. What questions do you have about rollbacks?</p>
+<ul><li>⏱ 19:00 → S15</li></ul>
+</section>
+<section class="card"><h2><span class="time">19:00–24:30</span>T3 Watch three numbers after deploying · S15–S17</h2>
+<p class="say"><span class="tag">S15·b0</span> I'm going to show you the three numbers that tell you within ten minutes whether a deploy is healthy.</p>
+<ul><li>cross off "monitoring"</li></ul>
+<p class="say"><span class="tag">S16·b0</span> Write these three down.</p>
+<ul><li>S16·b1 errors · the first to move</li><li>S16·b2 latency · the slow tail, not the average</li><li>S16·b3 saturation · CPU, memory, queue · "Take a look at this… pretty neat, huh?"</li></ul>
+<p class="say say--cue"><span class="tag">S17·b0</span> ❓ Q10 [Relevance] "Which of the three numbers would have caught your last incident?"</p>
+<ul><li>take three answers · tie back to the hook: evenings and weekends</li></ul>
+</section>
+<section class="card"><h2><span class="time">24:30–27:30</span>Summary and Q&amp;A · S18</h2>
+<ul><li>S18·b0 stay on this slide · let them read</li></ul>
+<p class="say"><span class="tag">S18·b1, slow</span> You have just learned three habits that will let you deploy any day of the week and get your evenings and weekends back. ↘</p>
+<p class="say">Ship one change under 200 lines, behind a flag, before next Friday.</p>
+<p class="say">What questions do you have about shipping without fear?</p>
+<ul><li>⏸ wait the full 7 s · 🧍 still · 👀 swivel</li><li>each question: step toward the asker · paraphrase · answer to the room · "Does that help?"</li><li>go back to the 🅿 items</li></ul>
+</section>
+<section class="card"><h2><span class="time">27:30–28:00</span>Close · S19</h2>
+<p class="say">I promised you we'd end at half past, and it's half past. If you have more questions, I'll stick around.</p>
+<p class="say say--cue">"Thank you for your great questions." 🔉 even pace</p>
+<p class="say">Have a calm Friday.</p>
+<ul><li>🧍 step away from the sweet spot · applause</li></ul>
+</section>
+<section class="card"><h2>Likely questions</h2><details><summary><strong>"We can't deploy without a change board."</strong></summary><p>start with flags: deploy dark, release with the board · the board approves the release, not the deploy</p></details><details><summary><strong>"Our tests take an hour."</strong></summary><p>small changes shorten what needs testing · run the slow suite after the canary</p></details><details><summary><strong>"What about database migrations?"</strong></summary><p>expand, then contract: add first, remove later, each step small and reversible</p></details><details><summary><strong>"Isn't 200 lines arbitrary?"</strong></summary><p>yes, it's our line · pick yours from your own failed-deploy data</p></details><details><summary><strong>"Who decides when the canary is healthy?"</strong></summary><p>the three numbers, automatically · humans look at the exceptions</p></details><details><summary><strong>"Doesn't this mean more deploys to babysit?"</strong></summary><p>each one needs less babysitting · the pipeline watches, you get the alert</p></details><details><summary><strong>"What if rollback itself fails?"</strong></summary><p>fix forward with a small change · and practise rollback on a quiet Tuesday</p></details><details><summary><strong>Parking lot line:</strong> "Thank you for that question. It's a bit outside today's topic, so I'm putting it in the parking lot, and I'll come back to it before we finish."</summary><p></p></details></section>
+  </main>
+
+  <footer class="doc-footer">Based on the Rule the Room method by Jason Teteak</footer>
+</div>
+<script>
+(function () {
+  var root = document.documentElement, KEY = "rtr-theme";
+  try { var t = localStorage.getItem(KEY); if (t) root.setAttribute("data-theme", t); } catch (e) {}
+  document.getElementById("theme").addEventListener("click", function () {
+    var dark = root.getAttribute("data-theme") === "dark" ||
+      (!root.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
+    var next = dark ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

@@ -19,6 +19,8 @@ Styling comes from the project's `DESIGN.md` when there is one. Otherwise the ag
 
 ```
 SKILL.md                  workflow (entry point)
+SPEC.md                   what the skill is for and when it is done
+examples/                 reference build, also used to compare skill versions
 references/method.md      the method, condensed, with an EN/DE phrase bank
 references/decisions.md   decision catalogue: options, recommendation rules, format applicability
 references/deliverables.md structure of each output file
@@ -37,6 +39,10 @@ mkdir -p .claude/skills && ln -s /path/to/rule-the-room .claude/skills/rule-the-
 ```
 
 Then ask something like *"Help me prepare a 30-minute talk about our new deployment pipeline for the engineering all-hands."*
+
+## Example
+
+[`examples/ship-on-friday/`](examples/ship-on-friday/) is a complete reference build: a 30-minute training with every deliverable, every transition and beat mode, and the `prompt.md` that rebuilds it. Open `slides.html` and press → to step through, or **P** for the presenter view. [`examples/README.md`](examples/README.md) explains how to use it to compare two versions of the skill.
 
 ## Rebuild in a pipeline
 
