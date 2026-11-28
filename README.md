@@ -20,6 +20,8 @@ Styling comes from the project's `DESIGN.md` when there is one. Otherwise the ag
 ```
 SKILL.md                  workflow (entry point)
 SPEC.md                   what the skill is for and when it is done
+main.go, internal/        `go run . <folder>`: checks a build against its prompt.md
+Makefile                  `make check` runs the Go gates and checks the example
 examples/                 reference build, also used to compare skill versions
 references/method.md      the method, condensed, with an EN/DE phrase bank
 references/decisions.md   decision catalogue: options, recommendation rules, format applicability
@@ -53,6 +55,12 @@ claude -p "$(cat presentation-<slug>/prompt.md)" --permission-mode acceptEdits
 ```
 
 The skill sees the `<!-- rule-the-room:prompt -->` marker and switches to pipeline mode: no questions, verbatim lines kept exactly, acceptance checks run, and a report of the files and any open placeholders. The scripted lines, takeaways, questions, slide list, timing and design tokens are pinned. The cue words and connective prose can still vary slightly between runs. To change the talk, edit `prompt.md` (or revise interactively, which regenerates it) and rerun.
+
+## Waived baseline rules
+
+- **No hand-written JavaScript** (engineering-baseline, `stack/html.md`) — waived 2026-11-28 by Andy.
+  A deck opened from a file needs keyboard stepping, beats, transitions and a synced presenter window, and there is no server to answer hypermedia requests.
+  Scoped to the inline scripts in `assets/slides.html` (deck) and `assets/page.html` (theme toggle and print button): no build step, no dependencies, no network requests. The notes, coaching and handout pages read fully with scripts off; the deck does not.
 
 ## Sources
 

@@ -34,7 +34,15 @@ The committed files are the reference output of the skill at the commit named in
    Write to /tmp/rtr-new/ instead of the folder named above." --permission-mode acceptEdits
    ```
 
-2. **Compare the structure.** These parts are pinned by the prompt and should match exactly. A difference here is a real change in the skill:
+2. **Run the acceptance checks** on the new build. They are the checks listed in `prompt.md`, as a Go program in this repository:
+
+   ```sh
+   go run . /tmp/rtr-new
+   ```
+
+   It prints one line per failed check and exits 1 if any failed. `make check` runs the same program on this example, so the reference build can never drift from its own prompt.
+
+3. **Compare the structure.** These parts are pinned by the prompt and should match exactly. A difference here is a real change in the skill:
 
    ```sh
    diff <(grep -o 'data-[a-z-]*="[^"]*"' examples/ship-on-friday/slides.html) \
@@ -43,8 +51,8 @@ The committed files are the reference output of the skill at the commit named in
 
    This covers slide IDs, timing marks, transitions, morph names and beats.
 
-3. **Compare the content.** Run `diff -u` on each `.md` file. Every VERBATIM line from `prompt.md` must be identical. Cue words and connecting prose may vary from run to run; that variation alone is not a regression.
+4. **Compare the content.** Run `diff -u` on each `.md` file. Every VERBATIM line from `prompt.md` must be identical. Cue words and connecting prose may vary from run to run; that variation alone is not a regression.
 
-4. **Look at it.** Open both `slides.html` files side by side and step through with →. Check the transitions, the highlight, and the presenter view.
+5. **Look at it.** Open both `slides.html` files side by side and step through with →. At every beat, the current element must be the largest text, the slide must use only three type sizes, and nothing may touch the card's edge. Check the transitions and the presenter view too. This browser pass is manual: the Go checks read files, not rendered pages.
 
 When a skill change is intended, rebuild the example in place (drop the "Write to …" line) and commit the new reference output together with the skill change, so the diff of that commit shows its effect.

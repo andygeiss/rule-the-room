@@ -195,7 +195,8 @@ details > summary { cursor: pointer; font-weight: 600; }
 
 /* handout helpers */
 .box { border: 1.5px solid var(--accent); border-radius: var(--radius-md); padding: var(--space-4); margin-bottom: var(--space-4); }
-.write-lines { --lines: 3; height: calc(var(--lines) * 2.1em); background-image: repeating-linear-gradient(to bottom, transparent 0 calc(2.1em - 1px), var(--hairline) calc(2.1em - 1px) 2.1em); margin-bottom: var(--space-4); }
+/* line spacing snapped to whole pixels, so a hairline never falls between two pixel rows and fades out */
+.write-lines { --lines: 3; --line: round(2.1em, 1px); height: calc(var(--lines) * var(--line)); background-image: linear-gradient(to top, var(--hairline) 1px, transparent 1px); background-size: 100% var(--line); margin-bottom: var(--space-4); }
 .yesno { display: flex; justify-content: space-between; gap: var(--space-4); padding: var(--space-2) 0; border-bottom: 1px solid var(--hairline); }
 .yesno::after { content: "Yes  /  No"; white-space: pre; font-weight: 600; color: var(--text-muted); }
 :lang(de) .yesno::after { content: "Ja  /  Nein"; }
