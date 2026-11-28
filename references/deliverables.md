@@ -97,7 +97,7 @@ This is addressed directly to the presenter, in the chosen language and form of 
 |---|---|---|
 | S1 | Title: talk title (benefit-phrased) and presenter name | No agenda here, no "About me" CV slide |
 | S2 | Hook: the main hook sentence, or one image that embodies the why | The presenter stands still and speaks slowly |
-| S3 | Circle of knowledge: the question in large type, plus "30 s ✍️ → 30 s 🤝 → relayers 📣" | Skip if not chosen |
+| S3 | Circle of knowledge: the question at focus size, plus the timer "30 s write · 30 s agree · relayers" | Skip if not chosen |
 | S4 | Takeaways: "Here's what I'm going to show you today", T1…Tn | Let them read; **don't read it aloud** |
 | per T | Section opener: takeaway text plus its lesson hook as a subtitle | Then content slides |
 | content | One assertion per slide (`slide--evidence`); algorithms get a step visual (numbered steps, one beat each); concepts build to the thesis on the *last* slide of the sequence | Density as decided in 4.3; beats and transitions below |
@@ -107,7 +107,28 @@ This is addressed directly to the presenter, in the chosen language and form of 
 | Sn-1 | Summary: all takeaways plus "You have just learned [N] … that will …" | Stay on this slide during Q&A |
 | Sn | "Thank you" plus the contact line, nothing else | No "Questions?" slide |
 
-**Typography rules.** Takeaway and hook slides use display-size type. Use no more than 3 bullets of 6 words each on balanced slides. No paragraphs. Write numbers as numerals.
+### Type: three roles, three sizes
+
+A slide uses exactly three font sizes, one per role. The roles say what the audience should look at, so the largest text on a slide is always the thing the presenter is talking about.
+
+| Role | Token | Used for |
+|---|---|---|
+| **Focus** | `--type-focus` | The hook, a statement or question, a section takeaway, the thank-you, stat numbers, and **the current beat**: when a point's beat comes, it grows to focus size |
+| **Title** | `--type-title` | The slide headline on list, steps and evidence slides; the takeaways list; stats waiting for their beat or already covered |
+| **Body** | `--type-body` | Everything else: points not in focus, eyebrows, subtitles, labels, timers, captions |
+
+- **Focus is always the largest text on the slide**, and the title is always smaller than the focus. A slide never has two different elements in focus at once.
+- **Never set a font size on slide content.** No inline `style="font-size…"`, no `em` tweaks. Hierarchy within a role comes from weight and colour.
+- **Diagram text is HTML, not SVG text**, because SVG text scales with the drawing and breaks the three sizes. Use `.flow` (boxes with arrows) and `.timeline` (dots on a line); use SVG only for shapes without text.
+- Use no more than 3 bullets of 6 words each on balanced slides. No paragraphs. Write numbers as numerals.
+
+### No emojis on slides
+
+Slides carry words, numbers and diagrams only. Emojis render differently on every projector and operating system, and they compete with the focus. Activity timers are words: "30 s write · 30 s agree · relayers". The speaker notes keep their markers (🧍 🗣 ⟲ …), because only the presenter sees them.
+
+### Whitespace and the safe area
+
+Every slide has a safe area: the card minus `--slide-pad-y` (top and bottom) and `--slide-pad-x` (left and right). **No element and no line of text may cross it**, at any beat, including the moment a beat grows to focus size. Space between blocks comes from `--slide-gap` (between headline and evidence), `--slide-gap-tight` (between list items) and `--slide-gap-wide` (between stats or flow boxes). If content doesn't fit, cut words or split the slide; never shrink the type or the padding.
 
 ### Fewer elements: the coherence budget
 
@@ -133,7 +154,7 @@ A **beat** is one step of a slide that matches one cue in the speaker notes. Pre
 | `focus` | The audience needs the whole picture first (a checklist, a map, a recap), then you walk through it | Everything is visible from the start; the current element is lit and the rest recede |
 
 - For a key phrase inside a sentence, wrap it in `<mark data-beat="n">`. The phrase stays visible and gets a highlight sweep when its beat comes.
-- In SVG diagrams, put `data-beat` on `<g>` groups.
+- In a `.flow` or `.timeline`, put `data-beat` on each `<li>`: the current box widens and its label grows to focus size. In SVG shapes, put `data-beat` on `<g>` groups.
 - **Where beats are forbidden:** the takeaways slide appears all at once, because the audience reads it while the presenter stays silent. The hook slide has no beats either. The agree-and-see answer is the *last beat* of its question slide instead of a separate slide.
 
 ### Transitions: the model decides, from a fixed grammar
@@ -148,7 +169,7 @@ Each slide declares how it is *entered*, with `data-transition` on the later sli
 | The presenter stands still: the hook, circle of knowledge, agree-and-see, the summary during Q&A | `still` |
 | Jumps and anything that must not animate | `cut` |
 
-- **Morph pairs elements by name.** Give the matching element on both slides the same `data-morph="name"`, unique within each slide. At least one name must be shared with the previous slide, or the morph is pointless; use `fade` then. Good pairs: takeaway list item → section headline, evidence number → the same number, smaller, beside its explanation, a diagram node → the next slide's headline.
+- **Morph pairs elements by name.** Give the matching element on both slides the same `data-morph="name"`, unique within each slide. At least one name must be shared with the previous slide, or the morph is pointless; use `fade` then. Good pairs: takeaway list item → section headline, a claim headline that stays while the evidence below it changes, a diagram node → the next slide's headline. Don't morph a number into a smaller copy beside new evidence: two competing focus elements break the type rule.
 - Plan the morph chains while writing the slide list. The takeaways slide → the first section opener is always a morph (`data-morph="t1"`), so the agenda visibly turns into the chapter. Later openers aren't adjacent to the takeaways slide and use `section`.
 - Use at most one `section` per takeaway, and keep `morph` for real continuity. If every slide morphs, nothing stands out.
 - Motion respects `prefers-reduced-motion`: every transition becomes a short crossfade without movement. Printing shows every slide with every beat visible.
@@ -303,6 +324,7 @@ Resolved tokens (use these if the DESIGN.md is missing):
 - [ ] Each slide has the transition, beat mode, beat count and `data-at` listed above; every `morph` slide shares at least one `data-morph` name with the slide before it, and no name repeats within a slide
 - [ ] Every slide's notes have one cue per beat (`data-beat` 0…n) and no slide exceeds 5 beats; the takeaways and hook slides have none
 - [ ] No scripted sentence from the speaker notes appears on a slide, except the hook, the takeaways, questions the audience must read and the close sentence on the summary slide
+- [ ] At every beat of every slide: at most three font sizes, the current beat is the largest text, no emoji, and no element or line of text crosses the safe area
 - [ ] Every VERBATIM line appears unchanged in the files that carry it (takeaways in slides, notes and handout)
 - [ ] Every Q# appears in the speaker notes with its type tag and slide number
 - [ ] The timing table in the speaker notes matches the one above

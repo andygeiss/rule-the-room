@@ -14,6 +14,17 @@
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 40px;
   --blur: 28px;
 
+  /* deck type: three roles, sized relative to the slide's height */
+  --type-focus: 8cqh;        /* what the audience looks at now: always the largest text on a slide */
+  --type-title: 4.8cqh;      /* the slide headline */
+  --type-body: 3.4cqh;       /* everything else */
+  /* deck space: the card's safe area and the rhythm between blocks */
+  --slide-pad-y: 9cqh;
+  --slide-pad-x: 12cqh;
+  --slide-gap: 4cqh;
+  --slide-gap-tight: 2.2cqh;
+  --slide-gap-wide: 6cqh;
+
   /* motion (deck). Duration grows with the size of what moves; entries ease out. */
   --motion-beat: 260ms;      /* one element appears or takes focus */
   --motion-fade: 360ms;      /* next point within a takeaway */

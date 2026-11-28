@@ -23,47 +23,81 @@ html, body { height: 100%; overflow: hidden; }
 /* Browsers without View Transitions: a short transform-only entry (an opacity fade can be captured half-done by screenshots) */
 .no-vt .slide.is-active { animation: rtr-rise var(--motion-fade) var(--ease-out) both; }
 @keyframes rtr-rise { from { transform: translateY(1.2cqh) scale(.99); } to { transform: none; } }
+/* ---------- type: three roles, three sizes (tokens in glass.css) ----------
+   focus — what the audience should look at now: the hook, a statement or question, a section takeaway,
+           a stat number, the takeaways, and the current beat. Always the largest text on the slide.
+   title — the slide headline. Always smaller than the focus.
+   body  — everything else: points not in focus, labels, subtitles, eyebrows, timers.
+   Hierarchy inside a role comes from weight and colour, never from a fourth size. */
+.slide h1, .slide h2, .slide h3, .slide p, .slide li, .slide b, .slide span, .slide mark, .slide strong { font-size: inherit; }
 .slide-inner {
   position: absolute; inset: 0; border-radius: 4cqh;
-  padding: 7cqh 7cqw; display: flex; flex-direction: column; justify-content: center; gap: 3cqh;
-  overflow: hidden;
+  /* the safe area: nothing may cross it (checked in prompt.md) */
+  padding: var(--slide-pad-y) var(--slide-pad-x);
+  display: flex; flex-direction: column; justify-content: center; gap: var(--slide-gap);
+  overflow: hidden; font-size: var(--type-body); line-height: 1.3;
 }
-.slide h1 { font-size: 9cqh; margin: 0; }
-.slide h2 { font-size: 6.4cqh; margin: 0; }
-.slide h3 { font-size: 4cqh; margin: 0; color: var(--text-muted); font-weight: 600; }
-.slide p, .slide li { font-size: 3.9cqh; line-height: 1.35; margin: 0; }
-.slide ul, .slide ol { padding-left: 1.2em; margin: 0; display: grid; gap: 1.6cqh; }
-.slide .eyebrow { font-size: 2.6cqh; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
-.slide img { max-width: 100%; max-height: 60cqh; border-radius: 2.5cqh; object-fit: cover; }
-.slide .placeholder { border: .3cqh dashed var(--text-muted); border-radius: 2.5cqh; padding: 4cqh; color: var(--text-muted); font-size: 3cqh; text-align: center; }
+.slide h1, .slide h2 { font-size: var(--type-title); line-height: 1.15; margin: 0; max-width: 100%; text-wrap: balance; }
+.slide :is(h3, p, li) { margin: 0; }
+.slide h3 { color: var(--text-muted); font-weight: 600; letter-spacing: 0; }
+.slide ul, .slide ol { padding-left: 1.3em; margin: 0; display: grid; gap: var(--slide-gap-tight); }
+.slide .eyebrow { font-weight: 700; color: var(--accent); }
+.slide img { max-width: 100%; max-height: 100%; border-radius: 2.5cqh; object-fit: cover; }
+.slide .placeholder { border: .3cqh dashed var(--text-muted); border-radius: 2.5cqh; padding: 4cqh; color: var(--text-muted); text-align: center; }
 
+/* slides whose main element is the focus */
+.slide--title h1, .slide--hook h2, .slide--statement h2, .slide--section h2, .slide--end h2 {
+  font-size: var(--type-focus); line-height: 1.08; letter-spacing: -0.025em; max-width: 92%;
+}
 .slide--title .slide-inner { justify-content: flex-end; }
-.slide--title h1 { font-size: 11cqh; max-width: 85%; }
-.slide--hook h2, .slide--statement h2 { font-size: 7.6cqh; line-height: 1.12; max-width: 90%; }
 .slide--hook .slide-inner, .slide--statement .slide-inner, .slide--end .slide-inner { align-items: flex-start; }
-.slide--section h2 { font-size: 9cqh; }
 .slide--section .slide-inner { background: linear-gradient(135deg, var(--accent-soft), transparent 70%), var(--surface); }
+/* a list without beats is the slide's focus (the takeaways): title size, since nothing on it is larger */
+.slide--list :is(ol, ul):not(:has([data-beat])) > li { font-size: var(--type-title); font-weight: 600; line-height: 1.2; }
 .slide--list li::marker { color: var(--accent); font-weight: 700; }
 .steps { list-style: none; padding: 0 !important; counter-reset: s; }
-.steps li { counter-increment: s; display: flex; gap: 2.4cqw; align-items: baseline; }
+.steps li { counter-increment: s; display: flex; gap: .6em; align-items: center; }
 .steps li::before {
   content: counter(s); flex: 0 0 auto; display: inline-grid; place-items: center;
-  width: 6cqh; height: 6cqh; border-radius: 50%; background: var(--accent); color: var(--accent-contrast);
-  font-weight: 700; font-size: 3.2cqh;
+  width: 1.55em; height: 1.55em; border-radius: 50%; background: var(--accent); color: var(--accent-contrast);
+  font-weight: 700; font-size: var(--type-body);
   transition: box-shadow var(--motion-beat) var(--ease-out);
 }
-.slide .timer { display: inline-flex; gap: 2cqw; font-size: 3.4cqh; font-weight: 600; color: var(--text-muted); }
-.slide--end h2 { font-size: 10cqh; }
+.slide-inner .steps li.is-current::before { box-shadow: 0 0 0 1cqh var(--accent-soft); }
+.slide .timer { display: inline-flex; gap: 2cqw; font-weight: 600; color: var(--text-muted); }
 
-/* assertion-evidence: a sentence headline, then one piece of visual evidence */
+/* assertion-evidence: a sentence headline (title), then one piece of visual evidence (focus) */
 .slide--evidence .slide-inner { justify-content: flex-start; }
-.slide--evidence h2 { font-size: 5.6cqh; line-height: 1.15; max-width: 92%; }
-.evidence { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 4cqw; }
-.evidence svg { width: 100%; height: 100%; max-height: 62cqh; overflow: visible; }
-.evidence svg text { font-family: var(--font-sans); fill: var(--text); }
-.stat { display: grid; gap: 1cqh; justify-items: start; }
-.stat b { font: 700 20cqh/1 var(--font-display); letter-spacing: -0.03em; color: var(--accent); }
-.stat span { font-size: 3.4cqh; color: var(--text-muted); }
+.evidence { flex: 1; min-height: 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: var(--slide-gap-wide); }
+/* SVG is for shapes only; text goes in HTML so it keeps the three sizes */
+.evidence svg { flex: 1 1 0; min-width: 0; width: 100%; height: auto; max-height: 100%; overflow: visible; }
+.stat { display: grid; gap: 1cqh; justify-items: start; flex: 0 1 auto; min-width: 0; }
+.stat b { font: 700 var(--type-focus)/1 var(--font-display); letter-spacing: -0.03em; color: var(--accent); }
+.stat span { color: var(--text-muted); }
+/* stats not in focus wait at title size: in focus mode before their beat, and in build mode once covered */
+.slide-inner .stat.is-past b { font-size: var(--type-title); }
+/* in focus mode the stats wait at title size and the current one grows */
+.slide[data-beat-mode="focus"] .stat b { font-size: var(--type-title); }
+.slide[data-beat-mode="focus"] .stat.is-current b { font-size: var(--type-focus); }
+
+/* diagrams as HTML, so their labels keep the three sizes: a flow of boxes and a timeline */
+.flow { list-style: none; padding: 0 !important; display: flex !important; align-items: stretch; gap: var(--slide-gap-wide); width: 100%; min-width: 0; }
+.flow > li { flex: 1 1 0; min-width: 0; position: relative; display: grid; gap: .8cqh; align-content: center; text-align: center;
+  padding: 3cqh 2cqh; border-radius: 2.5cqh; background: var(--accent-soft); border: .3cqh solid var(--accent); }
+.flow > li.is-current { flex-grow: 2.2; }
+.flow > li b { font-weight: 700; overflow-wrap: anywhere; }
+.flow > li span { color: var(--text-muted); }
+.flow > li + li::before { content: ""; position: absolute; right: calc(100% + 1.6cqh); top: 50%; width: calc(var(--slide-gap-wide) - 3.2cqh); height: .45cqh; background: var(--accent); }
+.flow > li + li::after { content: ""; position: absolute; right: calc(100% + .6cqh); top: 50%; transform: translateY(-45%); border: 1.1cqh solid transparent; border-left: 1.3cqh solid var(--accent); border-right: 0; }
+.timeline { list-style: none; padding: 0 !important; display: flex !important; width: 100%; position: relative; }
+.timeline::before { content: ""; position: absolute; left: 0; right: 0; bottom: calc(1.3em + 2cqh + 1.25cqh); height: .5cqh; background: var(--hairline); }
+.timeline > li { display: grid; justify-items: center; align-content: end; gap: 2cqh; text-align: center; flex: 1 1 0; min-width: 0; position: relative; }
+.timeline > li.is-current { flex-grow: 1.6; }
+.timeline > li b { font-weight: 700; line-height: 1; }
+.timeline > li i { width: 3cqh; height: 3cqh; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 .8cqh var(--surface-strong); font-style: normal; }
+.timeline > li span { color: var(--text-muted); }
+.timeline > li.ok i { background: #30d158; }
+.timeline > li.warn i { background: #ff9f0a; }
 
 /* ---------- beats: the element the speaker is talking about right now ---------- */
 /* data-beat="n" on slide content appears or takes focus at step n; n = 0 is there from the start. */
@@ -81,7 +115,12 @@ html, body { height: 100%; overflow: hidden; }
 .slide[data-beat-mode="focus"] .slide-inner .is-future { opacity: var(--beat-dim); transform: none; pointer-events: auto; }
 .slide[data-beat-mode="focus"] .slide-inner .is-past { opacity: var(--beat-dim); }
 /* the highlight itself: a soft accent halo that doesn't shift layout */
-.slide-inner :is(li, p).is-current { background: var(--accent-soft); border-radius: 1.4cqh; box-shadow: 0 0 0 1.2cqh var(--accent-soft); }
+/* the current beat is the focus: it grows to focus size (lists, steps, answers, diagram labels) */
+.slide-inner [data-beat] { transition-property: opacity, transform, background-color, box-shadow, font-size, flex-grow; }
+.slide-inner :is(li, p).is-current:not(.flow > li, .timeline > li) { font-size: var(--type-focus); line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; }
+.slide-inner .flow > li.is-current b, .slide-inner .timeline > li.is-current b { font-size: var(--type-focus); letter-spacing: -0.02em; }
+.slide-inner .flow > li.is-current { box-shadow: 0 0 0 1cqh var(--accent-soft); }
+.slide-inner .timeline > li.is-current i { box-shadow: 0 0 0 .8cqh var(--surface-strong), 0 0 0 1.8cqh var(--accent-soft); }
 .slide-inner .steps li.is-current::before { box-shadow: 0 0 0 1cqh var(--accent-soft); }
 .slide-inner mark { background: none; color: inherit; padding: 0 .1em; border-radius: .3em;
   background-image: linear-gradient(var(--accent-soft), var(--accent-soft)); background-repeat: no-repeat; background-size: 0% 100%;
