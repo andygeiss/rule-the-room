@@ -331,6 +331,9 @@ html, body { height: 100%; overflow: hidden; }
 .slide-inner [data-beat] { transition-property: opacity, transform, background-color, box-shadow, font-size, flex-grow; }
 .slide-inner :is(li, p).is-current:not(.flow > li, .timeline > li) { font-size: var(--type-focus); line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; }
 .slide-inner .flow > li.is-current b, .slide-inner .timeline > li.is-current b { font-size: var(--type-focus); letter-spacing: -0.02em; }
+/* only one element is in focus: when a line below a statement takes focus (an answer, a Yes/No prompt),
+   the statement steps back to title size. A <mark> inside the statement is part of it and doesn't count. */
+.slide--statement .slide-inner:has(> p.is-current) h2 { font-size: var(--type-title); }
 .slide-inner .flow > li.is-current { box-shadow: 0 0 0 1cqh var(--accent-soft); }
 .slide-inner .timeline > li.is-current i { box-shadow: 0 0 0 .8cqh var(--surface-strong), 0 0 0 1.8cqh var(--accent-soft); }
 .slide-inner .steps li.is-current::before { box-shadow: 0 0 0 1cqh var(--accent-soft); }
@@ -425,8 +428,8 @@ body.presenter .stage--next { width: 100%; grid-column: auto; grid-row: auto; op
   <div class="stage" id="stage">
 <section class="slide slide--title" data-id="S1" data-at="00:00" data-transition="fade">
   <div class="slide-inner">
-    <p class="eyebrow" data-morph="kicker">Platform training</p>
-    <h1 data-morph="title">Ship on Friday Without Fear</h1>
+    <p class="eyebrow">Platform training</p>
+    <h1>Ship on Friday Without Fear</h1>
     <h3>Anna Berger</h3>
   </div>
   <aside class="notes"><ol class="cues">
@@ -483,7 +486,7 @@ body.presenter .stage--next { width: 100%; grid-column: auto; grid-row: auto; op
   <div class="slide-inner">
     <h2 data-morph="claim">Small deploys fail less, and recover faster when they do</h2>
     <div class="evidence">
-      <div class="stat" data-beat="1" data-morph="stat"><b>4×</b><span>fewer failed deploys under 200 lines</span></div>
+      <div class="stat" data-beat="1"><b>4×</b><span>fewer failed deploys under 200 lines</span></div>
       <div class="stat" data-beat="2"><b>11 min</b><span>median recovery, down from 3 h</span></div>
     </div>
   </div>

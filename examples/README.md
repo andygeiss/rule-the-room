@@ -34,9 +34,10 @@ The committed files are the reference output of the skill at the commit named in
    Write to /tmp/rtr-new/ instead of the folder named above." --permission-mode acceptEdits
    ```
 
-2. **Run the acceptance checks** on the new build. They are the checks listed in `prompt.md`, as a Go program in this repository:
+2. **Run the acceptance checks** on the new build. They are the checks listed in `prompt.md`, as a Go program in this repository. Pipeline mode never rewrites `prompt.md`, so copy it in first:
 
    ```sh
+   cp examples/ship-on-friday/prompt.md /tmp/rtr-new/
    go run . /tmp/rtr-new
    ```
 

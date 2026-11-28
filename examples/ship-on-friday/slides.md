@@ -5,8 +5,8 @@ lang: en
 ---
 
 <!-- S1 · title · at 00:00 · transition: fade -->
-Platform training                       {morph=kicker}
-# Ship on Friday Without Fear           {morph=title}
+Platform training
+# Ship on Friday Without Fear
 Anna Berger
 
 Notes:
@@ -55,7 +55,7 @@ Notes:
 
 <!-- S6 · evidence · at 05:45 · transition: fade · beats: build -->
 ## Small deploys fail less, and recover faster when they do   {morph=claim}
-- **4×** fewer failed deploys under 200 lines               {beat=1 morph=stat}
+- **4×** fewer failed deploys under 200 lines               {beat=1}
 - **11 min** median recovery, down from 3 h                  {beat=2}
 
 Notes:
