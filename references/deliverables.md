@@ -115,7 +115,7 @@ What the audience can see competes with what the presenter says (Mayer: coherenc
 
 - **One assertion and one piece of evidence.** Content slides use `slide--evidence`: the headline is a full sentence that states the point (at most 2 lines), and the body is *one* visual that proves it: a number, a diagram, an image, or at most 3 short items.
 - **At most 5 beats per slide.** If a slide needs more, split it, and connect the two halves with a morph.
-- **No scripted sentence on a slide.** If the presenter says it word for word, the slide shows the key word or the picture, not the sentence. The exceptions are the hook, the takeaways and the questions the audience must read.
+- **No scripted sentence on a slide.** If the presenter says it word for word, the slide shows the key word or the picture, not the sentence. The exceptions are the hook, the takeaways, the questions the audience must read, and the close sentence on the summary slide.
 - **Remove anything that doesn't serve the current point**: logos on every slide, decorative icons, section breadcrumbs, repeated headers.
 
 ### Beats: highlight what the speaker is talking about
@@ -149,7 +149,7 @@ Each slide declares how it is *entered*, with `data-transition` on the later sli
 | Jumps and anything that must not animate | `cut` |
 
 - **Morph pairs elements by name.** Give the matching element on both slides the same `data-morph="name"`, unique within each slide. At least one name must be shared with the previous slide, or the morph is pointless; use `fade` then. Good pairs: takeaway list item → section headline, evidence number → the same number, smaller, beside its explanation, a diagram node → the next slide's headline.
-- Plan the morph chains while writing the slide list. The takeaways slide → each section opener is always a morph (`data-morph="t1"` …), so the agenda visibly turns into the chapter.
+- Plan the morph chains while writing the slide list. The takeaways slide → the first section opener is always a morph (`data-morph="t1"`), so the agenda visibly turns into the chapter. Later openers aren't adjacent to the takeaways slide and use `section`.
 - Use at most one `section` per takeaway, and keep `morph` for real continuity. If every slide morphs, nothing stands out.
 - Motion respects `prefers-reduced-motion`: every transition becomes a short crossfade without movement. Printing shows every slide with every beat visible.
 
@@ -196,7 +196,9 @@ Notes:
 - [b2] 11 min · the on-call story [your story]
 ```
 
-The comment line of each slide carries its ID, layout, `at`, transition (and the morph names it shares with the previous slide) and beat mode. `{beat=… morph=…}` after an element maps to `data-beat` and `data-morph` in the HTML. Use `---` between slides. Images are referenced as `images/<name>.png` with a clear placeholder and a note saying what the picture should show; never invent stock URLs.
+The comment line of each slide carries its ID, layout, `at`, transition (and the morph names it shares with the previous slide) and beat mode. `{beat=… morph=…}` after an element maps to `data-beat` and `data-morph` in the HTML. A diagram line lists its groups' beats, as in `- Diagram: Build → Canary → Everyone {beat=1,2,3}`. A highlighted phrase inside a sentence is written `==40 lines on Friday==(1)` and becomes `<mark data-beat="1">`. Use `---` between slides.
+
+`examples/ship-on-friday/` in the skill repository is a complete reference build. When unsure how a rule turns into files, look there. Images are referenced as `images/<name>.png` with a clear placeholder and a note saying what the picture should show; never invent stock URLs.
 
 ---
 
@@ -300,7 +302,7 @@ Resolved tokens (use these if the DESIGN.md is missing):
 - [ ] slides.md has exactly <n> slides, numbered S1…S<n> as listed above
 - [ ] Each slide has the transition, beat mode, beat count and `data-at` listed above; every `morph` slide shares at least one `data-morph` name with the slide before it, and no name repeats within a slide
 - [ ] Every slide's notes have one cue per beat (`data-beat` 0…n) and no slide exceeds 5 beats; the takeaways and hook slides have none
-- [ ] No scripted sentence from the speaker notes appears on a slide, except the hook, the takeaways and questions the audience must read
+- [ ] No scripted sentence from the speaker notes appears on a slide, except the hook, the takeaways, questions the audience must read and the close sentence on the summary slide
 - [ ] Every VERBATIM line appears unchanged in the files that carry it (takeaways in slides, notes and handout)
 - [ ] Every Q# appears in the speaker notes with its type tag and slide number
 - [ ] The timing table in the speaker notes matches the one above
