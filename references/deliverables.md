@@ -61,6 +61,8 @@ Each block uses this layout:
 
 **Markers** (use them consistently and explain them in a legend at the top of the file): 🧍 stance or movement · 🗣 voice (↗ up, ↘ down, ⏸ pause, 🔉 softer, 🔊 louder) · 👀 eyes · ⟲ agree-and-see · ❓ prepared question · 😊 rapport or humor · ⏱ time check · 🅿 parking lot. At the top, add a **one-screen overview**: the timing table, the takeaways, and the circle of knowledge answers to listen for (the predicted answers, each mapped to the takeaway that covers it, so the presenter can cross them off live).
 
+Where a block spans slides with beats, prefix each cue with the slide and beat it fires on (`S5·b2`), so the blueprint, the slides and the presenter view stay in lockstep.
+
 At the end, add a section on the **likely questions**: 5–8 predicted audience questions with short answer cues, plus the parking-lot line.
 
 ---
@@ -98,8 +100,8 @@ This is addressed directly to the presenter, in the chosen language and form of 
 | S3 | Circle of knowledge: the question in large type, plus "30 s ✍️ → 30 s 🤝 → relayers 📣" | Skip if not chosen |
 | S4 | Takeaways: "Here's what I'm going to show you today", T1…Tn | Let them read; **don't read it aloud** |
 | per T | Section opener: takeaway text plus its lesson hook as a subtitle | Then content slides |
-| content | One idea per slide; algorithms get a step visual (numbered steps); concepts build to the thesis on the *last* slide of the sequence | Density as decided in 4.3 |
-| ⟲ | Agree-and-see slide: the leading question plus the 30/30/relayer timing | Answer revealed on the *next* slide |
+| content | One assertion per slide (`slide--evidence`); algorithms get a step visual (numbered steps, one beat each); concepts build to the thesis on the *last* slide of the sequence | Density as decided in 4.3; beats and transitions below |
+| ⟲ | Agree-and-see slide: the leading question plus the 30/30/relayer timing | `still`; the answer is the slide's *last beat* |
 | review | "Let's see if you're getting this": questions only, answers not shown | Easiest first |
 | benchmark | "Take 60 seconds and write down…" | If chosen |
 | Sn-1 | Summary: all takeaways plus "You have just learned [N] … that will …" | Stay on this slide during Q&A |
@@ -107,7 +109,55 @@ This is addressed directly to the presenter, in the chosen language and form of 
 
 **Typography rules.** Takeaway and hook slides use display-size type. Use no more than 3 bullets of 6 words each on balanced slides. No paragraphs. Write numbers as numerals.
 
-**Speaker notes on slides.** Each slide in `slides.md` gets a `Notes:` block with the cue words for that slide, and the same notes go into `<aside class="notes">` in the HTML. Show them with the **N** key.
+### Fewer elements: the coherence budget
+
+What the audience can see competes with what the presenter says (Mayer: coherence, redundancy). Every slide stays inside this budget. It is checked in `prompt.md`.
+
+- **One assertion and one piece of evidence.** Content slides use `slide--evidence`: the headline is a full sentence that states the point (at most 2 lines), and the body is *one* visual that proves it: a number, a diagram, an image, or at most 3 short items.
+- **At most 5 beats per slide.** If a slide needs more, split it, and connect the two halves with a morph.
+- **No scripted sentence on a slide.** If the presenter says it word for word, the slide shows the key word or the picture, not the sentence. The exceptions are the hook, the takeaways and the questions the audience must read.
+- **Remove anything that doesn't serve the current point**: logos on every slide, decorative icons, section breadcrumbs, repeated headers.
+
+### Beats: highlight what the speaker is talking about
+
+A **beat** is one step of a slide that matches one cue in the speaker notes. Pressing → advances to the next beat, and only after the last beat to the next slide. Revealing elements as they are explained, instead of all at once, helps the audience find the right element about 5 seconds sooner and improves recall (Ito & Ichikawa 2026, d = 0.49). The highlight itself is Mayer's signaling principle.
+
+- Mark slide content with `data-beat="n"` (1, 2, 3 …). Elements without `data-beat`, or with `0`, are there from the start: the headline always is.
+- Each slide's notes are an `<ol class="cues">` with one `<li data-beat="n">` per beat, starting with `data-beat="0"` for arrival. The notes panel and the presenter view highlight the current cue, so the presenter and the audience look at the same thing.
+- **Choose a beat mode per slide** with `data-beat-mode`:
+
+| Mode | Use when | Effect |
+|---|---|---|
+| `build` (default) | A list or argument unfolds point by point | Later beats are hidden, the current one is accented, and covered ones step back to half strength (never hidden) |
+| `stack` | A diagram assembles, and every part must stay readable | As `build`, but covered beats stay at full strength |
+| `focus` | The audience needs the whole picture first (a checklist, a map, a recap), then you walk through it | Everything is visible from the start; the current element is lit and the rest recede |
+
+- For a key phrase inside a sentence, wrap it in `<mark data-beat="n">`. The phrase stays visible and gets a highlight sweep when its beat comes.
+- In SVG diagrams, put `data-beat` on `<g>` groups.
+- **Where beats are forbidden:** the takeaways slide appears all at once, because the audience reads it while the presenter stays silent. The hook slide has no beats either. The agree-and-see answer is the *last beat* of its question slide instead of a separate slide.
+
+### Transitions: the model decides, from a fixed grammar
+
+Each slide declares how it is *entered*, with `data-transition` on the later slide of each pair. Going back plays the same transition in reverse. Choose the transition from the relationship between the two slides, never for decoration:
+
+| Relationship to the previous slide | `data-transition` |
+|---|---|
+| The same thing continues and changes: a list item becomes the next headline, a number moves aside for its explanation, a diagram zooms into one part | `morph` |
+| Next point within the same takeaway | `fade` (default) |
+| A new takeaway starts (its section opener), or the summary and close | `section` |
+| The presenter stands still: the hook, circle of knowledge, agree-and-see, the summary during Q&A | `still` |
+| Jumps and anything that must not animate | `cut` |
+
+- **Morph pairs elements by name.** Give the matching element on both slides the same `data-morph="name"`, unique within each slide. At least one name must be shared with the previous slide, or the morph is pointless; use `fade` then. Good pairs: takeaway list item → section headline, evidence number → the same number, smaller, beside its explanation, a diagram node → the next slide's headline.
+- Plan the morph chains while writing the slide list. The takeaways slide → each section opener is always a morph (`data-morph="t1"` …), so the agenda visibly turns into the chapter.
+- Use at most one `section` per takeaway, and keep `morph` for real continuity. If every slide morphs, nothing stands out.
+- Motion respects `prefers-reduced-motion`: every transition becomes a short crossfade without movement. Printing shows every slide with every beat visible.
+
+### Timing marks
+
+Give every slide `data-at="mm:ss"` from the timing plan. The presenter view compares it with the elapsed time and shows "on time", "ahead" or "behind".
+
+**Speaker notes on slides.** Each slide in `slides.md` gets a `Notes:` block with one cue per beat, and the same cues go into `<aside class="notes"><ol class="cues">` in the HTML. Show them with **N**, or open the presenter view with **P**: a second window, kept in sync, with the current cues, a preview of the next beat or slide, and the clock.
 
 **slides.md format:**
 
@@ -118,21 +168,35 @@ presenter: <Name>
 lang: en|de
 ---
 
-<!-- S1 · Title -->
+<!-- S1 · Title · at 00:00 · transition: fade -->
 # <Title>
 <Presenter>
 
-Notes: walk to sweet spot · name + credential
+Notes:
+- [b0] walk to sweet spot · name + credential
 
 ---
 
-<!-- S2 · Hook -->
+<!-- S2 · Hook · at 00:45 · transition: still -->
 ## <Hook sentence>
 
-Notes: still, slow, ↘ at the end
+Notes:
+- [b0] still, slow, ↘ at the end
+
+---
+
+<!-- S5 · evidence · at 04:00 · transition: morph (claim, stat) · beats: build -->
+## <Assertion sentence>                {morph=claim}
+- **4×** fewer failed deploys         {beat=1 morph=stat}
+- **11 min** median recovery          {beat=2}
+
+Notes:
+- [b0] claim · let it sit
+- [b1] 4× · our own data
+- [b2] 11 min · the on-call story [your story]
 ```
 
-Use `---` between slides. Images are referenced as `images/<name>.png` with a clear placeholder and a note saying what the picture should show; never invent stock URLs.
+The comment line of each slide carries its ID, layout, `at`, transition (and the morph names it shares with the previous slide) and beat mode. `{beat=… morph=…}` after an element maps to `data-beat` and `data-morph` in the HTML. Use `---` between slides. Images are referenced as `images/<name>.png` with a clear placeholder and a note saying what the picture should show; never invent stock URLs.
 
 ---
 
@@ -210,7 +274,12 @@ Agree-and-see: S# … · Rapport moments: S# … ([your story] where marked)
 
 ## Slides
 Density: … · Count: <n>
-S1 Title · S2 Hook · … (one line per slide, with its title and image placeholder if any)
+| ID | Layout | at | Transition (morph names) | Beat mode | Beats | Headline (VERBATIM if scripted) |
+|---|---|---|---|---|---|---|
+| S1 | title | 00:00 | fade | – | 0 | … |
+| S4 | section | 03:00 | morph (t1) | – | 0 | … |
+| S5 | evidence | 04:00 | fade | build | 2 | … |
+(Image placeholders listed under the table.)
 
 ## Design
 Source: DESIGN.md at `<path>` | DESIGN.md colors + glass | glass auto | glass light | glass dark
@@ -229,6 +298,9 @@ Resolved tokens (use these if the DESIGN.md is missing):
 ## Acceptance checks
 - [ ] Files exist: decisions.md, speaker-notes.md/.html, coaching.md/.html, slides.md/.html, handout.md/.html
 - [ ] slides.md has exactly <n> slides, numbered S1…S<n> as listed above
+- [ ] Each slide has the transition, beat mode, beat count and `data-at` listed above; every `morph` slide shares at least one `data-morph` name with the slide before it, and no name repeats within a slide
+- [ ] Every slide's notes have one cue per beat (`data-beat` 0…n) and no slide exceeds 5 beats; the takeaways and hook slides have none
+- [ ] No scripted sentence from the speaker notes appears on a slide, except the hook, the takeaways and questions the audience must read
 - [ ] Every VERBATIM line appears unchanged in the files that carry it (takeaways in slides, notes and handout)
 - [ ] Every Q# appears in the speaker notes with its type tag and slide number
 - [ ] The timing table in the speaker notes matches the one above

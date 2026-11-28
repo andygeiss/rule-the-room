@@ -9,7 +9,7 @@ The agent walks you through every decision. For each one it offers 2–4 tailore
 | `decisions.md` | Log of every choice. Revisions start here |
 | `speaker-notes.md/.html` | The *blueprint*: timed cues, with only the must-land lines scripted |
 | `coaching.md/.html` | Personal coaching: personality, voice map, body and eyes, Q&A, rehearsal plan |
-| `slides.md/.html` | Self-contained deck. Keys: ←/→, **N** notes, **T** theme, **F** fullscreen |
+| `slides.md/.html` | Self-contained deck that builds step by step with the speaker notes and morphs between related slides. Keys: ←/→ step, **N** notes, **P** presenter view, **T** theme, **F** fullscreen |
 | `handout.md/.html` | Printable handout with takeaways, writing space, benchmark sheet and action plan |
 | `prompt.md` | Self-contained rebuild prompt: every final decision and wording, for non-interactive runs |
 

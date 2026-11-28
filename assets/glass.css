@@ -14,6 +14,17 @@
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 40px;
   --blur: 28px;
 
+  /* motion (deck). Duration grows with the size of what moves; entries ease out. */
+  --motion-beat: 260ms;      /* one element appears or takes focus */
+  --motion-fade: 360ms;      /* next point within a takeaway */
+  --motion-morph: 560ms;     /* shared elements glide to their new place */
+  --motion-section: 720ms;   /* a new takeaway begins */
+  --motion-still: 180ms;     /* hook, circle of knowledge, agree-and-see */
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --beat-past: .5;           /* covered points stay readable, just quieter */
+  --beat-dim: .28;           /* focus mode: everything except the current element */
+
   /* light */
   --bg: #eef2f8;
   --mesh-1: rgba(0, 122, 255, .28);
@@ -114,7 +125,15 @@ hr { border: 0; border-top: 1px solid var(--hairline); margin: var(--space-5) 0;
     background: var(--surface-strong); -webkit-backdrop-filter: none; backdrop-filter: none;
   }
 }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+/* Reduced motion: no movement, but keep short fades so state changes stay visible (WCAG 2.3.3, C39). */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-property: opacity, color, background-color, border-color, box-shadow !important;
+    transition-duration: 150ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 
 /* ---------- page layout (notes, coaching, handout) ---------- */
 .page { max-width: 920px; margin: 0 auto; padding: var(--space-5) var(--space-4) var(--space-6); }

@@ -16,11 +16,13 @@ html, body { height: 100%; overflow: hidden; }
   width: min(96vw, calc(90vh * 16 / 9));
   aspect-ratio: 16 / 9;
   container-type: size;
+  view-transition-name: stage;
 }
 .slide { position: absolute; inset: 0; display: none; }
-.slide.is-active { display: block; animation: rtr-in .35s ease both; }
-/* transform-only: an opacity fade can be captured half-done by screenshots/PDF export */
-@keyframes rtr-in { from { transform: translateY(1.2cqh) scale(.99); } to { transform: none; } }
+.slide.is-active { display: block; }
+/* Browsers without View Transitions: a short transform-only entry (an opacity fade can be captured half-done by screenshots) */
+.no-vt .slide.is-active { animation: rtr-rise var(--motion-fade) var(--ease-out) both; }
+@keyframes rtr-rise { from { transform: translateY(1.2cqh) scale(.99); } to { transform: none; } }
 .slide-inner {
   position: absolute; inset: 0; border-radius: 4cqh;
   padding: 7cqh 7cqw; display: flex; flex-direction: column; justify-content: center; gap: 3cqh;
@@ -48,11 +50,75 @@ html, body { height: 100%; overflow: hidden; }
   content: counter(s); flex: 0 0 auto; display: inline-grid; place-items: center;
   width: 6cqh; height: 6cqh; border-radius: 50%; background: var(--accent); color: var(--accent-contrast);
   font-weight: 700; font-size: 3.2cqh;
+  transition: box-shadow var(--motion-beat) var(--ease-out);
 }
 .slide .timer { display: inline-flex; gap: 2cqw; font-size: 3.4cqh; font-weight: 600; color: var(--text-muted); }
 .slide--end h2 { font-size: 10cqh; }
 
-/* chrome */
+/* assertion-evidence: a sentence headline, then one piece of visual evidence */
+.slide--evidence .slide-inner { justify-content: flex-start; }
+.slide--evidence h2 { font-size: 5.6cqh; line-height: 1.15; max-width: 92%; }
+.evidence { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 4cqw; }
+.evidence svg { width: 100%; height: 100%; max-height: 62cqh; overflow: visible; }
+.evidence svg text { font-family: var(--font-sans); fill: var(--text); }
+.stat { display: grid; gap: 1cqh; justify-items: start; }
+.stat b { font: 700 20cqh/1 var(--font-display); letter-spacing: -0.03em; color: var(--accent); }
+.stat span { font-size: 3.4cqh; color: var(--text-muted); }
+
+/* ---------- beats: the element the speaker is talking about right now ---------- */
+/* data-beat="n" on slide content appears or takes focus at step n; n = 0 is there from the start. */
+.slide-inner [data-beat] {
+  transition: opacity var(--motion-beat) var(--ease-out), transform var(--motion-beat) var(--ease-out),
+              background-color var(--motion-beat) var(--ease-out), box-shadow var(--motion-beat) var(--ease-out);
+}
+/* build (default): later beats hidden, covered beats quieter */
+.slide-inner .is-future { opacity: 0; transform: translateY(1.2cqh); pointer-events: none; }
+.slide-inner svg .is-future, .slide-inner svg .is-current, .slide-inner svg .is-past { transform: none; }
+.slide-inner .is-past { opacity: var(--beat-past); }
+/* stack: covered beats stay at full strength (a diagram that assembles) */
+.slide[data-beat-mode="stack"] .slide-inner .is-past { opacity: 1; }
+/* focus: everything visible from the start; the current element is lit, the rest recedes */
+.slide[data-beat-mode="focus"] .slide-inner .is-future { opacity: var(--beat-dim); transform: none; pointer-events: auto; }
+.slide[data-beat-mode="focus"] .slide-inner .is-past { opacity: var(--beat-dim); }
+/* the highlight itself: a soft accent halo that doesn't shift layout */
+.slide-inner :is(li, p).is-current { background: var(--accent-soft); border-radius: 1.4cqh; box-shadow: 0 0 0 1.2cqh var(--accent-soft); }
+.slide-inner .steps li.is-current::before { box-shadow: 0 0 0 1cqh var(--accent-soft); }
+.slide-inner mark { background: none; color: inherit; padding: 0 .1em; border-radius: .3em;
+  background-image: linear-gradient(var(--accent-soft), var(--accent-soft)); background-repeat: no-repeat; background-size: 0% 100%;
+  transition: background-size var(--motion-beat) var(--ease-out), color var(--motion-beat) var(--ease-out); }
+.slide-inner mark.is-current, .slide-inner mark.is-past { opacity: 1; transform: none; }
+.slide-inner mark.is-current { background-size: 100% 100%; color: var(--accent); }
+.slide-inner mark.is-future { opacity: 1; transform: none; pointer-events: auto; }
+
+/* ---------- slide transitions (View Transitions API) ---------- */
+/* Morph only pairs elements while a morph runs; otherwise data-morph names are inert. */
+:root:not([data-vt="morph"]) .slide [data-morph] { view-transition-name: none !important; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+::view-transition-group(stage) { animation-duration: var(--motion-fade); }
+:root[data-vt="fade"]::view-transition-old(stage) { animation: rtr-fade-out var(--motion-fade) var(--ease-in-out) both; }
+:root[data-vt="fade"]::view-transition-new(stage) { animation: rtr-fade-in var(--motion-fade) var(--ease-in-out) both; }
+:root[data-vt="still"]::view-transition-old(stage) { animation: rtr-fade-out var(--motion-still) linear both; }
+:root[data-vt="still"]::view-transition-new(stage) { animation: rtr-fade-in var(--motion-still) linear both; }
+:root[data-vt="morph"]::view-transition-group(*) { animation-duration: var(--motion-morph); animation-timing-function: var(--ease-in-out); }
+:root[data-vt="morph"]::view-transition-old(*), :root[data-vt="morph"]::view-transition-new(*) { animation-duration: var(--motion-morph); }
+/* equal, complementary fades so the glass card never dips in brightness mid-morph */
+:root[data-vt="morph"]::view-transition-old(stage) { animation: rtr-fade-out calc(var(--motion-morph) * .6) var(--ease-in-out) both; }
+:root[data-vt="morph"]::view-transition-new(stage) { animation: rtr-fade-in calc(var(--motion-morph) * .6) var(--ease-in-out) both; }
+/* named elements without a partner: leave early, arrive late, so only the pairs are seen travelling */
+:root[data-vt="morph"]::view-transition-old(*):only-child { animation: rtr-fade-out calc(var(--motion-morph) * .35) var(--ease-out) both; }
+:root[data-vt="morph"]::view-transition-new(*):only-child { animation: rtr-fade-in calc(var(--motion-morph) * .4) var(--ease-out) calc(var(--motion-morph) * .6) both; }
+:root[data-vt="section"][data-dir="fwd"]::view-transition-old(stage)  { animation: rtr-out-left  var(--motion-section) var(--ease-in-out) both; }
+:root[data-vt="section"][data-dir="fwd"]::view-transition-new(stage)  { animation: rtr-in-right  var(--motion-section) var(--ease-in-out) both; }
+:root[data-vt="section"][data-dir="back"]::view-transition-old(stage) { animation: rtr-out-right var(--motion-section) var(--ease-in-out) both; }
+:root[data-vt="section"][data-dir="back"]::view-transition-new(stage) { animation: rtr-in-left   var(--motion-section) var(--ease-in-out) both; }
+@keyframes rtr-fade-out { to { opacity: 0; } }
+@keyframes rtr-fade-in { from { opacity: 0; } }
+@keyframes rtr-out-left  { to   { opacity: 0; transform: translateX(-8%) scale(.96); } }
+@keyframes rtr-in-right  { from { opacity: 0; transform: translateX(8%) scale(.96); } }
+@keyframes rtr-out-right { to   { opacity: 0; transform: translateX(8%) scale(.96); } }
+@keyframes rtr-in-left   { from { opacity: 0; transform: translateX(-8%) scale(.96); } }
+
+/* ---------- chrome ---------- */
 .progress { position: fixed; left: 0; bottom: 0; height: 3px; background: var(--accent); transition: width .3s ease; z-index: 20; }
 .counter { position: fixed; right: 16px; bottom: 12px; font: 600 12px/1 var(--font-sans); color: var(--text-muted); z-index: 20; }
 .help { position: fixed; left: 16px; bottom: 12px; font: 12px/1 var(--font-sans); color: var(--text-muted); opacity: .7; z-index: 20; }
@@ -63,10 +129,34 @@ html, body { height: 100%; overflow: hidden; }
   font-size: 16px; display: none;
 }
 .notes-panel h4 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); margin-bottom: var(--space-3); }
+.notes-panel .cues { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-2); }
+.notes-panel .cues li { margin: 0; padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); border-left: 3px solid transparent; transition: opacity .2s, background-color .2s; }
+.notes-panel .cues li.is-past { opacity: .45; }
+.notes-panel .cues li.is-current { background: var(--accent-soft); border-left-color: var(--accent); }
+.notes-panel .cues li.is-future { opacity: .75; }
+.notes-panel .say { font-size: 1rem; }
 body.show-notes .notes-panel { display: block; }
 body.show-notes .stage { width: min(calc(96vw - min(440px, 42vw)), calc(90vh * 16 / 9)); margin-right: min(440px, 42vw); }
 
-/* print: one slide per landscape page, notes below if requested */
+/* ---------- presenter view (opened with P; stays in sync with the audience window) ---------- */
+.presenter-only { display: none; }
+body.presenter .help, body.presenter .progress { display: none; }
+body.presenter .presenter-only { display: block; }
+body.presenter .deck { place-items: stretch; align-content: start; overflow: auto; padding: 20px; grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr); gap: 20px; }
+body.presenter .stage { width: 100%; margin-right: 0; grid-column: 1; grid-row: 1; }
+body.presenter .notes-panel { display: block; position: static; width: auto; grid-column: 1; grid-row: 2; font-size: 18px; }
+body.presenter .side { display: grid; gap: 16px; grid-column: 2; grid-row: 1 / span 2; align-content: start; }
+.stage--next { view-transition-name: none; }
+body.presenter .stage--next { width: 100%; grid-column: auto; grid-row: auto; opacity: .9; }
+.stage--next .slide { display: block; }
+.clock { border-radius: var(--radius-lg); padding: var(--space-4) var(--space-5); display: grid; gap: 4px; font-family: var(--font-mono); }
+.clock .big { font-size: 40px; font-weight: 700; color: var(--text); }
+.clock .delta { font-size: 15px; font-weight: 600; }
+.clock .delta.behind { color: #ff453a; }
+.clock .delta.ahead { color: #30d158; }
+.side-label { font: 700 11px/1 var(--font-sans); text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); margin-bottom: 6px; }
+
+/* print: one slide per landscape page, every beat visible */
 @media print {
   @page { size: landscape; margin: 0; }
   html, body { height: auto; overflow: visible; }
@@ -74,7 +164,8 @@ body.show-notes .stage { width: min(calc(96vw - min(440px, 42vw)), calc(90vh * 1
   .stage { width: 100%; aspect-ratio: auto; container-type: normal; }
   .slide { position: relative; display: block !important; width: 100vw; height: 56.25vw; page-break-after: always; break-after: page; animation: none; container-type: size; }
   .slide-inner { border-radius: 0; border: 0; }
-  .progress, .counter, .help, .notes-panel { display: none !important; }
+  .slide-inner [data-beat] { opacity: 1 !important; transform: none !important; background: none !important; box-shadow: none !important; transition: none !important; }
+  .progress, .counter, .help, .notes-panel, .presenter-only { display: none !important; }
 }
 </style>
 </head>
@@ -83,42 +174,161 @@ body.show-notes .stage { width: min(calc(96vw - min(440px, 42vw)), calc(90vh * 1
   <div class="stage" id="stage">
 {{SLIDES}}
   </div>
+  <aside class="notes-panel" id="notesPanel" aria-live="polite"><h4 id="notesTitle">Notes</h4><div id="notesBody"></div></aside>
+  <div class="side presenter-only">
+    <div class="clock glass"><span class="side-label">Elapsed · R reset</span><span class="big" id="elapsed">00:00</span><span class="delta" id="delta"></span></div>
+    <div><div class="side-label" id="nextLabel">Next</div><div class="stage stage--next" id="nextStage"></div></div>
+  </div>
 </div>
-<aside class="notes-panel" id="notesPanel" aria-live="polite"><h4 id="notesTitle">Notes</h4><div id="notesBody"></div></aside>
 <div class="progress" id="progress"></div>
 <div class="counter" id="counter"></div>
-<div class="help no-print">← → navigate · N notes · T theme · F fullscreen</div>
+<div class="help no-print">← → step · N notes · P presenter · T theme · F fullscreen</div>
 
 <script>
 (function () {
-  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
-  var i = 0, root = document.documentElement;
+  /* UI strings: translate with the rest of the template chrome */
+  var L = { notes: "Notes", next: "Next", beat: "beat", end: "End", plan: "Plan", onTime: "on time", behind: "behind", ahead: "ahead" };
+
+  var root = document.documentElement, body = document.body;
+  var slides = Array.prototype.slice.call(document.querySelectorAll("#stage > .slide"));
+  var presenter = /[?&]presenter\b/.test(location.search);
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   var notesBody = document.getElementById("notesBody"), notesTitle = document.getElementById("notesTitle");
-  function fromHash() { var n = parseInt(location.hash.slice(1), 10); return isNaN(n) ? 0 : Math.min(Math.max(n - 1, 0), slides.length - 1); }
-  function show(n) {
-    i = Math.min(Math.max(n, 0), slides.length - 1);
-    slides.forEach(function (s, k) { s.classList.toggle("is-active", k === i); s.setAttribute("aria-hidden", k === i ? "false" : "true"); });
-    var notes = slides[i].querySelector(".notes");
-    notesTitle.textContent = (slides[i].dataset.id || ("S" + (i + 1))) + " · Notes";
-    notesBody.innerHTML = notes ? notes.innerHTML : "";
-    document.getElementById("progress").style.width = ((i + 1) / slides.length * 100) + "%";
-    document.getElementById("counter").textContent = (i + 1) + " / " + slides.length;
-    if (location.hash !== "#" + (i + 1)) history.replaceState(null, "", "#" + (i + 1));
+  var i = -1, b = 0;            /* target position, updated synchronously so fast key presses don't skip */
+  var running = null, peer = window.opener || null, channel = null;
+  if (!document.startViewTransition) root.classList.add("no-vt");
+  if (presenter) body.classList.add("presenter", "show-notes");
+
+  /* data-morph="hook" → view-transition-name: m-hook (inert unless a morph runs); count beats per slide */
+  slides.forEach(function (s) {
+    s.querySelectorAll(".slide-inner [data-morph]").forEach(function (el) {
+      el.style.viewTransitionName = "m-" + el.getAttribute("data-morph").replace(/[^A-Za-z0-9_-]/g, "-");
+    });
+    var max = 0;
+    s.querySelectorAll(".slide-inner [data-beat]").forEach(function (el) { max = Math.max(max, parseInt(el.getAttribute("data-beat"), 10) || 0); });
+    s._beats = max;
+  });
+
+  /* slide content: beat 0 is the base state (never highlighted). notes: the cue for beat 0 is current on arrival. */
+  function mark(scope, beat, isNotes) {
+    var focus = !!scope.closest("[data-beat-mode='focus']");
+    scope.querySelectorAll("[data-beat]").forEach(function (el) {
+      var n = parseInt(el.getAttribute("data-beat"), 10) || 0, base = isNotes ? -1 : 0;
+      el.classList.toggle("is-future", n > beat);
+      el.classList.toggle("is-current", n === beat && n > base);
+      el.classList.toggle("is-past", n < beat && n > base);
+      if (!isNotes && n > beat && !focus) el.setAttribute("aria-hidden", "true"); else el.removeAttribute("aria-hidden");
+    });
   }
+
+  function render(n, beat) {
+    var s = slides[n];
+    slides.forEach(function (x, k) { x.classList.toggle("is-active", k === n); x.setAttribute("aria-hidden", k === n ? "false" : "true"); });
+    mark(s.querySelector(".slide-inner") || s, beat, false);
+    var notes = s.querySelector(".notes");
+    notesTitle.textContent = (s.dataset.id || ("S" + (n + 1))) + " · " + L.notes + (s._beats ? " · " + beat + "/" + s._beats : "");
+    notesBody.innerHTML = notes ? notes.innerHTML : "";
+    mark(notesBody, beat, true);
+    var cur = notesBody.querySelector(".is-current");
+    if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: "nearest" });
+    document.getElementById("progress").style.width = ((n + 1) / slides.length * 100) + "%";
+    document.getElementById("counter").textContent = (n + 1) + " / " + slides.length;
+    var h = "#" + (n + 1) + (beat ? "." + beat : "");
+    if (location.hash !== h) history.replaceState(null, "", h);
+    if (presenter) renderPresenter(n, beat);
+  }
+
+  /* the transition is declared on the later of the two slides, so going back replays it in reverse */
+  function kindFor(from, to) {
+    if (from < 0 || presenter || document.hidden) return "cut";
+    var k = Math.abs(to - from) > 1 ? "fade" : (slides[Math.max(from, to)].dataset.transition || "fade");
+    if (["fade", "morph", "section", "still", "cut"].indexOf(k) < 0) k = "fade";
+    if (reduceMotion.matches && k !== "cut") k = "fade";
+    return k;
+  }
+
+  function go(n, beat, quiet) {
+    n = Math.min(Math.max(n, 0), slides.length - 1);
+    beat = Math.min(Math.max(beat, 0), slides[n]._beats);
+    if (n === i && beat === b) return;
+    var from = i, kind = n === from ? "cut" : kindFor(from, n);
+    i = n; b = beat;
+    if (!quiet) send(n, beat);
+    if (running) running.skipTransition();
+    if (kind === "cut" || !document.startViewTransition) { render(n, beat); return; }
+    root.dataset.vt = kind; root.dataset.dir = n > from ? "fwd" : "back";
+    /* render the latest target, not this call's: a skipped transition's callback may run after a newer one */
+    var t = document.startViewTransition(function () { render(i, b); });
+    running = t;
+    t.ready.catch(function () {});
+    t.finished.finally(function () { if (running === t) { running = null; delete root.dataset.vt; delete root.dataset.dir; } });
+  }
+
+  function next() { if (b < slides[i]._beats) go(i, b + 1); else if (i < slides.length - 1) go(i + 1, 0); }
+  function prev() { if (b > 0) go(i, b - 1); else if (i > 0) go(i - 1, slides[i - 1]._beats); }
+
+  /* audience ↔ presenter sync: postMessage between opener and child (works from file://), BroadcastChannel over http */
+  function send(n, beat) {
+    var msg = { rtr: 1, i: n, b: beat };
+    try { if (peer && !peer.closed) peer.postMessage(msg, "*"); } catch (e) {}
+    try { if (channel) channel.postMessage(msg); } catch (e) {}
+  }
+  function receive(d, src) {
+    if (!d || d.rtr !== 1 || typeof d.i !== "number") return;
+    if (src && src !== window) peer = src;
+    go(d.i, d.b | 0, true);
+  }
+  window.addEventListener("message", function (e) { receive(e.data, e.source); });
+  try { channel = new BroadcastChannel("rtr:" + location.pathname); channel.onmessage = function (e) { receive(e.data); }; } catch (e) {}
+
+  function openPresenter() {
+    var url = location.href.split("#")[0].split("?")[0] + "?presenter#" + (i + 1) + (b ? "." + b : "");
+    peer = window.open(url, "rtr-presenter", "width=1280,height=800") || peer;
+  }
+
+  /* presenter: preview of the next step and a clock against the timing plan (data-at="mm:ss") */
+  var t0 = Date.now(), nextStage = document.getElementById("nextStage");
+  function mmss(sec) { var neg = sec < 0; sec = Math.abs(Math.round(sec)); return (neg ? "−" : "") + String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0"); }
+  function planned(s) { var a = (s.dataset.at || "").split(":"); return a.length === 2 ? (+a[0]) * 60 + (+a[1]) : null; }
+  function renderPresenter(n, beat) {
+    var same = beat < slides[n]._beats, nx = same ? slides[n] : slides[n + 1];
+    nextStage.innerHTML = "";
+    document.getElementById("nextLabel").textContent = !nx ? L.end : (same ? L.next + ": " + L.beat + " " + (beat + 1) : L.next + ": " + (nx.dataset.id || "S" + (n + 2)));
+    if (!nx) return tick();
+    var c = nx.cloneNode(true);
+    c.classList.add("is-active");
+    c.querySelectorAll("[data-morph]").forEach(function (el) { el.style.viewTransitionName = "none"; });
+    nextStage.appendChild(c);
+    mark(c.querySelector(".slide-inner") || c, same ? beat + 1 : 0, false);
+    tick();
+  }
+  function tick() {
+    if (!presenter || i < 0) return;
+    var el = (Date.now() - t0) / 1000, p = planned(slides[i]), d = document.getElementById("delta");
+    document.getElementById("elapsed").textContent = mmss(el);
+    if (p === null) { d.textContent = ""; d.className = "delta"; return; }
+    var diff = el - p, ok = Math.abs(diff) < 30;
+    d.textContent = L.plan + " " + mmss(p) + " · " + (ok ? L.onTime : (diff > 0 ? mmss(diff) + " " + L.behind : mmss(-diff) + " " + L.ahead));
+    d.className = "delta" + (ok ? "" : (diff > 0 ? " behind" : " ahead"));
+  }
+  if (presenter) setInterval(tick, 1000);
+
   document.addEventListener("keydown", function (e) {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     switch (e.key) {
-      case "ArrowRight": case "PageDown": case " ": case "Enter": e.preventDefault(); show(i + 1); break;
-      case "ArrowLeft": case "PageUp": case "Backspace": e.preventDefault(); show(i - 1); break;
-      case "Home": show(0); break;
-      case "End": show(slides.length - 1); break;
-      case "n": case "N": document.body.classList.toggle("show-notes"); break;
+      case "ArrowRight": case "ArrowDown": case "PageDown": case " ": case "Enter": e.preventDefault(); next(); break;
+      case "ArrowLeft": case "ArrowUp": case "PageUp": case "Backspace": e.preventDefault(); prev(); break;
+      case "Home": go(0, 0); break;
+      case "End": go(slides.length - 1, slides[slides.length - 1]._beats); break;
+      case "n": case "N": if (!presenter) body.classList.toggle("show-notes"); break;
+      case "p": case "P": if (!presenter) openPresenter(); break;
+      case "r": case "R": t0 = Date.now(); tick(); break;
       case "t": case "T":
         var dark = root.getAttribute("data-theme") === "dark" ||
           (!root.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
         root.setAttribute("data-theme", dark ? "light" : "dark"); break;
       case "f": case "F":
-        if (!document.fullscreenElement) { document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); }
+        if (!document.fullscreenElement) { root.requestFullscreen && root.requestFullscreen(); }
         else { document.exitFullscreen && document.exitFullscreen(); } break;
     }
   });
@@ -126,14 +336,18 @@ body.show-notes .stage { width: min(calc(96vw - min(440px, 42vw)), calc(90vh * 1
   document.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
   document.addEventListener("touchend", function (e) {
     if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0;
-    if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1)); x0 = null;
+    if (Math.abs(dx) > 40) { if (dx < 0) next(); else prev(); } x0 = null;
   });
   document.getElementById("stage").addEventListener("click", function (e) {
     if (e.target.closest("a")) return;
-    var r = this.getBoundingClientRect(); show(i + (e.clientX - r.left > r.width / 3 ? 1 : -1));
+    var r = this.getBoundingClientRect(); if (e.clientX - r.left > r.width / 3) next(); else prev();
   });
-  window.addEventListener("hashchange", function () { show(fromHash()); });
-  show(fromHash());
+  function fromHash() {
+    var m = /^#(\d+)(?:\.(\d+))?$/.exec(location.hash);
+    return m ? [parseInt(m[1], 10) - 1, parseInt(m[2] || "0", 10)] : [0, 0];
+  }
+  window.addEventListener("hashchange", function () { var h = fromHash(); go(h[0], h[1], false); });
+  var h0 = fromHash(); go(h0[0], h0[1], true);
 })();
 </script>
 </body>

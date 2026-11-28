@@ -130,6 +130,7 @@ Topic and behavior change are the only open questions (see SKILL.md, Intake). Th
   - (b) **Balanced:** a headline plus at most 3 short bullets.
   - (c) **Reference deck:** denser, intended to be read later.
 - **Recommend** (a) for K and S, (b) for T, M, V and P. Steer away from (c), since the handout exists to carry the detail. In any option, the takeaways slide is shown and **not read aloud**.
+- **Not a decision: transitions and beats.** You choose them while building, from the relationship between slides and the cues in the speaker notes (`deliverables.md`, "Beats" and "Transitions"). Don't ask the user to pick effects. Mention in the review that the deck builds step by step with → and that they can ask for "calmer" (fewer morphs, fades only) or "no builds" (every slide complete on arrival, `focus` mode where a highlight is still useful).
 
 ### 4.4 Deliverables and contact (all)
 - **Options:** all four as MD and HTML (**recommended**) · a subset · MD only. Ask for the contact line for the final slide and the handout (name, email or URL), or leave a clearly marked placeholder.

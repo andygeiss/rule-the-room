@@ -65,7 +65,7 @@ presentation-<slug>/
 ├── decisions.md
 ├── speaker-notes.md   + speaker-notes.html   # the blueprint: cues, not a script
 ├── coaching.md        + coaching.html        # personal coaching + rehearsal plan
-├── slides.md          + slides.html          # keyboard deck, press N for notes
+├── slides.md          + slides.html          # step-by-step deck: → beats, N notes, P presenter view
 ├── handout.md         + handout.html         # print-ready, A4/Letter
 └── prompt.md                                 # self-contained rebuild prompt for pipelines
 ```
@@ -101,6 +101,8 @@ These come straight from the method. Breaking them is the most common way to pro
 - **Write a blueprint, not a script.** The goal is 90/10: 90% of attention on the audience, 10% on content. Notes are cue words. Write out word for word only the lines that must land exactly: name, credential, hook, circle of knowledge question, takeaway summary, directionals, prepared questions, closing sentence.
 - **Re-engage on a schedule.** Ask a question roughly every 7 minutes and change the activity every 20 minutes (the 7/20 rule). Prepare every question in advance and tag it by type: Recall, Leading, Relevance or Expertise.
 - **Directionals start with an action verb.** "Write that down." "Turn to page 3." "Discuss that with your neighbor."
+- **The deck follows the speaker.** Each cue in the notes is a beat on the slide: the element being talked about appears or lights up, covered ones step back, and nothing is on screen before its moment. Slides connect through a small grammar of transitions (morph for continuity, fade within a takeaway, section for a new takeaway, still for the moments the presenter stands still), chosen from how two slides relate, never for decoration.
+- **Fewer elements.** One assertion and one piece of evidence per slide, at most 5 beats. The scripted sentences live in the notes, not on the slides.
 - **Never ask "Any questions?".** Always ask "What questions do you have about [topic]?", then wait a full seven seconds.
 - **The close mirrors the hook.** "You have just learned [N] [things] that will [why]." The why goes last, then a specific thank-you, then a pleasantry and a step away from the sweet spot.
 - **Be yourself.** Humor and rapport techniques come from the presenter's own personality type (Fascinator, Inspirer, Energizer or Performer), never a borrowed one.
