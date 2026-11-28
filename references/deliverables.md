@@ -153,3 +153,85 @@ Sections:
 10. **Footer:** the contact line, any promised follow-up with its date, and "Based on the Rule the Room method by Jason Teteak". Keep the attribution unless the user removes it.
 
 The print stylesheet must remove backgrounds and blur effects, keep the borders, avoid page breaks inside sections, and keep the lined writing space visible.
+
+---
+
+## prompt.md: the rebuild prompt
+
+`prompt.md` lets a pipeline rebuild the presentation without a human, for example `claude -p "$(cat presentation-<slug>/prompt.md)"` in CI. Write it in English whatever the presentation language, because it addresses the agent and not the audience. The final wordings inside it stay in the presentation language.
+
+Rules:
+- **Self-contained.** Embed every final decision and every verbatim line. Don't write "see decisions.md", because the pipeline may check out only this file. Leave out the alternatives that were offered; they belong in `decisions.md`.
+- **Deterministic.** Pin everything that would otherwise be decided again: the language and form of address, the slide count and the slide list with titles, the timing table, the question IDs and their types, the paper size, and the resolved design tokens (the final values of every contract variable, light and dark).
+- **No secrets and no private data** beyond what the deliverables already contain, such as the contact line.
+- **Regenerate it** after every revision, so it always matches the files next to it.
+
+Structure:
+
+````markdown
+<!-- rule-the-room:prompt v1 -->
+# Rebuild: <Title>
+
+Use the `rule-the-room` skill in **pipeline mode**. Every decision below is final.
+Don't ask questions, don't offer options and don't change any line marked VERBATIM.
+Write all deliverables to `<output folder>/`, overwriting existing files.
+
+Generated: <YYYY-MM-DD> · Skill commit: <short hash, or "unknown">
+
+## Frame
+Language: … · Address: … · Format: … · Duration: … · Setting: … · Audience: … (size, prior knowledge)
+Presenter: … · Personality: … · Behavior change: …
+Pain points: … · Pleasure points: …
+
+## Verbatim lines
+- Name: "…"
+- Credential: "…"
+- Main hook: "…"
+- Circle of knowledge: "…" (variant: pairs and relayers | chat | shout-outs) · Predicted answers → T#: …
+- Takeaway reveal: "…"
+- Close: "…" · Call to action: "…" · Thank-you: "…"
+- Contact line: "…"
+
+## Takeaways
+| ID | Takeaway (VERBATIM) | Shape | Lesson hook (VERBATIM) |
+|---|---|---|---|
+| T1 | … | algorithm | "…" |
+
+## Engagement
+Intensity: … · Understanding checks: …
+| ID | Type | Slide | Question (VERBATIM) | Expected answer |
+|---|---|---|---|---|
+| Q1 | [Relevance] | S6 | "…" | … |
+Agree-and-see: S# … · Rapport moments: S# … ([your story] where marked)
+
+## Timing plan
+| Clock | Block | Slides |
+|---|---|---|
+
+## Slides
+Density: … · Count: <n>
+S1 Title · S2 Hook · … (one line per slide, with its title and image placeholder if any)
+
+## Design
+Source: DESIGN.md at `<path>` | DESIGN.md colors + glass | glass auto | glass light | glass dark
+Resolved tokens (use these if the DESIGN.md is missing):
+```css
+:root { --accent: …; … }
+@media (prefers-color-scheme: dark) { :root { … } }
+```
+
+## Deliverables
+<all four as MD + HTML | subset> · Handout paper: A4 | Letter
+
+## Source material
+<Facts, numbers, examples and stories from the user that the content relies on, condensed. Leave out nothing the slides or notes cite.>
+
+## Acceptance checks
+- [ ] Files exist: decisions.md, speaker-notes.md/.html, coaching.md/.html, slides.md/.html, handout.md/.html
+- [ ] slides.md has exactly <n> slides, numbered S1…S<n> as listed above
+- [ ] Every VERBATIM line appears unchanged in the files that carry it (takeaways in slides, notes and handout)
+- [ ] Every Q# appears in the speaker notes with its type tag and slide number
+- [ ] The timing table in the speaker notes matches the one above
+- [ ] Each HTML file opens offline: stylesheet inlined, no external resource except an optional font
+- [ ] Remaining placeholders are listed in the final report
+````

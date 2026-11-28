@@ -11,6 +11,7 @@ The agent walks you through every decision. For each one it offers 2–4 tailore
 | `coaching.md/.html` | Personal coaching: personality, voice map, body and eyes, Q&A, rehearsal plan |
 | `slides.md/.html` | Self-contained deck. Keys: ←/→, **N** notes, **T** theme, **F** fullscreen |
 | `handout.md/.html` | Printable handout with takeaways, writing space, benchmark sheet and action plan |
+| `prompt.md` | Self-contained rebuild prompt: every final decision and wording, for non-interactive runs |
 
 Styling comes from the project's `DESIGN.md` when there is one. Otherwise the agent uses an Apple Liquid Glass–inspired default that supports light/dark mode, reduced transparency and clean print output.
 
@@ -36,6 +37,16 @@ mkdir -p .claude/skills && ln -s /path/to/rule-the-room .claude/skills/rule-the-
 ```
 
 Then ask something like *"Help me prepare a 30-minute talk about our new deployment pipeline for the engineering all-hands."*
+
+## Rebuild in a pipeline
+
+Every run also writes `prompt.md`. It carries all final decisions and must-land lines, so a later run can rebuild the presentation without asking anything:
+
+```sh
+claude -p "$(cat presentation-<slug>/prompt.md)" --permission-mode acceptEdits
+```
+
+The skill sees the `<!-- rule-the-room:prompt -->` marker and switches to pipeline mode: no questions, verbatim lines kept exactly, acceptance checks run, and a report of the files and any open placeholders. The scripted lines, takeaways, questions, slide list, timing and design tokens are pinned. The cue words and connective prose can still vary slightly between runs. To change the talk, edit `prompt.md` (or revise interactively, which regenerates it) and rerun.
 
 ## Sources
 
