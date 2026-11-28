@@ -301,4 +301,4 @@ Use these as patterns, not as fixed text. In German, decide between **Sie** and 
 | Thank-you | "Thank you for being such a warm audience." | „Danke, dass Sie so ein großartiges Publikum waren.“ |
 | Pleasantry | "Have a great day." | „Ich wünsche Ihnen einen schönen Tag.“ |
 
-Use the du form in casual or tech-community settings, for example „Ich zeige dir/euch, wie ihr …“. In German text, use typographic quotes „…“ and a non-breaking space before units (30 Sekunden, 14 Uhr).
+Use the du form in casual or tech-community settings, for example „Ich zeige dir/euch, wie ihr …“. In German text, use typographic quotes „…“, a non-breaking space before units (30 Sekunden, 14 Uhr), and a non-breaking space before a dash, so no line starts with „– damit …“.
