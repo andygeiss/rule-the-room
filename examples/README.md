@@ -22,6 +22,18 @@ A 30-minute training for backend engineers: *Ship on Friday Without Fear*. The p
 
 `slides.md` uses the slide format from `references/deliverables.md`, and the speaker notes reference every beat as `S7·b3`.
 
+## ship-on-friday-de
+
+The same training in German, with du/ihr as the form of address (the handout says du to each reader). It has the same 19 slides, timing, transitions, beats and question IDs as `ship-on-friday`, so the two decks show what the skill changes for German:
+
+- German quotes („…“), a non-breaking space before units (30 s, 5 %) and before a dash, numbers as 4.000
+- takeaways as imperatives that start with the verb: „Rollt mit einem Klick zurück“
+- question tags in German: `[Erinnerung]`, `[Leitfrage]`, `[Relevanz]`, `[Expertise]`
+- all template chrome in German: the help line, the notes and presenter labels, the print button, the footer
+- `<html lang="de">`, so screen readers use German; slides never hyphenate, the notes and pages do
+
+`prompt.md` stays in English, because it addresses the agent; its VERBATIM lines are German.
+
 ## Compare two versions of the skill
 
 The committed files are the reference output of the skill at the commit named in `prompt.md`. To see what a newer version changes:

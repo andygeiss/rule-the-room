@@ -55,7 +55,7 @@ Pipeline mode doesn't write `prompt.md` into a rebuild, so copy it in before che
 
 ## Example
 
-[`examples/ship-on-friday/`](examples/ship-on-friday/) is a complete reference build: a 30-minute training with every deliverable, every transition and beat mode, and the `prompt.md` that rebuilds it. Open `slides.html` and press → to step through, or **P** for the presenter view. [`examples/README.md`](examples/README.md) explains how to use it to compare two versions of the skill.
+[`examples/ship-on-friday/`](examples/ship-on-friday/) is a complete reference build: a 30-minute training with every deliverable, every transition and beat mode, and the `prompt.md` that rebuilds it. [`examples/ship-on-friday-de/`](examples/ship-on-friday-de/) is the same talk in German, with du/ihr. Open either `slides.html` and press → to step through, or **P** for the presenter view. [`examples/README.md`](examples/README.md) explains how to use them to compare two versions of the skill.
 
 ## Rebuild in a pipeline
 

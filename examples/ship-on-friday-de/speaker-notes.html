@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="rule-the-room skill">
+<title>Freitags deployen ohne Angst · Sprechernotizen</title>
+<style>
+/* Rule the Room — default "Liquid Glass" design system.
+   Token contract: templates use ONLY the variables below. Override them from DESIGN.md. */
+
+:root {
+  color-scheme: light dark;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 40px;
+  --blur: 28px;
+
+  /* deck type: three roles, sized relative to the slide's height */
+  --type-focus: 8cqh;        /* what the audience looks at now: always the largest text on a slide */
+  --type-title: 4.8cqh;      /* the slide headline */
+  --type-body: 3.4cqh;       /* everything else */
+  /* deck space: the card's safe area and the rhythm between blocks */
+  --slide-pad-y: 9cqh;
+  --slide-pad-x: 12cqh;
+  --slide-gap: 4cqh;
+  --slide-gap-tight: 2.2cqh;
+  --slide-gap-wide: 6cqh;
+
+  /* motion (deck). Duration grows with the size of what moves; entries ease out. */
+  --motion-beat: 260ms;      /* one element appears or takes focus */
+  --motion-fade: 360ms;      /* next point within a takeaway */
+  --motion-morph: 560ms;     /* shared elements glide to their new place */
+  --motion-section: 720ms;   /* a new takeaway begins */
+  --motion-still: 180ms;     /* hook, circle of knowledge, agree-and-see */
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --beat-past: .5;           /* covered points stay readable, just quieter */
+  --beat-dim: .28;           /* focus mode: everything except the current element */
+
+  /* light */
+  --bg: #eef2f8;
+  --mesh-1: rgba(0, 122, 255, .28);
+  --mesh-2: rgba(175, 82, 222, .22);
+  --mesh-3: rgba(48, 176, 199, .24);
+  --surface: rgba(255, 255, 255, .58);
+  --surface-strong: rgba(255, 255, 255, .78);
+  --border: rgba(255, 255, 255, .75);
+  --hairline: rgba(15, 23, 42, .10);
+  --highlight: rgba(255, 255, 255, .9);
+  --shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 12px 40px rgba(15, 23, 42, .12);
+  --text: #0b1220;
+  --text-muted: #4b5568;
+  --accent: #007AFF;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(0, 122, 255, .12);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #05070d;
+    --mesh-1: rgba(10, 132, 255, .35);
+    --mesh-2: rgba(191, 90, 242, .28);
+    --mesh-3: rgba(64, 200, 224, .22);
+    --surface: rgba(28, 32, 44, .52);
+    --surface-strong: rgba(36, 40, 54, .74);
+    --border: rgba(255, 255, 255, .14);
+    --hairline: rgba(255, 255, 255, .10);
+    --highlight: rgba(255, 255, 255, .22);
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 16px 48px rgba(0, 0, 0, .45);
+    --text: #f2f4f8;
+    --text-muted: #a3acbd;
+    --accent: #0A84FF;
+    --accent-contrast: #ffffff;
+    --accent-soft: rgba(10, 132, 255, .2);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #05070d;
+  --mesh-1: rgba(10, 132, 255, .35);
+  --mesh-2: rgba(191, 90, 242, .28);
+  --mesh-3: rgba(64, 200, 224, .22);
+  --surface: rgba(28, 32, 44, .52);
+  --surface-strong: rgba(36, 40, 54, .74);
+  --border: rgba(255, 255, 255, .14);
+  --hairline: rgba(255, 255, 255, .10);
+  --highlight: rgba(255, 255, 255, .22);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 16px 48px rgba(0, 0, 0, .45);
+  --text: #f2f4f8;
+  --text-muted: #a3acbd;
+  --accent: #0A84FF;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(10, 132, 255, .2);
+}
+
+/* ---------- base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font: 17px/1.5 var(--font-sans);
+  color: var(--text);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(60vmax 50vmax at 8% 0%, var(--mesh-1), transparent 60%),
+    radial-gradient(55vmax 45vmax at 100% 20%, var(--mesh-2), transparent 60%),
+    radial-gradient(60vmax 50vmax at 40% 110%, var(--mesh-3), transparent 60%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+:lang(de) { hyphens: auto; -webkit-hyphens: auto; }
+h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 var(--space-3); }
+h1 { font-size: clamp(2rem, 4vw + 1rem, 3.25rem); font-weight: 700; }
+h2 { font-size: clamp(1.4rem, 1.2vw + 1rem, 1.9rem); font-weight: 700; }
+h3 { font-size: 1.2rem; font-weight: 650; }
+p, ul, ol { margin: 0 0 var(--space-4); }
+li + li { margin-top: var(--space-1); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code { font-family: var(--font-mono); font-size: .9em; background: var(--accent-soft); padding: .1em .35em; border-radius: 6px; }
+blockquote { margin: 0 0 var(--space-4); padding: var(--space-3) var(--space-4); border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+hr { border: 0; border-top: 1px solid var(--hairline); margin: var(--space-5) 0; }
+
+/* ---------- glass material ---------- */
+.glass, .card, .topbar, .slide-inner, .notes-panel, .pill {
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(180%);
+  backdrop-filter: blur(var(--blur)) saturate(180%);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 1px 0 var(--highlight), var(--shadow);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass, .card, .topbar, .slide-inner, .notes-panel, .pill { background: var(--surface-strong); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass, .card, .topbar, .slide-inner, .notes-panel, .pill {
+    background: var(--surface-strong); -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+}
+/* Reduced motion: no movement, but keep short fades so state changes stay visible (WCAG 2.3.3, C39). */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-property: opacity, color, background-color, border-color, box-shadow !important;
+    transition-duration: 150ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- page layout (notes, coaching, handout) ---------- */
+.page { max-width: 920px; margin: 0 auto; padding: var(--space-5) var(--space-4) var(--space-6); }
+.topbar {
+  position: sticky; top: var(--space-3); z-index: 5;
+  display: flex; align-items: center; gap: var(--space-3); justify-content: space-between;
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border-radius: 999px; margin-bottom: var(--space-5);
+}
+.topbar .kind { font-weight: 600; font-size: .9rem; color: var(--text-muted); }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; font-size: .85rem; font-weight: 600; color: var(--text); cursor: pointer; font-family: inherit; }
+.pill--accent { background: var(--accent); color: var(--accent-contrast); border-color: transparent; }
+header.hero { padding: var(--space-5) var(--space-2) var(--space-5); }
+header.hero .subtitle { font-size: 1.15rem; color: var(--text-muted); margin: 0; }
+.card { border-radius: var(--radius-lg); padding: var(--space-5); margin-bottom: var(--space-5); }
+.card > :last-child { margin-bottom: 0; }
+.muted { color: var(--text-muted); }
+.say {
+  font-size: 1.08rem; font-weight: 600; padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md); background: var(--accent-soft); border: 1px solid var(--hairline);
+}
+.say::before { content: "“"; color: var(--accent); margin-right: 2px; }
+.say::after { content: "”"; color: var(--accent); margin-left: 2px; }
+:lang(de) .say::before { content: "„"; }
+:lang(de) .say::after { content: "“"; }
+/* a scripted line that mixes quotes with cues ("Relayers?" → answer): no automatic quote marks */
+.say--cue::before, .say--cue::after { content: none !important; }
+.time { display: inline-block; font-family: var(--font-mono); font-size: .85rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 2px 10px; border-radius: 999px; margin-right: var(--space-2); }
+.tag { display: inline-block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--hairline); color: var(--text-muted); vertical-align: middle; }
+.table-wrap { overflow-x: auto; margin-bottom: var(--space-4); border-radius: var(--radius-md); border: 1px solid var(--hairline); }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+th { font-weight: 650; color: var(--text-muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; }
+tr:last-child td { border-bottom: 0; }
+details { border-radius: var(--radius-md); border: 1px solid var(--hairline); padding: var(--space-3) var(--space-4); margin-bottom: var(--space-3); }
+details > summary { cursor: pointer; font-weight: 600; }
+.checklist { list-style: none; padding-left: 0; }
+.checklist li { padding-left: 1.8em; position: relative; }
+.checklist li::before { content: ""; position: absolute; left: 0; top: .2em; width: 1.05em; height: 1.05em; border: 1.5px solid var(--text-muted); border-radius: 5px; }
+
+/* handout helpers */
+.box { border: 1.5px solid var(--accent); border-radius: var(--radius-md); padding: var(--space-4); margin-bottom: var(--space-4); }
+/* line spacing snapped to whole pixels, so a hairline never falls between two pixel rows and fades out */
+.write-lines { --lines: 3; --line: round(2.1em, 1px); height: calc(var(--lines) * var(--line)); background-image: linear-gradient(to top, var(--hairline) 1px, transparent 1px); background-size: 100% var(--line); margin-bottom: var(--space-4); }
+.yesno { display: flex; justify-content: space-between; gap: var(--space-4); padding: var(--space-2) 0; border-bottom: 1px solid var(--hairline); }
+.yesno::after { content: "Yes  /  No"; white-space: pre; font-weight: 600; color: var(--text-muted); }
+:lang(de) .yesno::after { content: "Ja  /  Nein"; }
+footer.doc-footer { font-size: .85rem; color: var(--text-muted); text-align: center; padding-top: var(--space-5); }
+
+/* ---------- print ---------- */
+@media print {
+  @page { margin: 16mm 14mm; }
+  :root { --text: #000; --text-muted: #444; --accent: #000; --accent-soft: transparent; --hairline: #bbb; }
+  body { background: #fff !important; font-size: 11pt; }
+  .glass, .card, .topbar, .slide-inner, .notes-panel, .pill {
+    background: #fff !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important;
+  }
+  .topbar, .no-print { display: none !important; }
+  .page { max-width: none; padding: 0; }
+  .card { border: 1px solid #ccc; border-radius: 8px; padding: 10pt 12pt; break-inside: avoid; margin-bottom: 10pt; }
+  .say { border: 1px solid #999; }
+  .box { border-color: #000; }
+  h1 { font-size: 22pt; } h2 { font-size: 15pt; }
+  a { color: #000; }
+}
+
+</style>
+</head>
+<!-- add class="handout" for the handout -->
+<body>
+<div class="page">
+  <nav class="topbar no-print" aria-label="Document">
+    <span class="kind">Sprechernotizen</span>
+    <span>
+      <button class="pill" type="button" id="theme" aria-label="Hell/Dunkel umschalten">◐</button>
+      <button class="pill pill--accent" type="button" onclick="window.print()">Drucken</button>
+    </span>
+  </nav>
+
+  <header class="hero">
+    <h1>Freitags deployen ohne Angst</h1>
+    <p class="subtitle">Blaupause für Anna Berger · Training · 30 Min. · ca. 25 Backend-Entwicklerinnen, -Entwickler und Teamleads</p>
+  </header>
+
+  <main>
+<section class="card"><h2>Überblick</h2>
+<div class="table-wrap"><table><thead><tr><th>Uhr</th><th>Block</th><th>Folien</th></tr></thead><tbody><tr><td>00:00</td><td>Eröffnung</td><td>S1</td></tr><tr><td>00:45</td><td>Hook</td><td>S2</td></tr><tr><td>01:30</td><td>Wissenskreis</td><td>S3</td></tr><tr><td>04:00</td><td>Takeaways</td><td>S4</td></tr><tr><td>05:00</td><td>T1 Liefert täglich kleine Änderungen aus</td><td>S5–S10</td></tr><tr><td>12:30</td><td>T2 Rollt mit einem Klick zurück</td><td>S11–S14</td></tr><tr><td>19:00</td><td>T3 Beobachtet nach dem Deploy drei Zahlen</td><td>S15–S17</td></tr><tr><td>24:30</td><td>Zusammenfassung und Fragen</td><td>S18</td></tr><tr><td>27:30</td><td>Abschluss</td><td>S19</td></tr><tr><td>28:00</td><td>Puffer</td><td>–</td></tr></tbody></table></div>
+<p><strong>Takeaways:</strong> T1 Liefert täglich kleine Änderungen aus · T2 Rollt mit einem Klick zurück · T3 Beobachtet nach dem Deploy drei Zahlen</p>
+<p><strong>Wissenskreis: darauf hören und abhaken</strong></p>
+<ul><li>kleine Änderungen, Code-Review, Tests, CI → T1</li><li>Canary-Releases → T1 (S7) und T2</li><li>einfacher Rollback, Feature-Flags → T2</li><li>Monitoring, Alarme, Dashboards → T3</li><li>alles andere, das du kennst → einbauen · sonst 🅿</li></ul>
+</section>
+<section class="card"><h2><span class="time">00:00–00:45</span>Eröffnung · S1</h2>
+<p><strong>Haltung:</strong> 🧍 zum Sweet Spot, links vom Bildschirm · Füße 10–30 s still · Hände unten · Zeigefinger berühren die Daumen</p>
+<p class="say">Guten Morgen, ich bin Anna Berger. ↘</p>
+<p class="say">Ich helfe Engineering-Teams, Änderungen auszuliefern, ohne dabei Schlaf zu verlieren.</p>
+<p><strong>Stimme:</strong> ruhig, sicher · <strong>Blick:</strong> 👀 jede Person eine halbe Sekunde</p>
+</section>
+<section class="card"><h2><span class="time">00:45–01:30</span>Hook · S2</h2>
+<p class="say"><span class="tag">langsam, still</span> Ich zeige euch, wie ihr an jedem Wochentag ohne Angst deployt – damit ihr eure Abende und Wochenenden zurückbekommt. ↘ ⏸</p>
+</section>
+<section class="card"><h2><span class="time">01:30–04:00</span>Wissenskreis · S3</h2>
+<p class="say">Bevor wir starten, möchte ich wissen, was ihr denkt. Nehmt euch 30 Sekunden und schreibt die drei wichtigsten Dinge auf, die ein Deployment sicher machen.</p>
+<ul><li>⏱ 30 s · 👀 Blick schweifen lassen, nicht auf die Uhr</li></ul>
+<p class="say">Einigt euch jetzt in 30 Sekunden mit eurem Nachbarn auf eure Nummer eins. Bestimmt, wer berichtet.</p>
+<p class="say">Und – was habt ihr? Ruft es einfach rein!</p>
+<ul><li>🧍 zum Flipchart · jede Antwort aufschreiben · ihre Worte, nicht deine</li><li>zurück zum Sweet Spot</li></ul>
+</section>
+<section class="card"><h2><span class="time">04:00–05:00</span>Takeaways · S4</h2>
+<p class="say">Das zeige ich euch heute.</p>
+<ul><li>⏸ 5 s · lesen lassen · nicht vorlesen</li></ul>
+<p class="say">Ich zeige euch drei Gewohnheiten, mit denen ihr an jedem Wochentag deployen könnt.</p>
+</section>
+<section class="card"><h2><span class="time">05:00–12:30</span>T1 Liefert täglich kleine Änderungen aus · S5–S10</h2>
+<p class="say"><span class="tag">S5·b0</span> Ich zeige euch, warum das kleinste Deployment das sicherste ist – damit der Wochentag keine Rolle mehr spielt.</p>
+<ul><li>„kleine Änderungen“ auf dem Flipchart abhaken</li><li>S6·b0 Aussage · wirken lassen · 👀 Blick schweifen lassen</li><li>S6·b1 😊 4× · unsere eigenen Q3-Daten, keine Anbieterzahl [eure Daten]</li><li>S6·b2 11 Min. · „Das ist ein Kaffee, kein Wochenende.“</li><li>S7·b0 gleiche Aussage, jetzt das Wie</li><li>S7·b1 Build · jeder Merge · S7·b2 Canary · 5 % für 10 Min. · S7·b3 Alle · automatisch, wenn grün</li></ul>
+<p class="say say--cue"><span class="tag">S7·b3</span> ❓ Q1 [Expertise] „Alle mit Rufbereitschaft: Was prüft ihr als Erstes, wenn ein Deployment schiefgeht? Erzählt es den anderen.“</p>
+<ul><li>⟲ S8 einigen und prüfen · Aktivitätswechsel</li></ul>
+<p class="say"><span class="tag">S8·b0</span> Nehmt euch 30 Sekunden und schreibt eure Antwort auf.</p>
+<p class="say say--cue"><span class="tag">S8·b2</span> ❓ Q2 [Leitfrage] „Welches Deployment ist riskanter: 40 Zeilen am Freitag oder 4.000 Zeilen am Dienstag? Dreht euch zu eurem Nachbarn und EINIGT euch auf eine Antwort. Bestimmt, wer berichtet.“</p>
+<p class="say say--cue"><span class="tag">S8·b3</span> „Und – was habt ihr?“ → Antwort: 4.000 Zeilen am Dienstag · „Ihr habt das wirklich drauf.“</p>
+<ul><li>😊 Denksportaufgabe · den geteilten Raum genießen</li></ul>
+<p class="say"><span class="tag">S9·b0</span> Mal sehen, ob ihr das verstanden habt. Nehmt euch 60 Sekunden und schreibt auf: Erklärt, warum ein kleineres Deployment sicherer ist als ein großes.</p>
+<ul><li>🧍 durch den Raum gehen · eine richtige Antwort finden: weniger kann kaputtgehen, die Ursache ist leicht zu finden, der Rollback ist klein</li></ul>
+<p class="say say--cue"><span class="tag">S9·b1</span> „Ich sehe, du hast es richtig. Magst du deine Antwort mit allen teilen?“ · „Kreist auf Seite 2 eures Handouts Ja oder Nein ein. Wenn ihr Nein eingekreist habt: kein Problem, das kommt noch. Lasst uns in der Pause reden.“</p>
+<p class="say"><span class="tag">S10·b0</span> Mal sehen, ob es sitzt.</p>
+<p class="say say--cue"><span class="tag">S10·b1</span> ❓ Q3 [Erinnerung] „Unter welcher Zeilenzahl wollen wir bleiben?“ → 200</p>
+<p class="say say--cue"><span class="tag">S10·b2</span> ❓ Q4 [Erinnerung] „Welcher Anteil des Traffics geht an den Canary, und wie lange?“ → 5 % für 10 Minuten</p>
+<p class="say say--cue"><span class="tag">S10·b3</span> ❓ Q5 [Leitfrage] „Was passiert mit der Rollback-Zeit, wenn die Änderung größer wird?“ → sie wächst</p>
+<p class="say">Ihr habt das wirklich drauf. Welche Fragen habt ihr zu kleinen Änderungen?</p>
+<ul><li>🔀 Blick-Ablenkung, falls verloren: „Schreibt das auf.“ / „Schaut auf Seite 1 eures Handouts.“</li><li>⏱ 12:30 → S11</li></ul>
+</section>
+<section class="card"><h2><span class="time">12:30–19:00</span>T2 Rollt mit einem Klick zurück · S11–S14</h2>
+<p class="say"><span class="tag">S11·b0</span> Ich zeige euch, wie ihr ein schlechtes Deployment in unter zwei Minuten rückgängig macht, ohne jemanden um Erlaubnis zu fragen.</p>
+<ul><li>„einfacher Rollback“ und „Feature-Flags“ abhaken</li></ul>
+<p class="say"><span class="tag">S12·b0</span> Schreibt euch diese vier Schritte auf.</p>
+<ul><li>🧍 ein Schritt zum Bildschirm · einmal zeigen · zurück</li><li>S12·b1 Erkennen · der Alarm verlinkt das Deployment</li><li>S12·b2 Rollback auslösen · wer Rufbereitschaft hat · kein Ticket</li><li>S12·b3 Prüfen · die drei Zahlen erholen sich</li><li>S12·b4 Eine Zeile in den Team-Channel</li></ul>
+<p class="say say--cue"><span class="tag">S12·b4</span> ❓ Q6 [Relevanz] „Wie lange würde ein Rollback bei eurem Service heute dauern?“</p>
+<ul><li>😊 S13 Geschichte mit gutem Ende [deine Geschichte] · 🔉 leiser · langsamer</li><li>S13·b1 03:02 Deployment, 03:04 Alarm · S13·b2 03:06 ein Klick · S13·b3 03:13 grün · zurück ins Bett ↗ ↘</li></ul>
+<p class="say"><span class="tag">S14·b0</span> Mal sehen, ob es sitzt.</p>
+<p class="say say--cue"><span class="tag">S14·b1</span> ❓ Q7 [Erinnerung] „Was ist der erste Schritt, wenn der Alarm kommt?“ → erkennen</p>
+<p class="say say--cue"><span class="tag">S14·b2</span> ❓ Q8 [Erinnerung] „Wer darf den Rollback auslösen?“ → wer Rufbereitschaft hat</p>
+<p class="say say--cue"><span class="tag">S14·b3</span> ❓ Q9 [Leitfrage] „Warum schreibt ihr danach eine Zeile in den Channel?“ → damit die Nächsten daraus lernen und jemand den Fix übernimmt</p>
+<p class="say">Ihr habt das wirklich drauf. Welche Fragen habt ihr zum Rollback?</p>
+<ul><li>⏱ 19:00 → S15</li></ul>
+</section>
+<section class="card"><h2><span class="time">19:00–24:30</span>T3 Beobachtet nach dem Deploy drei Zahlen · S15–S17</h2>
+<p class="say"><span class="tag">S15·b0</span> Ich zeige euch die drei Zahlen, die euch innerhalb von zehn Minuten sagen, ob ein Deployment gesund ist.</p>
+<ul><li>„Monitoring“ abhaken</li></ul>
+<p class="say"><span class="tag">S16·b0</span> Schreibt euch diese drei auf.</p>
+<ul><li>S16·b1 Fehler · bewegen sich als Erstes</li><li>S16·b2 Latenz · die langsamen Ausreißer, nicht der Durchschnitt</li><li>S16·b3 Auslastung · CPU, Speicher, Queues · „Schaut euch das an … ziemlich praktisch, oder?“</li></ul>
+<p class="say say--cue"><span class="tag">S17·b0</span> ❓ Q10 [Relevanz] „Welche der drei Zahlen hätte euren letzten Vorfall gezeigt?“</p>
+<ul><li>drei Antworten sammeln · zurück zum Hook: Abende und Wochenenden</li></ul>
+</section>
+<section class="card"><h2><span class="time">24:30–27:30</span>Zusammenfassung und Fragen · S18</h2>
+<ul><li>S18·b0 auf dieser Folie bleiben · lesen lassen</li></ul>
+<p class="say"><span class="tag">S18·b1, langsam</span> Ihr habt gerade drei Gewohnheiten gelernt, mit denen ihr an jedem Wochentag deployen könnt – und eure Abende und Wochenenden zurückbekommt. ↘</p>
+<p class="say">Liefert vor nächstem Freitag eine Änderung unter 200 Zeilen aus, hinter einem Feature-Flag.</p>
+<p class="say">Welche Fragen habt ihr zum angstfreien Deployen?</p>
+<ul><li>⏸ volle 7 s warten · 🧍 still · 👀 Blick schweifen lassen</li><li>jede Frage: ein Schritt zur fragenden Person · umformulieren · dem ganzen Raum antworten · „Hilft dir das?“</li><li>zurück zu den 🅿-Themen</li></ul>
+</section>
+<section class="card"><h2><span class="time">27:30–28:00</span>Abschluss · S19</h2>
+<p class="say">Ich habe euch versprochen, dass wir um halb enden – es ist halb. Wer noch Fragen hat: Ich bleibe gern noch da.</p>
+<p class="say say--cue">„Danke für eure tollen Fragen.“ 🔉 gleichmäßiges Tempo</p>
+<p class="say">Ich wünsche euch einen entspannten Freitag.</p>
+<ul><li>🧍 vom Sweet Spot weggehen · Applaus</li></ul>
+</section>
+<section class="card"><h2>Wahrscheinliche Fragen</h2><details><summary><strong>„Ohne Change-Board dürfen wir nicht deployen.“</strong></summary><p>mit Flags anfangen: dunkel deployen, mit dem Board freigeben · das Board genehmigt das Release, nicht das Deployment</p></details><details><summary><strong>„Unsere Tests dauern eine Stunde.“</strong></summary><p>kleine Änderungen verkleinern, was getestet werden muss · die langsame Suite nach dem Canary laufen lassen</p></details><details><summary><strong>„Was ist mit Datenbank-Migrationen?“</strong></summary><p>erst erweitern, dann verkleinern: zuerst hinzufügen, später entfernen, jeder Schritt klein und umkehrbar</p></details><details><summary><strong>„Sind 200 Zeilen nicht willkürlich?“</strong></summary><p>ja, es ist unsere Grenze · findet eure aus euren eigenen fehlgeschlagenen Deployments</p></details><details><summary><strong>„Wer entscheidet, ob der Canary gesund ist?“</strong></summary><p>die drei Zahlen, automatisch · Menschen schauen sich die Ausnahmen an</p></details><details><summary><strong>„Heißt das nicht mehr Deployments, die man beaufsichtigen muss?“</strong></summary><p>jedes braucht weniger Aufsicht · die Pipeline schaut hin, ihr bekommt den Alarm</p></details><details><summary><strong>„Was, wenn der Rollback selbst fehlschlägt?“</strong></summary><p>mit einer kleinen Änderung nach vorn reparieren · und den Rollback an einem ruhigen Dienstag üben</p></details><details><summary><strong>Parkplatz-Satz:</strong> „Danke für die Frage. Sie liegt etwas außerhalb des heutigen Themas, deshalb parke ich sie hier, und ich komme vor dem Ende darauf zurück.“</summary><p></p></details></section>
+  </main>
+
+  <footer class="doc-footer">Basierend auf der Rule-the-Room-Methode von Jason Teteak</footer>
+</div>
+<script>
+(function () {
+  var root = document.documentElement, KEY = "rtr-theme";
+  try { var t = localStorage.getItem(KEY); if (t) root.setAttribute("data-theme", t); } catch (e) {}
+  document.getElementById("theme").addEventListener("click", function () {
+    var dark = root.getAttribute("data-theme") === "dark" ||
+      (!root.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
+    var next = dark ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

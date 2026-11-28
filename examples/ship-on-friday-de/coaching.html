@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="rule-the-room skill">
+<title>Freitags deployen ohne Angst · Coaching-Plan</title>
+<style>
+/* Rule the Room — default "Liquid Glass" design system.
+   Token contract: templates use ONLY the variables below. Override them from DESIGN.md. */
+
+:root {
+  color-scheme: light dark;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 40px;
+  --blur: 28px;
+
+  /* deck type: three roles, sized relative to the slide's height */
+  --type-focus: 8cqh;        /* what the audience looks at now: always the largest text on a slide */
+  --type-title: 4.8cqh;      /* the slide headline */
+  --type-body: 3.4cqh;       /* everything else */
+  /* deck space: the card's safe area and the rhythm between blocks */
+  --slide-pad-y: 9cqh;
+  --slide-pad-x: 12cqh;
+  --slide-gap: 4cqh;
+  --slide-gap-tight: 2.2cqh;
+  --slide-gap-wide: 6cqh;
+
+  /* motion (deck). Duration grows with the size of what moves; entries ease out. */
+  --motion-beat: 260ms;      /* one element appears or takes focus */
+  --motion-fade: 360ms;      /* next point within a takeaway */
+  --motion-morph: 560ms;     /* shared elements glide to their new place */
+  --motion-section: 720ms;   /* a new takeaway begins */
+  --motion-still: 180ms;     /* hook, circle of knowledge, agree-and-see */
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --beat-past: .5;           /* covered points stay readable, just quieter */
+  --beat-dim: .28;           /* focus mode: everything except the current element */
+
+  /* light */
+  --bg: #eef2f8;
+  --mesh-1: rgba(0, 122, 255, .28);
+  --mesh-2: rgba(175, 82, 222, .22);
+  --mesh-3: rgba(48, 176, 199, .24);
+  --surface: rgba(255, 255, 255, .58);
+  --surface-strong: rgba(255, 255, 255, .78);
+  --border: rgba(255, 255, 255, .75);
+  --hairline: rgba(15, 23, 42, .10);
+  --highlight: rgba(255, 255, 255, .9);
+  --shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 12px 40px rgba(15, 23, 42, .12);
+  --text: #0b1220;
+  --text-muted: #4b5568;
+  --accent: #007AFF;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(0, 122, 255, .12);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #05070d;
+    --mesh-1: rgba(10, 132, 255, .35);
+    --mesh-2: rgba(191, 90, 242, .28);
+    --mesh-3: rgba(64, 200, 224, .22);
+    --surface: rgba(28, 32, 44, .52);
+    --surface-strong: rgba(36, 40, 54, .74);
+    --border: rgba(255, 255, 255, .14);
+    --hairline: rgba(255, 255, 255, .10);
+    --highlight: rgba(255, 255, 255, .22);
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 16px 48px rgba(0, 0, 0, .45);
+    --text: #f2f4f8;
+    --text-muted: #a3acbd;
+    --accent: #0A84FF;
+    --accent-contrast: #ffffff;
+    --accent-soft: rgba(10, 132, 255, .2);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #05070d;
+  --mesh-1: rgba(10, 132, 255, .35);
+  --mesh-2: rgba(191, 90, 242, .28);
+  --mesh-3: rgba(64, 200, 224, .22);
+  --surface: rgba(28, 32, 44, .52);
+  --surface-strong: rgba(36, 40, 54, .74);
+  --border: rgba(255, 255, 255, .14);
+  --hairline: rgba(255, 255, 255, .10);
+  --highlight: rgba(255, 255, 255, .22);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 16px 48px rgba(0, 0, 0, .45);
+  --text: #f2f4f8;
+  --text-muted: #a3acbd;
+  --accent: #0A84FF;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(10, 132, 255, .2);
+}
+
+/* ---------- base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font: 17px/1.5 var(--font-sans);
+  color: var(--text);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(60vmax 50vmax at 8% 0%, var(--mesh-1), transparent 60%),
+    radial-gradient(55vmax 45vmax at 100% 20%, var(--mesh-2), transparent 60%),
+    radial-gradient(60vmax 50vmax at 40% 110%, var(--mesh-3), transparent 60%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+:lang(de) { hyphens: auto; -webkit-hyphens: auto; }
+h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 var(--space-3); }
+h1 { font-size: clamp(2rem, 4vw + 1rem, 3.25rem); font-weight: 700; }
+h2 { font-size: clamp(1.4rem, 1.2vw + 1rem, 1.9rem); font-weight: 700; }
+h3 { font-size: 1.2rem; font-weight: 650; }
+p, ul, ol { margin: 0 0 var(--space-4); }
+li + li { margin-top: var(--space-1); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code { font-family: var(--font-mono); font-size: .9em; background: var(--accent-soft); padding: .1em .35em; border-radius: 6px; }
+blockquote { margin: 0 0 var(--space-4); padding: var(--space-3) var(--space-4); border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+hr { border: 0; border-top: 1px solid var(--hairline); margin: var(--space-5) 0; }
+
+/* ---------- glass material ---------- */
+.glass, .card, .topbar, .slide-inner, .notes-panel, .pill {
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(180%);
+  backdrop-filter: blur(var(--blur)) saturate(180%);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 1px 0 var(--highlight), var(--shadow);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass, .card, .topbar, .slide-inner, .notes-panel, .pill { background: var(--surface-strong); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass, .card, .topbar, .slide-inner, .notes-panel, .pill {
+    background: var(--surface-strong); -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+}
+/* Reduced motion: no movement, but keep short fades so state changes stay visible (WCAG 2.3.3, C39). */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-property: opacity, color, background-color, border-color, box-shadow !important;
+    transition-duration: 150ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- page layout (notes, coaching, handout) ---------- */
+.page { max-width: 920px; margin: 0 auto; padding: var(--space-5) var(--space-4) var(--space-6); }
+.topbar {
+  position: sticky; top: var(--space-3); z-index: 5;
+  display: flex; align-items: center; gap: var(--space-3); justify-content: space-between;
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border-radius: 999px; margin-bottom: var(--space-5);
+}
+.topbar .kind { font-weight: 600; font-size: .9rem; color: var(--text-muted); }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; font-size: .85rem; font-weight: 600; color: var(--text); cursor: pointer; font-family: inherit; }
+.pill--accent { background: var(--accent); color: var(--accent-contrast); border-color: transparent; }
+header.hero { padding: var(--space-5) var(--space-2) var(--space-5); }
+header.hero .subtitle { font-size: 1.15rem; color: var(--text-muted); margin: 0; }
+.card { border-radius: var(--radius-lg); padding: var(--space-5); margin-bottom: var(--space-5); }
+.card > :last-child { margin-bottom: 0; }
+.muted { color: var(--text-muted); }
+.say {
+  font-size: 1.08rem; font-weight: 600; padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md); background: var(--accent-soft); border: 1px solid var(--hairline);
+}
+.say::before { content: "“"; color: var(--accent); margin-right: 2px; }
+.say::after { content: "”"; color: var(--accent); margin-left: 2px; }
+:lang(de) .say::before { content: "„"; }
+:lang(de) .say::after { content: "“"; }
+/* a scripted line that mixes quotes with cues ("Relayers?" → answer): no automatic quote marks */
+.say--cue::before, .say--cue::after { content: none !important; }
+.time { display: inline-block; font-family: var(--font-mono); font-size: .85rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 2px 10px; border-radius: 999px; margin-right: var(--space-2); }
+.tag { display: inline-block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--hairline); color: var(--text-muted); vertical-align: middle; }
+.table-wrap { overflow-x: auto; margin-bottom: var(--space-4); border-radius: var(--radius-md); border: 1px solid var(--hairline); }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+th { font-weight: 650; color: var(--text-muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; }
+tr:last-child td { border-bottom: 0; }
+details { border-radius: var(--radius-md); border: 1px solid var(--hairline); padding: var(--space-3) var(--space-4); margin-bottom: var(--space-3); }
+details > summary { cursor: pointer; font-weight: 600; }
+.checklist { list-style: none; padding-left: 0; }
+.checklist li { padding-left: 1.8em; position: relative; }
+.checklist li::before { content: ""; position: absolute; left: 0; top: .2em; width: 1.05em; height: 1.05em; border: 1.5px solid var(--text-muted); border-radius: 5px; }
+
+/* handout helpers */
+.box { border: 1.5px solid var(--accent); border-radius: var(--radius-md); padding: var(--space-4); margin-bottom: var(--space-4); }
+/* line spacing snapped to whole pixels, so a hairline never falls between two pixel rows and fades out */
+.write-lines { --lines: 3; --line: round(2.1em, 1px); height: calc(var(--lines) * var(--line)); background-image: linear-gradient(to top, var(--hairline) 1px, transparent 1px); background-size: 100% var(--line); margin-bottom: var(--space-4); }
+.yesno { display: flex; justify-content: space-between; gap: var(--space-4); padding: var(--space-2) 0; border-bottom: 1px solid var(--hairline); }
+.yesno::after { content: "Yes  /  No"; white-space: pre; font-weight: 600; color: var(--text-muted); }
+:lang(de) .yesno::after { content: "Ja  /  Nein"; }
+footer.doc-footer { font-size: .85rem; color: var(--text-muted); text-align: center; padding-top: var(--space-5); }
+
+/* ---------- print ---------- */
+@media print {
+  @page { margin: 16mm 14mm; }
+  :root { --text: #000; --text-muted: #444; --accent: #000; --accent-soft: transparent; --hairline: #bbb; }
+  body { background: #fff !important; font-size: 11pt; }
+  .glass, .card, .topbar, .slide-inner, .notes-panel, .pill {
+    background: #fff !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important;
+  }
+  .topbar, .no-print { display: none !important; }
+  .page { max-width: none; padding: 0; }
+  .card { border: 1px solid #ccc; border-radius: 8px; padding: 10pt 12pt; break-inside: avoid; margin-bottom: 10pt; }
+  .say { border: 1px solid #999; }
+  .box { border-color: #000; }
+  h1 { font-size: 22pt; } h2 { font-size: 15pt; }
+  a { color: #000; }
+}
+
+</style>
+</head>
+<!-- add class="handout" for the handout -->
+<body>
+<div class="page">
+  <nav class="topbar no-print" aria-label="Document">
+    <span class="kind">Coaching-Plan</span>
+    <span>
+      <button class="pill" type="button" id="theme" aria-label="Hell/Dunkel umschalten">◐</button>
+      <button class="pill pill--accent" type="button" onclick="window.print()">Drucken</button>
+    </span>
+  </nav>
+
+  <header class="hero">
+    <h1>Freitags deployen ohne Angst</h1>
+    <p class="subtitle">Für Anna Berger · Training · 30 Min. · ca. 25 Engineers in einem Besprechungsraum</p>
+  </header>
+
+  <main>
+<section class="card"><h2>1. Deine Stärke: der Fascinator-Stil</h2>
+<p>Du gewinnst einen Raum über Wissen. Die Leute vertrauen dir, weil du deine Hausaufgaben gemacht hast, und sie mögen den Moment, in dem eine Zahl sie überrascht. Das ist dein Rapport, also setz ihn bewusst ein, statt dich dahinter zu verstecken.</p>
+<p>Deine drei Rapport-Momente in diesem Vortrag:</p>
+<ul><li><strong>Überraschender Fakt (S6, Schritt 1).</strong> „4× weniger fehlgeschlagene Deployments“ wirkt, weil es die Zahlen <em>eures</em> Teams sind. Sag, woher sie kommen, und mach dann eine Pause. In der Pause passiert die Überraschung.</li><li><strong>Denksportaufgabe (S8).</strong> „40 Zeilen am Freitag oder 4.000 am Dienstag?“ Lass den Raum sich aufteilen, bevor du auflöst. Ein geteilter Raum ist ein Raum, der denkt.</li><li><strong>Analytische Geschichte mit gutem Ende (S13).</strong> Der Rollback um 3 Uhr nachts. Erzähl sie als Zeitleiste, denn so denkst du, und ende mit „zurück ins Bett“. Fascinators bekommen das Lachen über die Erleichterung am Ende, nicht über eine Pointe.</li></ul>
+<p><strong>Sparsam leihen:</strong> ein Energizer-Zug, das Handzeichen auf S8, bevor sich die Paare einigen. Das wärmt den Raum auf, und mehr als einen brauchst du nicht.</p>
+<p><strong>Die Falle:</strong> Dein Gegenteil ist der Performer. Versuch nicht, mit Imitationen oder Sketchen witzig zu sein. Ein erzwungener Witz von einem Fascinator wirkt nervös. Dein Humor ist der überraschende Fakt, trocken vorgetragen.</p>
+</section>
+<section class="card"><h2>2. Deine ersten fünf Minuten</h2>
+<div class="table-wrap"><table><thead><tr><th>Moment</th><th>Was du tust</th><th>Was sie fühlen</th></tr></thead><tbody><tr><td>Auftritt</td><td>🧍 Direkt zum Sweet Spot, links vom Bildschirm. Still stehen. Eine Person anschauen.</td><td>„Sie ist ruhig. Hier bin ich sicher.“</td></tr><tr><td>Name</td><td>„Guten Morgen, ich bin Anna Berger.“ Tonhöhe ruhig, ↘ bei „Berger“.</td><td>Vertrauen</td></tr><tr><td>Credential</td><td>„Ich helfe Engineering-Teams, Änderungen auszuliefern, ohne dabei Schlaf zu verlieren.“</td><td>„Sie löst mein Problem.“</td></tr><tr><td>Hook (S2)</td><td>Langsamer als sonst. Hände unten. ↘ bei „zurückbekommt“. Dann zwei Sekunden Pause.</td><td>Glaube: „Genau das will ich.“</td></tr><tr><td>Wissenskreis (S3)</td><td>Klare Anweisungen. Ihre Antworten in ihren Worten aufs Flipchart.</td><td>„Sie hört zu. Meine Antwort zählt.“</td></tr><tr><td>Takeaways (S4)</td><td>Stille, während sie lesen. Dann ein Satz.</td><td>Zuhören wollen: „Wie macht sie das?“</td></tr></tbody></table></div>
+<p><strong>Tempo-Test:</strong> Lies den Hook laut. Bei etwa 165 Wörtern pro Minute dauern seine 18 Wörter rund <strong>6,5 Sekunden</strong>. Bist du nach 5 fertig, werde langsamer; der Hook ist die eine Stelle, an der langsam richtig ist.</p>
+</section>
+<section class="card"><h2>3. Stimmkarte</h2>
+<div class="table-wrap"><table><thead><tr><th>Moment</th><th>Gewünschtes Gefühl</th><th>Betonung</th><th>Lautstärke</th><th>Tempo</th></tr></thead><tbody><tr><td>Name und Credential (S1)</td><td>Sicherheit</td><td>hoch, dann runter, tief</td><td>mittel</td><td>Pausen</td></tr><tr><td>Hook (S2)</td><td>Wichtigkeit</td><td>hoch</td><td>leiser</td><td>langsam, Pause danach</td></tr><tr><td>Anweisungen im Wissenskreis (S3)</td><td>Einbinden</td><td>↘ beim letzten Wort</td><td>etwas leiser</td><td>bestimmt</td></tr><tr><td>„4×“ (S6)</td><td>Überraschung</td><td>hoch</td><td>lauter</td><td>Pause vor der Zahl</td></tr><tr><td>Auflösung beim Einigen (S8)</td><td>Erfolgsgefühl</td><td>hoch, dann runter</td><td>mittel</td><td>Pause vor der Antwort</td></tr><tr><td>Rollback ist ein Knopf (S12)</td><td>Beruhigen</td><td>tief und voll</td><td>mittel</td><td>gleichmäßig</td></tr><tr><td>Geschichte um 3 Uhr (S13)</td><td>Beruhigen, dann Erleichterung</td><td>tief, ↗ bei „grün“, dann ↘</td><td>🔉 leiser</td><td>langsamer</td></tr><tr><td>Abschlusssatz (S18)</td><td>Sicherheit</td><td>hoch, dann runter</td><td>mittel</td><td>langsam, ↘ bei „zurückbekommt“</td></tr><tr><td>Dank (S19)</td><td>Wärme</td><td>keine Betonung</td><td>leiser</td><td>normal</td></tr></tbody></table></div>
+<p><strong>Atemübung (zwei Minuten, bevor du rausgehst):</strong> Hand auf den Bauchnabel, so einatmen, dass sich die Hand nach außen bewegt, und den Hook beim Ausatmen sprechen. Deine Stimme wird tiefer und ruhiger.</p>
+</section>
+<section class="card"><h2>4. Körper und Raum</h2>
+<ul><li><strong>Sweet Spot:</strong> auf Augenhöhe des Publikums, von ihnen aus links vom Bildschirm, weil sie von links nach rechts lesen. Im Besprechungsraum etwa 1,5 m von der nächsten Person entfernt.</li><li><strong>Finde ihn, bevor sie kommen,</strong> und merk ihn dir an etwas auf dem Boden.</li><li><strong>Beweg dich nur mit Absicht,</strong> dann zurück:</li></ul>
+<p>  - S3: zum Flipchart, um Antworten aufzuschreiben, und zurück.</p>
+<p>  - S9: während der 60-Sekunden-Benchmark durch den Raum gehen.</p>
+<p>  - S12: ein Schritt zum Bildschirm, um auf die Schritte zu zeigen, und zurück.</p>
+<p>  - Fragen: ein Schritt auf jede fragende Person zu, nicht näher.</p>
+<ul><li><strong>Sonst bleiben die Füße stehen.</strong> Die Folien bewegen sich für dich: Schritte und Übergänge tragen die Bewegung, du musst es nicht.</li></ul>
+</section>
+<section class="card"><h2>5. Blickkontakt</h2>
+<p>Bei etwa 25 Personen bekommt jede eine halbe Sekunde pro Minute. Fang mit denen an, die nicht reagieren: Die Lächelnden hast du schon. Wenn du auf deine Notizen schaust, lenk vorher den Blick um („Schreibt das auf.“).</p>
+</section>
+<section class="card"><h2>6. Check der nervösen Angewohnheiten</h2>
+<p>Nimm einen kompletten Durchlauf mit dem Handy auf. Schau ihn einmal <strong>ohne Ton</strong> an und hake ab, was du siehst:</p>
+<ul class="checklist"><li>Gewicht verlagern · ☐ auf und ab gehen · ☐ Arme verschränken · ☐ Hände in den Taschen oder hinter dem Rücken</li><li>das Gesicht berühren · ☐ Hände reiben · ☐ „T-Rex“-Hände · ☐ zu oft auf die Fernbedienung klicken</li><li>beim Nachdenken wegschauen · ☐ schnelles Blinzeln · ☐ nervöses Lachen</li></ul>
+<p><strong>Die zwei Lösungen:</strong> Steh still im Sweet Spot, und keine Krücken für die Hände. Lass als Anker jeden Zeigefinger seinen Daumen berühren. Nutz die Hände nur für drei gezielte Gesten: das „4×“, den Rollback-„Klick“ und den Abschluss.</p>
+</section>
+<section class="card"><h2>7. Engagement unter Druck</h2>
+<ul><li><strong>Stille nach einer Leitfrage (Q2, Q5, Q9):</strong> Dein Hinweis war zu klein. Frag noch einmal mit einem größeren: „Überlegt, an wie vielen Stellen 4.000 Zeilen kaputtgehen können.“</li><li><strong>Falsche Antwort auf eine Erinnerungsfrage (Q3, Q4, Q7, Q8):</strong> Würdige den richtigen Teil („Canary, ja, das ist der zweite Schritt“) und frag den Raum noch einmal, während dein Blick wandert. Sag nie „Nein, noch jemand?“</li><li><strong>Der Raum driftet ab:</strong> Mach ein Einigen-und-prüfen zum aktuellen Punkt. Das funktioniert mit 25 Leuten genauso wie mit 1.000.</li><li><strong>Verloren in den Notizen:</strong> „Schreibt das auf.“ Schau in die Referentenansicht, während sie schreiben. Der aktuelle Hinweis ist markiert.</li></ul>
+</section>
+<section class="card"><h2>8. Fragen-Training</h2>
+<ul><li>Frag: „Welche Fragen habt ihr zum angstfreien Deployen?“ Dann warte volle <strong>sieben Sekunden</strong>. Zähl sie zur Not an den Fingern.</li><li>Bei jeder Frage: ein Schritt auf die fragende Person zu · umformulieren · dem ganzen Raum antworten · „Hilft dir das?“</li><li>„Danke für die Frage.“ Nicht „Gute Frage“.</li><li>Außerhalb des Themas: der Parkplatz, und vor dem Abschluss darauf zurückkommen.</li><li>Um 27:30: „Ich habe euch versprochen, dass wir um halb enden – es ist halb. Wer noch Fragen hat: Ich bleibe gern noch da.“</li><li>Du weißt es nicht? „Das weiß ich nicht. Ich finde es heraus und schicke es euch bis [Datum].“</li></ul>
+</section>
+<section class="card"><h2>9. Probenplan</h2>
+<ul><li><strong>T-7:</strong> drei komplette Durchläufe in Echtzeit, im Stehen, in einem Besprechungsraum wie dem echten. Nutz die Referentenansicht (<strong>P</strong>) und geh durch jeden Schritt.</li><li><strong>T-3:</strong> Stimmzeichen in die Blaupause: Schlüsselwörter einkreisen, für jedes ein Gefühl wählen, laut übertreiben und üben, bis du die Zeichen nicht mehr brauchst.</li><li><strong>T-1:</strong> die Eröffnung (S1–S4) sechsmal, wenn du nervös bist. Einen kompletten Durchlauf aufnehmen und den Angewohnheiten-Check machen.</li><li><strong>T-0:</strong> den Sweet Spot im leeren Raum finden. Die Eröffnung bis zur 5-Minuten-Marke in T1 dreimal durchspielen. Dann entspannen: Smalltalk, eine Freundin anrufen, „Erzähl mir was, das mich zum Lachen bringt.“</li></ul>
+</section>
+<section class="card"><h2>10. Checkliste für den Tag</h2>
+<ul class="checklist"><li>Raum 30 Minuten früher gebucht · Bildschirm und HDMI- oder USB-C-Adapter getestet</li><li><code>slides.html</code> im Vollbild (<strong>F</strong>), Referentenansicht auf deinem Laptop (<strong>P</strong>)</li><li>Fernbedienung oder Tastatur in Reichweite · beide Fenster schalten gemeinsam weiter</li><li>Flipchart, zwei Stifte, die Frage von S3 oben aufgeschrieben</li><li>25 Handouts auf A4 gedruckt, plus fünf Reserve</li><li>Wasser · Blaupause in großer Schrift als Reserve gedruckt</li><li>Eure Daten auf S6 und S13 geprüft · Kontaktzeile auf S19 und im Handout</li><li>Timer: die Uhr der Referentenansicht, beim Start mit <strong>R</strong> zurücksetzen</li></ul>
+</section>
+<section class="card"><h2>11. Selbstreflexion nach dem Vortrag</h2>
+<ol><li>Habe ich pünktlich geendet?</li><li>Haben die Antworten aus dem Wissenskreis zu meinen drei Takeaways gepasst?</li><li>Wo ist der Raum abgedriftet, und was habe ich getan?</li><li>Welcher Fragetyp hat nicht funktioniert?</li><li>Was habe ich auf der Liste der nervösen Angewohnheiten abgehakt, und was ist seit der Aufnahme verschwunden?</li></ol>
+</section>
+  </main>
+
+  <footer class="doc-footer">Basierend auf der Rule-the-Room-Methode von Jason Teteak</footer>
+</div>
+<script>
+(function () {
+  var root = document.documentElement, KEY = "rtr-theme";
+  try { var t = localStorage.getItem(KEY); if (t) root.setAttribute("data-theme", t); } catch (e) {}
+  document.getElementById("theme").addEventListener("click", function () {
+    var dark = root.getAttribute("data-theme") === "dark" ||
+      (!root.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
+    var next = dark ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>
