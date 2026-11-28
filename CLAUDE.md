@@ -4,9 +4,9 @@ An agent skill (`SKILL.md` is the entry point) plus a small Go checker (`main.go
 
 ## Commits
 
-Use Conventional Commits: `type(scope): summary`, with `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `build`, `ci`, `perf` or `style`. Mark a breaking change with `!` after the type or a `BREAKING CHANGE:` footer. The body says why.
+Follow the engineering baseline's `STYLE.md` → *Commit messages*: semantic commits with its six types, the subject at most 72 characters, one type per commit. Read it there; it isn't repeated here.
 
-The type decides the next version: `fix` is a patch, `feat` a minor, `!` a major. A breaking change includes a new `prompt.md` format, a changed checker exit code or output, or a deck rule that makes an existing build fail its checks.
+What counts as breaking (`!`) in this repo: a new `prompt.md` format, a changed checker exit code or output, or a deck rule that makes an existing build fail its checks.
 
 ## Before every commit
 
