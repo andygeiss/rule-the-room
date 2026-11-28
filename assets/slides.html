@@ -119,6 +119,9 @@ html, body { height: 100%; overflow: hidden; }
 .slide-inner [data-beat] { transition-property: opacity, transform, background-color, box-shadow, font-size, flex-grow; }
 .slide-inner :is(li, p).is-current:not(.flow > li, .timeline > li) { font-size: var(--type-focus); line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; }
 .slide-inner .flow > li.is-current b, .slide-inner .timeline > li.is-current b { font-size: var(--type-focus); letter-spacing: -0.02em; }
+/* only one element is in focus: when a line below a statement takes focus (an answer, a Yes/No prompt),
+   the statement steps back to title size. A <mark> inside the statement is part of it and doesn't count. */
+.slide--statement .slide-inner:has(> p.is-current) h2 { font-size: var(--type-title); }
 .slide-inner .flow > li.is-current { box-shadow: 0 0 0 1cqh var(--accent-soft); }
 .slide-inner .timeline > li.is-current i { box-shadow: 0 0 0 .8cqh var(--surface-strong), 0 0 0 1.8cqh var(--accent-soft); }
 .slide-inner .steps li.is-current::before { box-shadow: 0 0 0 1cqh var(--accent-soft); }
