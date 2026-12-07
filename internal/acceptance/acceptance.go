@@ -2,8 +2,8 @@
 // against the acceptance checks of its own prompt.md.
 //
 // It covers what can be read from the files: the slide list, transitions, beats,
-// cues, verbatim lines, questions, timing, offline HTML, emojis and inline font
-// sizes. What only a browser can see (type sizes at each beat, the safe area) is
+// cues, verbatim lines, questions, timing, offline HTML, emojis, inline font
+// sizes and bullet lists. What only a browser can see (type sizes at each beat, the safe area) is
 // the manual pass described in examples/README.md.
 package acceptance
 
@@ -117,6 +117,8 @@ var (
 	beatAttr   = regexp.MustCompile(`data-beat="(\d+)"`)
 	morphAttr  = regexp.MustCompile(`data-morph="([^"]+)"`)
 	tags       = regexp.MustCompile(`<[^>]+>`)
+	listTag    = regexp.MustCompile(`<[uo]l\b[^>]*>`)
+	diagram    = regexp.MustCompile(`class="[^"]*\b(?:flow|timeline|steps)\b`)
 )
 
 // ParseDeck splits slides.html into its slides.
@@ -142,6 +144,20 @@ func beatsIn(s string) []int {
 		}
 	}
 	return out
+}
+
+// hasBulletList reports a <ul> or <ol> in the slide's content that is neither a
+// diagram (flow, timeline, steps) nor the takeaways list of a slide--list slide.
+func hasBulletList(d DeckSlide) bool {
+	if strings.Contains(" "+d.Classes+" ", " slide--list ") {
+		return false
+	}
+	for _, tag := range listTag.FindAllString(d.Content, -1) {
+		if !diagram.MatchString(tag) {
+			return true
+		}
+	}
+	return false
 }
 
 // isEmoji reports pictographs, dingbats and the emoji presentation selector.
@@ -257,6 +273,9 @@ func checkDeck(p Prompt, files map[string]string, fail func(string, ...any)) {
 		}
 		if strings.Contains(got.Content, "font-size") {
 			fail("%s sets a font size in slide content", id)
+		}
+		if hasBulletList(got) {
+			fail("%s has a bullet list on the slide", id)
 		}
 	}
 }

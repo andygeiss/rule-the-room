@@ -100,7 +100,7 @@ This is addressed directly to the presenter, in the chosen language and form of 
 | S3 | Circle of knowledge: the question at focus size, plus the timer "30 s write · 30 s agree · relayers" | Skip if not chosen |
 | S4 | Takeaways: "Here's what I'm going to show you today", T1…Tn | Let them read; **don't read it aloud** |
 | per T | Section opener: takeaway text plus its lesson hook as a subtitle | Then content slides |
-| content | One assertion per slide (`slide--evidence`); algorithms get a step visual (numbered steps, one beat each); concepts build to the thesis on the *last* slide of the sequence | Density as decided in 4.3; beats and transitions below |
+| content | One assertion per slide (`slide--evidence`); algorithms get a step visual (numbered steps, one beat each); concepts build to the thesis on the *last* slide of the sequence | Never a bullet list (see "No bullet points"); density as decided in 4.3; beats and transitions below |
 | ⟲ | Agree-and-see slide: the leading question plus the 30/30/relayer timing | `still`; the answer is the slide's *last beat* |
 | review | "Let's see if you're getting this": questions only, answers not shown | Easiest first |
 | benchmark | "Take 60 seconds and write down…" | If chosen |
@@ -120,7 +120,26 @@ A slide uses exactly three font sizes, one per role. The roles say what the audi
 - **Focus is always the largest text on the slide**, and the title is always smaller than the focus. A slide never has two different elements in focus at once.
 - **Never set a font size on slide content.** No inline `style="font-size…"`, no `em` tweaks. Hierarchy within a role comes from weight and colour.
 - **Diagram text is HTML, not SVG text**, because SVG text scales with the drawing and breaks the three sizes. Use `.flow` (boxes with arrows) and `.timeline` (dots on a line); use SVG only for shapes without text.
-- Use no more than 3 bullets of 6 words each on balanced slides. No paragraphs. Write numbers as numerals.
+- No paragraphs. Write numbers as numerals.
+
+### No bullet points
+
+A bullet list is the presenter's notes projected on the wall: the audience reads ahead, stops listening, and the slide stops being a picture. So **no slide carries a list of sentences**, at any density. Whatever would have been a list becomes one of these, chosen by what the points are:
+
+| The points are | Show them as |
+|---|---|
+| Numbers | `.stat`: the number at focus size, a caption under it |
+| Parallel ideas (three causes, three answers, three rules) | `.stat` with one key word each instead of a number, and a caption of a few words; two to four side by side |
+| A sequence or a chain of parts | `.flow`: boxes with arrows |
+| Moments in time | `.timeline` |
+| Steps the audience will carry out | `.steps`: numbered circles, one beat each |
+| A comparison | bars or another diagram built from HTML and CSS, in one unit, with as few numbers as make the point |
+| Anything longer | split it into several slides, or say it and leave it in the notes and the handout |
+
+- The sentence that belonged to each bullet is the presenter's: it goes into that beat's cue in the notes. The slide keeps the key word or the number.
+- The only lists in a deck are the takeaways slide and its repeat on the summary slide (`slide--list`, numbered). They are the agenda the audience reads in silence.
+- In `slides.html`, slide content has no `<ul>` and no `<ol>` except `.flow`, `.timeline` and `.steps`, and the list on a `slide--list` slide. The checker fails a deck that has one.
+- A diagram makes **one comparison in one unit**. If the audience has to convert between rows (subscribers here, students there, requests a minute below), cut the picture down to the one pair of numbers that proves the headline and say the rest.
 
 ### No emojis on slides
 
@@ -134,7 +153,7 @@ Every slide has a safe area: the card minus `--slide-pad-y` (top and bottom) and
 
 What the audience can see competes with what the presenter says (Mayer: coherence, redundancy). Every slide stays inside this budget. It is checked in `prompt.md`.
 
-- **One assertion and one piece of evidence.** Content slides use `slide--evidence`: the headline is a full sentence that states the point (at most 2 lines), and the body is *one* visual that proves it: a number, a diagram, an image, or at most 3 short items.
+- **One assertion and one piece of evidence.** Content slides use `slide--evidence`: the headline is a full sentence that states the point (at most 2 lines), and the body is *one* visual that proves it: a number, a diagram, an image, or two to four key words with a caption each. Never a bullet list.
 - **At most 5 beats per slide.** If a slide needs more, split it, and connect the two halves with a morph.
 - **No scripted sentence on a slide.** If the presenter says it word for word, the slide shows the key word or the picture, not the sentence. The exceptions are the hook, the takeaways, the questions the audience must read, and the close sentence on the summary slide.
 - **Remove anything that doesn't serve the current point**: logos on every slide, decorative icons, section breadcrumbs, repeated headers.
@@ -217,7 +236,7 @@ Notes:
 - [b2] 11 min · the on-call story [your story]
 ```
 
-The comment line of each slide carries its ID, layout, `at`, transition (and the morph names it shares with the previous slide) and beat mode. `{beat=… morph=…}` after an element maps to `data-beat` and `data-morph` in the HTML. A diagram line lists its groups' beats, as in `- Diagram: Build → Canary → Everyone {beat=1,2,3}`. A highlighted phrase inside a sentence is written `==40 lines on Friday==(1)` and becomes `<mark data-beat="1">`. Use `---` between slides.
+The comment line of each slide carries its ID, layout, `at`, transition (and the morph names it shares with the previous slide) and beat mode. `{beat=… morph=…}` after an element maps to `data-beat` and `data-morph` in the HTML. A `- **4×** caption` line is a stat (a number or a key word in bold, then its caption), never a bullet: it becomes a `.stat`, not a `<li>`. A diagram line lists its groups' beats, as in `- Diagram: Build → Canary → Everyone {beat=1,2,3}`. A highlighted phrase inside a sentence is written `==40 lines on Friday==(1)` and becomes `<mark data-beat="1">`. Use `---` between slides.
 
 `examples/ship-on-friday/` in the skill repository is a complete reference build. When unsure how a rule turns into files, look there. Images are referenced as `images/<name>.png` with a clear placeholder and a note saying what the picture should show; never invent stock URLs.
 
@@ -325,6 +344,7 @@ Resolved tokens (use these if the DESIGN.md is missing):
 - [ ] Every slide's notes have one cue per beat (`data-beat` 0…n) and no slide exceeds 5 beats; the takeaways and hook slides have none
 - [ ] No scripted sentence from the speaker notes appears on a slide, except the hook, the takeaways, questions the audience must read and the close sentence on the summary slide
 - [ ] At every beat of every slide: at most three font sizes, the current beat is the largest text, no emoji, and no element or line of text crosses the safe area
+- [ ] No slide carries a bullet list: the only `<ul>`/`<ol>` in slide content are `.flow`, `.timeline`, `.steps` and the takeaways on `slide--list` slides
 - [ ] Every VERBATIM line appears unchanged in the files that carry it (takeaways in slides, notes and handout)
 - [ ] Every Q# appears in the speaker notes with its type tag and slide number
 - [ ] The timing table in the speaker notes matches the one above

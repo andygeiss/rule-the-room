@@ -20,7 +20,7 @@ const usage = `usage: rule-the-room [-version] <folder>
 
 Checks the folder's deliverables against the acceptance checks in its prompt.md:
 the slide list, transitions, beats and cues, verbatim lines, questions, timing,
-offline HTML, no emojis and no font sizes on slides. Prints one line per failed
+offline HTML, no emojis, no font sizes and no bullet lists on slides. Prints one line per failed
 check to stdout.
 
 Exit codes: 0 every check passed, 1 a check failed, 2 usage error.
