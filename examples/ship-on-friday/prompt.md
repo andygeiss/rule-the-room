@@ -5,7 +5,7 @@ Use the `rule-the-room` skill in **pipeline mode**. Every decision below is fina
 Don't ask questions, don't offer options and don't change any line marked VERBATIM.
 Write all deliverables to `examples/ship-on-friday/`, overwriting existing files.
 
-Generated: 2026-11-28 · Skill commit: 1aeb4a2
+Generated: 2026-11-28 · Skill commit: f492fb6
 
 ## Frame
 Language: English · Address: – · Format: Training · Duration: 30 min · Setting: meeting room with a screen and a flipchart · Audience: backend engineers and team leads of one platform organization, 20–30 people, who deploy weekly or less and avoid Friday deploys
