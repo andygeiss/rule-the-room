@@ -100,7 +100,7 @@ This is addressed directly to the presenter, in the chosen language and form of 
 | S3 | Circle of knowledge: the question at focus size, plus the timer "30 s write · 30 s agree · relayers" | Skip if not chosen |
 | S4 | Takeaways: "Here's what I'm going to show you today", T1…Tn | Let them read; **don't read it aloud** |
 | per T | Section opener: takeaway text plus its lesson hook as a subtitle | Then content slides |
-| content | One assertion per slide (`slide--evidence`); algorithms get a step visual (numbered steps, one beat each); concepts build to the thesis on the *last* slide of the sequence | Never a bullet list (see "No bullet points"); density as decided in 4.3; beats and transitions below |
+| content | One assertion per slide (`slide--evidence`); algorithms get a step visual (steps, one beat each); concepts build to the thesis on the *last* slide of the sequence | Never a bullet list (see "No bullet points"); density as decided in 4.3; beats and transitions below |
 | ⟲ | Agree-and-see slide: the leading question plus the 30/30/relayer timing | `still`; the answer is the slide's *last beat* |
 | review | "Let's see if you're getting this": questions only, answers not shown | Easiest first |
 | benchmark | "Take 60 seconds and write down…" | If chosen |
@@ -132,12 +132,13 @@ A bullet list is the presenter's notes projected on the wall: the audience reads
 | Parallel ideas (three causes, three answers, three rules) | `.stat` with one key word each instead of a number, and a caption of a few words; two to four side by side |
 | A sequence or a chain of parts | `.flow`: boxes with arrows |
 | Moments in time | `.timeline` |
-| Steps the audience will carry out | `.steps`: numbered circles, one beat each |
+| Steps the audience will carry out | `.steps`: one line per step, one beat each, no numbers |
 | A comparison | bars or another diagram built from HTML and CSS, in one unit, with as few numbers as make the point |
 | Anything longer | split it into several slides, or say it and leave it in the notes and the handout |
 
 - The sentence that belonged to each bullet is the presenter's: it goes into that beat's cue in the notes. The slide keeps the key word or the number.
-- The only lists in a deck are the takeaways slide and its repeat on the summary slide (`slide--list`, numbered). They are the agenda the audience reads in silence.
+- The only lists in a deck are the takeaways slide and its repeat on the summary slide (`slide--list`). They are the agenda the audience reads in silence.
+- **No list marks.** No list item on a slide shows a number, a dash or a bullet in front of it, neither from the list's style nor typed into the text (`1.`, `2)`, `-`, `–`, `•`). The order comes from the beats and from the position on the slide; the template removes the marks, and the checker fails a slide whose text starts with one.
 - In `slides.html`, slide content has no `<ul>` and no `<ol>` except `.flow`, `.timeline` and `.steps`, and the list on a `slide--list` slide. The checker fails a deck that has one.
 - A diagram makes **one comparison in one unit**. If the audience has to convert between rows (subscribers here, students there, requests a minute below), cut the picture down to the one pair of numbers that proves the headline and say the rest.
 
@@ -345,6 +346,7 @@ Resolved tokens (use these if the DESIGN.md is missing):
 - [ ] No scripted sentence from the speaker notes appears on a slide, except the hook, the takeaways, questions the audience must read and the close sentence on the summary slide
 - [ ] At every beat of every slide: at most three font sizes, the current beat is the largest text, no emoji, and no element or line of text crosses the safe area
 - [ ] No slide carries a bullet list: the only `<ul>`/`<ol>` in slide content are `.flow`, `.timeline`, `.steps` and the takeaways on `slide--list` slides
+- [ ] No line on a slide starts with a number or a dash as a list mark
 - [ ] Every VERBATIM line appears unchanged in the files that carry it (takeaways in slides, notes and handout)
 - [ ] Every Q# appears in the speaker notes with its type tag and slide number
 - [ ] The timing table in the speaker notes matches the one above

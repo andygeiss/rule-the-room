@@ -58,6 +58,8 @@ func TestCheck_CatchesEachBreak(t *testing.T) {
 		{"an emoji on a slide", "slides.html", `<p class="timer">60 s write</p>`, `<p class="timer">60 s ✍️</p>`, "S9 has an emoji"},
 		{"an inline font size", "slides.html", `<h2>Rollback is a button, not a project</h2>`, `<h2 style="font-size:2em">Rollback is a button, not a project</h2>`, "S12 sets a font size"},
 		{"a bullet list on a slide", "slides.html", `<div class="stat" data-beat="1"><b>4×</b><span>fewer failed deploys under 200 lines</span></div>`, `<ul><li data-beat="1">4× fewer failed deploys under 200 lines</li></ul>`, "S6 has a bullet list"},
+		{"a number as a list mark", "slides.html", `<li data-morph="t1">Ship small changes every day</li>`, `<li data-morph="t1">1. Ship small changes every day</li>`, "S4 starts a line with a number or dash"},
+		{"a dash as a list mark", "slides.html", `<li data-beat="1">Spot it: the alert names your deploy</li>`, `<li data-beat="1">– Spot it: the alert names your deploy</li>`, "S12 starts a line with a number or dash"},
 		{"a reworded takeaway", "handout.md", "Roll back in one click", "Roll back with one click", `takeaway "Roll back in one click" missing from handout.md`},
 		{"a reworded hook", "handout.md", "so you get your evenings and weekends back.", "so you get your weekends back.", "main hook missing from handout.md"},
 		{"a question without its tag", "speaker-notes.md", "❓ Q6 [Relevance]", "❓ Q6", "Q6 [Relevance] missing"},

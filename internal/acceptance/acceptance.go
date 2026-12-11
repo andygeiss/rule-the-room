@@ -3,8 +3,9 @@
 //
 // It covers what can be read from the files: the slide list, transitions, beats,
 // cues, verbatim lines, questions, timing, offline HTML, emojis, inline font
-// sizes and bullet lists. What only a browser can see (type sizes at each beat, the safe area) is
-// the manual pass described in examples/README.md.
+// sizes, bullet lists and typed list marks. What only a browser can see (type
+// sizes at each beat, the safe area) is the manual pass described in
+// examples/README.md.
 package acceptance
 
 import (
@@ -119,6 +120,8 @@ var (
 	tags       = regexp.MustCompile(`<[^>]+>`)
 	listTag    = regexp.MustCompile(`<[uo]l\b[^>]*>`)
 	diagram    = regexp.MustCompile(`class="[^"]*\b(?:flow|timeline|steps)\b`)
+	// listMark is a number ("1.", "2)") or a dash or bullet typed at the start of an element's text.
+	listMark = regexp.MustCompile(`>\s*(?:\d+[.)]|[-–—•*])\s`)
 )
 
 // ParseDeck splits slides.html into its slides.
@@ -276,6 +279,9 @@ func checkDeck(p Prompt, files map[string]string, fail func(string, ...any)) {
 		}
 		if hasBulletList(got) {
 			fail("%s has a bullet list on the slide", id)
+		}
+		if listMark.MatchString(got.Content) {
+			fail("%s starts a line with a number or dash as a list mark", id)
 		}
 	}
 }

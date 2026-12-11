@@ -43,7 +43,8 @@ html, body { height: 100%; overflow: hidden; }
 .slide h1, .slide h2 { font-size: var(--type-title); line-height: 1.15; margin: 0; max-width: 100%; text-wrap: balance; }
 .slide :is(h3, p, li) { margin: 0; }
 .slide h3 { color: var(--text-muted); font-weight: 600; letter-spacing: 0; }
-.slide ul, .slide ol { padding-left: 1.3em; margin: 0; display: grid; gap: var(--slide-gap-tight); }
+/* no list marks on slides: no numbers, no dashes, no bullets; the order comes from the beats */
+.slide ul, .slide ol { list-style: none; padding-left: 0; margin: 0; display: grid; gap: var(--slide-gap-tight); }
 .slide .eyebrow { font-weight: 700; color: var(--accent); }
 .slide img { max-width: 100%; max-height: 100%; border-radius: 2.5cqh; object-fit: cover; }
 .slide .placeholder { border: .3cqh dashed var(--text-muted); border-radius: 2.5cqh; padding: 4cqh; color: var(--text-muted); text-align: center; }
@@ -57,16 +58,6 @@ html, body { height: 100%; overflow: hidden; }
 .slide--section .slide-inner { background: linear-gradient(135deg, var(--accent-soft), transparent 70%), var(--surface); }
 /* a list without beats is the slide's focus (the takeaways): title size, since nothing on it is larger */
 .slide--list :is(ol, ul):not(:has([data-beat])) > li { font-size: var(--type-title); font-weight: 600; line-height: 1.2; }
-.slide--list li::marker { color: var(--accent); font-weight: 700; }
-.steps { list-style: none; padding: 0 !important; counter-reset: s; }
-.steps li { counter-increment: s; display: flex; gap: .6em; align-items: center; }
-.steps li::before {
-  content: counter(s); flex: 0 0 auto; display: inline-grid; place-items: center;
-  width: 1.55em; height: 1.55em; border-radius: 50%; background: var(--accent); color: var(--accent-contrast);
-  font-weight: 700; font-size: var(--type-body);
-  transition: box-shadow var(--motion-beat) var(--ease-out);
-}
-.slide-inner .steps li.is-current::before { box-shadow: 0 0 0 1cqh var(--accent-soft); }
 .slide .timer { display: inline-flex; gap: 2cqw; font-weight: 600; color: var(--text-muted); }
 
 /* assertion-evidence: a sentence headline (title), then one piece of visual evidence (focus) */
@@ -128,7 +119,6 @@ html, body { height: 100%; overflow: hidden; }
 .slide--statement .slide-inner:has(> p.is-current) h2 { font-size: var(--type-title); }
 .slide-inner .flow > li.is-current { box-shadow: 0 0 0 1cqh var(--accent-soft); }
 .slide-inner .timeline > li.is-current i { box-shadow: 0 0 0 .8cqh var(--surface-strong), 0 0 0 1.8cqh var(--accent-soft); }
-.slide-inner .steps li.is-current::before { box-shadow: 0 0 0 1cqh var(--accent-soft); }
 .slide-inner mark { background: none; color: inherit; padding: 0 .1em; border-radius: .3em;
   background-image: linear-gradient(var(--accent-soft), var(--accent-soft)); background-repeat: no-repeat; background-size: 0% 100%;
   transition: background-size var(--motion-beat) var(--ease-out), color var(--motion-beat) var(--ease-out); }
