@@ -69,7 +69,7 @@ The skill sees the `<!-- rule-the-room:prompt -->` marker and switches to pipeli
 
 ## Waived baseline rules
 
-- **No hand-written JavaScript** (engineering-baseline, `stack/html.md`) — waived 2026-11-28 by Andy.
+- **No hand-written JavaScript** (baseline-development, `stack/html.md`) — waived 2026-11-28 by Andy.
   A deck opened from a file needs keyboard stepping, beats, transitions and a synced presenter window, and there is no server to answer hypermedia requests.
   Scoped to the inline scripts in `assets/slides.html` (deck) and `assets/page.html` (theme toggle and print button): no build step, no dependencies, no network requests. The notes, coaching and handout pages read fully with scripts off; the deck does not.
 
@@ -92,4 +92,4 @@ Both keep the race detector, shuffling and the other build checks.
 Use `make ci-full` for production. A new checkout, changed build settings,
 sensitive paths and unmapped changes also run the full suite. Keep
 [the selector](scripts/testscope.go) in sync with the
-[engineering baseline](https://github.com/andygeiss/baseline/blob/v6.1.0/operations/ci.md#selecting-tests).
+[engineering baseline](https://github.com/engineering-baseline/dev/blob/v6.1.0/operations/ci.md#selecting-tests).
